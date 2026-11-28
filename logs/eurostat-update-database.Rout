@@ -1,5 +1,5 @@
-[2026-11-28 11:00:15] UMAR proxy is set!
-Run started: 2026-11-28 11:00:16 
+[2026-11-28 23:00:16] UMAR proxy is set!
+Run started: 2026-11-28 23:00:17 
 
 Attaching package: 'dplyr'
 
@@ -212,11 +212,11 @@ After matching. Sample rows:
 4           M      PRD       F PCH_M12_CA EA20 <NA>  2026-01-01  -5.6 2026M01
 5           M      PRD       F PCH_M12_CA EA20 <NA>  2026-02-01  -4.2 2026M02
   series_id vintage_id
-1    117527    7531921
-2    117527    7531921
-3    117527    7531921
-4    117527    7531921
-5    117527    7531921
+1    117527    7531936
+2    117527    7531936
+3    117527    7531936
+4    117527    7531936
+5    117527    7531936
 Rows with both series_id and vintage_id: 66
 Inserted 0 new periods
 Inserted 66 new data points
@@ -225,40 +225,8 @@ Inserted 6 new flags
 =================================================================
 Importing data points from: teiis240
 =================================================================
-
-=== PostgreSQL Column Names ===
-interval_id, indic_bt, nace_r2, unit, geo, flag, TIME_PERIOD, value, time
-Data loaded into tmp_prepared_data. Sample rows:
-  interval_id indic_bt nace_r2    unit  geo flag TIME_PERIOD value    time
-1           M  VOL_SLS     G47 I21_SCA EA20 <NA>  2025-11-01 103.9 2025M11
-2           M  VOL_SLS     G47 I21_SCA EA20 <NA>  2025-12-01 103.9 2025M12
-3           M  VOL_SLS     G47 I21_SCA EA20 <NA>  2026-01-01 104.1 2026M01
-4           M  VOL_SLS     G47 I21_SCA EA20 <NA>  2026-02-01 103.7 2026M02
-5           M  VOL_SLS     G47 I21_SCA EA20 <NA>  2026-03-01 104.6 2026M03
-Matching dimensions:
-  - unit (ID: 704)
-  - geo (ID: 705)
-  - Matched dimension: unit -> column: unit
-  - Matched dimension: geo -> column: geo
-Updated series_id for 66 rows
-Updated vintage_id for 66 rows
-After matching. Sample rows:
-  interval_id indic_bt nace_r2       unit  geo flag TIME_PERIOD value    time
-1           M  VOL_SLS     G47 PCH_M12_CA EA20 <NA>  2025-11-01   2.5 2025M11
-2           M  VOL_SLS     G47 PCH_M12_CA EA20 <NA>  2025-12-01   2.2 2025M12
-3           M  VOL_SLS     G47    I21_SCA EA20 <NA>  2026-09-01 103.7 2026M09
-4           M  VOL_SLS     G47    I21_SCA EA20 <NA>  2026-08-01 104.4 2026M08
-5           M  VOL_SLS     G47    I21_SCA EA20 <NA>  2026-07-01 104.0 2026M07
-  series_id vintage_id
-1    117529    7531927
-2    117529    7531927
-3    349100    7531928
-4    349100    7531928
-5    349100    7531928
-Rows with both series_id and vintage_id: 66
-Inserted 0 new periods
-Inserted 66 new data points
-Inserted 0 new flags
+Note: These vintages for table teiis240 are not new, they will not be inserted again.
+Skipping import for teiis240 due to vintage preparation issue: These vintages for table teiis240 are not new, they will not be inserted again.
 
 =================================================================
 Importing data points from: teicp270
@@ -369,10 +337,10 @@ Note: These vintages for table irt_lt_mcby_m are not new, they will not be inser
 Skipping import for irt_lt_mcby_m due to vintage preparation issue: These vintages for table irt_lt_mcby_m are not new, they will not be inserted again.
 Calculating hashes for new vintages...
 Removed 3 empty vintages.
-Processed 100/326 vintages
-Processed 200/326 vintages
-Processed 300/326 vintages
-Processed 326/326 vintages
+Processed 100/320 vintages
+Processed 200/320 vintages
+Processed 300/320 vintages
+Processed 320/320 vintages
 All vintage hashes updated successfully
 Processing single table ID 343...
 Processing table 1/1: ID 343, keep_vintage = TRUE
@@ -662,9 +630,9 @@ All vintage hashes updated successfully
 Processing single table ID 368...
 Processing table 1/1: ID 368, keep_vintage = FALSE
 Table ID 368: Transaction committed successfully
-Table ID 368: Deleted 0 older vintages and 0 redundant vintages
+Table ID 368: Deleted 6 older vintages and 0 redundant vintages
 Cleanup completed: Processed 1 tables
-Deleted 0 vintages from tables with keep_vintage = FALSE
+Deleted 6 vintages from tables with keep_vintage = FALSE
 Deleted 0 redundant vintages from tables with keep_vintage = TRUE
 Cleanup completed successfully. Removing progress file.
 Calculating hashes for new vintages...
@@ -677,9 +645,9 @@ All vintage hashes updated successfully
 Processing single table ID 369...
 Processing table 1/1: ID 369, keep_vintage = FALSE
 Table ID 369: Transaction committed successfully
-Table ID 369: Deleted 6 older vintages and 0 redundant vintages
+Table ID 369: Deleted 0 older vintages and 0 redundant vintages
 Cleanup completed: Processed 1 tables
-Deleted 6 vintages from tables with keep_vintage = FALSE
+Deleted 0 vintages from tables with keep_vintage = FALSE
 Deleted 0 redundant vintages from tables with keep_vintage = TRUE
 Cleanup completed successfully. Removing progress file.
 Calculating hashes for new vintages...
@@ -689,7 +657,6 @@ Processed 200/314 vintages
 Processed 300/314 vintages
 Processed 314/314 vintages
 All vintage hashes updated successfully
-Starting a new run (not resuming). Existing progress file will be overwritten.
 Processing single table ID 370...
 Processing table 1/1: ID 370, keep_vintage = FALSE
 Table ID 370: Transaction committed successfully
