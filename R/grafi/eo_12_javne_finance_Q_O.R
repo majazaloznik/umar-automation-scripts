@@ -27,8 +27,8 @@ codes <- c("MF--KBJF--4--M",
 #                "Salaries, wages and other personnel expend. with social contrib.",
 #                "Expenditure on goods and services",
 #                "Interest payments",
-#                "Current transfers",
 #                "Reserves",
+#                "Current transfers",
 #                "Capital exp. and capital transf.",
 #                "Payments to the EU budget"))
 # # Force UTF-8 encoding
