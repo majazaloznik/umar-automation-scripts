@@ -49,5 +49,5 @@ read_place_block <- function(drop, table) {
   out
 }
 
-upsert_umar_data(read_place_block(2, "DR012"), target) +
-  upsert_umar_data(read_place_block(2:25, "DR013"), target)
+upsert_umar_data(read_place_block(2, "DR012"), target, what = "DR012") +
+  upsert_umar_data(read_place_block(2:25, "DR013"), target, what = "DR013")

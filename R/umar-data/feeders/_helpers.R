@@ -19,10 +19,13 @@ newest_file <- function(dir, pattern) {
 #' @param df data frame with a `period` column and one column per series code
 #' @param path umar-data file, e.g. umar-data/JK/umar_serije_podatki_JK.xlsx
 #' @param sheet sheet name (interval): "M", "Q", "A" or "D"
+#' @param what optional description field
 #' @return number of new periods (0 also when only existing values were revised)
-upsert_umar_data <- function(df, path, sheet = "M") {
+
+upsert_umar_data <- function(df, path, sheet = "M", what = NULL) {
   df$period <- as.Date(df$period)
-  label <- sprintf("%s [%s]", basename(path), sheet)
+  label <- sprintf("%s [%s]%s", basename(path), sheet,
+                   if (is.null(what)) "" else paste0(" ", what))
   has_sheet <- file.exists(path) && sheet %in% readxl::excel_sheets(path)
   existing <- if (has_sheet) readxl::read_excel(path, sheet = sheet, .name_repair = "unique_quiet")
 
