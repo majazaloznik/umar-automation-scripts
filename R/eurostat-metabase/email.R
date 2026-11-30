@@ -100,21 +100,90 @@ send_alerts_perperson <- function(con, alerts, sid) {
     rows <- matched[matched$email == addr, ]
     rownames(rows) <- seq(nrow(rows))
     body <- format_alert_body(con, rows, sid)
-    ok <- tryCatch({
-      msg <- gmailr::gm_mime() |>
-        gmailr::gm_to(addr) |>
-        gmailr::gm_subject(sprintf(
-          "[Umar-Data-Bot] Eurostat strukturne spremembe - st. spremenjenih tabel: %d",
-          length(unique(rows$dataset)))) |>
-        gmailr::gm_html_body(sprintf("<pre style=\"font-family:monospace\">%s</pre>", body))
-      gmailr::gm_send_message(msg)
-      TRUE
-    }, error = function(e) {
-      message(sprintf("send to %s failed: %s", addr, conditionMessage(e)))
-      FALSE
-    })
+    ok <- send_subscriber_email(addr, sprintf(
+      "[Umar-Data-Bot] Eurostat strukturne spremembe - st. spremenjenih tabel: %d",
+      length(unique(rows$dataset))), body)
     if (ok) sent <- sent + 1
   }
   message(sprintf("sent %d/%d subscriber emails", sent, length(emails)))
+  invisible(sent)
+}
+
+
+
+#' Send one monospace HTML email to a subscriber
+#'
+#' Shared by the structural and new-period alert streams. Failures are caught
+#' and logged so one bad address does not stop the rest of the run. Requires
+#' `init_email()` to have run.
+#'
+#' @param addr Character recipient address.
+#' @param subject Character subject line.
+#' @param body Character body (wrapped in <pre> for aligned columns).
+#'
+#' @return TRUE if sent, FALSE otherwise.
+send_subscriber_email <- function(addr, subject, body) {
+  tryCatch({
+    msg <- gmailr::gm_mime() |>
+      gmailr::gm_to(addr) |>
+      gmailr::gm_subject(subject) |>
+      gmailr::gm_html_body(sprintf("<pre style=\"font-family:monospace\">%s</pre>", body))
+    gmailr::gm_send_message(msg)
+    TRUE
+  }, error = function(e) {
+    message(sprintf("send to %s failed: %s", addr, conditionMessage(e)))
+    FALSE
+  })
+}
+
+
+#' Build the body for a subscriber's new-period email
+#'
+#' @param rows A data frame of this subscriber's matched new-period rows
+#'   (`dataset`, `new_periods`).
+#' @param sid Snapshot identifier.
+#'
+#' @return A single character string for the email body.
+format_period_body <- function(rows, sid) {
+  tbl <- rows[, c("dataset", "new_periods")]
+  colnames(tbl) <- c("tabela", "novo_obdobje")
+  paste(c(
+    sprintf("Eurostat nova obdobja — snapshot %s, %s\n",
+            format(sid), format(Sys.time(), "%Y-%m-%d %H:%M")),
+    paste(knitr::kable(tbl, align = "l", format = "pipe", row.names = TRUE),
+          collapse = "\n"),
+    "\nObdobje je odprto takoj, ko ga Eurostat doda v tabelo; podatki za posamezne",
+    "države lahko še prihajajo.",
+    "\n\nTvoj Umar Data Bot &#129302;"), collapse = "\n")
+}
+
+
+#' Send per-subscriber new-period emails for a snapshot
+#'
+#' Sends one email per subscriber with `periods = TRUE` whose datasets (directly,
+#' via a folder, or via '*') gained a new time period in this snapshot. Separate
+#' from the structural email so the two can be filtered and prioritised
+#' independently. Requires `init_email()` to have run.
+#'
+#' @param con Database connection object
+#' @param new_periods A data frame of new-period rows for the current snapshot.
+#' @param sid Snapshot identifier.
+#'
+#' @return Invisibly, the number of emails sent.
+send_period_alerts <- function(con, new_periods, sid) {
+  matched <- filter_period_alerts(con, new_periods)
+  if (nrow(matched) == 0) {
+    message("no subscribers matched this run's new periods")
+    return(invisible(0))
+  }
+  emails <- unique(matched$email)
+  sent <- sum(vapply(emails, function(addr) {
+    rows <- matched[matched$email == addr, ]
+    rownames(rows) <- seq(nrow(rows))
+    send_subscriber_email(addr, sprintf(
+      "[Umar-Data-Bot] Eurostat nova obdobja - st. tabel: %d",
+      length(unique(rows$dataset))), format_period_body(rows, sid))
+  }, logical(1)))
+  message(sprintf("sent %d/%d period emails", sent, length(emails)))
   invisible(sent)
 }

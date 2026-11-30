@@ -2,8 +2,8 @@
 #'
 #' Entry point called by the scheduled batch job. Connects, takes a singleton
 #' advisory lock, configures email, refreshes subscriptions, ingests the
-#' metabase, and — if the structure changed — computes and sends per-subscriber
-#' alerts. Every stage is wrapped so failures email the maintainer and are
+#' metabase, and — if the structure changed — sends per-subscriber structural
+#' alerts and new-period alerts. Every stage is wrapped so failures email the maintainer and are
 #' recorded in the log rather than failing silently.
 #'
 #' @return Invisibly, the ingest result list.
@@ -47,16 +47,34 @@ main <- function() {
                     format(res$snapshot_id)))
   message(sprintf("ingested snapshot %s: %d rows", format(res$snapshot_id), res$n_rows))
 
+  # Two independent alert streams off the same snapshot. Each is isolated so a
+  # failure in one does not block the other; failures are re-raised together at
+  # the end so the run still errors visibly in the log.
+  sid <- res$snapshot_id
+  failed <- character(0)
+
   tryCatch(
     send_alerts_perperson(con,
-                          UMARaccessR::sql_get_eurostat_metabase_changes_from_snapshot(
-                            con, res$snapshot_id, "eurostat"),
-                          res$snapshot_id),
+      UMARaccessR::sql_get_eurostat_metabase_changes_from_snapshot(con, sid, "eurostat"),
+      sid),
     error = function(e) {
-      send_failure_email(sprintf("alert stage failed for snapshot %s: %s",
-                                 format(res$snapshot_id), conditionMessage(e)))
-      stop(e)
+      send_failure_email(sprintf("structural alert stage failed for snapshot %s: %s",
+                                 format(sid), conditionMessage(e)))
+      failed <<- c(failed, paste("structural:", conditionMessage(e)))
     })
+
+  tryCatch(
+    send_period_alerts(con,
+      UMARaccessR::sql_get_eurostat_new_periods_from_snapshot(con, sid, "eurostat"),
+      sid),
+    error = function(e) {
+      send_failure_email(sprintf("period alert stage failed for snapshot %s: %s",
+                                 format(sid), conditionMessage(e)))
+      failed <<- c(failed, paste("periods:", conditionMessage(e)))
+    })
+
+  if (length(failed))
+    stop(paste(c("alert stage(s) failed:", failed), collapse = "\n  "))
 
   invisible(res)
 }

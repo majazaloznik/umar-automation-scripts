@@ -4,9 +4,14 @@
 #' Reads the shared subscription spreadsheet, normalises and validates it, and
 #' truncate-reloads the `eurostat.subscription` table. Columns are selected by
 #' name so extra columns (e.g. a free-text notes column) are ignored. Bad rows
-#' (invalid scope, unknown dataset, duplicates) are skipped and reported by
-#' email rather than halting the load, so one person's mistake does not block
-#' everyone's subscriptions.
+#' (invalid scope or periods value, unknown dataset, duplicates, or a row that
+#' asks for nothing) are skipped and reported by email rather than halting the
+#' load, so one person's mistake does not block everyone's subscriptions.
+#'
+#' Two independent axes per row: `scope` (none / breaking / all) for structural
+#' alerts, and an optional `periods` column (yes/no, blank = no) for new-period
+#' alerts. `scope = none` with `periods = yes` means "only tell me when a new
+#' period is published".
 #'
 #' A safety gate refuses the load if it would remove existing subscriptions for
 #' more than one email address, on the assumption that no one edits another
@@ -31,11 +36,15 @@ load_subscriptions <- function(con,
                  paste(missing_cols, collapse = ", ")))
   names(raw) <- tolower(names(raw))
 
+  # periods is optional so an older sheet without the column still loads
+  periods_raw <- if ("periods" %in% names(raw)) raw$periods else rep(NA_character_, nrow(raw))
+
   # normalise
   subs <- data.frame(
     email   = tolower(trimws(raw$email)),
     dataset = tolower(trimws(raw$dataset)),
     scope   = tolower(trimws(ifelse(is.na(raw$scope) | raw$scope == "", "breaking", raw$scope))),
+    periods_txt = tolower(trimws(ifelse(is.na(periods_raw), "", periods_raw))),
     stringsAsFactors = FALSE)
 
   # drop blank rows (trailing empties are common in Excel)
@@ -44,10 +53,26 @@ load_subscriptions <- function(con,
   # --- validation: collect problems, drop bad rows, don't halt ---
   problems <- character(0)
 
-  bad_scope <- subs[!subs$scope %in% c("breaking", "all"), ]
+  valid_scopes <- c("none", "breaking", "all")
+  bad_scope <- subs[!subs$scope %in% valid_scopes, ]
   if (nrow(bad_scope))
     problems <- c(problems, sprintf("bad scope '%s' (%s / %s)",
                                     bad_scope$scope, bad_scope$email, bad_scope$dataset))
+
+  # periods: blank = no; accept common yes/no spellings (Excel TRUE/FALSE arrive as text)
+  yes <- c("true", "1", "da", "yes", "x")
+  no  <- c("", "false", "0", "ne", "no")
+  bad_periods <- subs[!subs$periods_txt %in% c(yes, no), ]
+  if (nrow(bad_periods))
+    problems <- c(problems, sprintf("bad periods value '%s' (%s / %s)",
+                                    bad_periods$periods_txt, bad_periods$email, bad_periods$dataset))
+  subs$periods <- subs$periods_txt %in% yes
+
+  # a row asking for neither structural changes nor new periods does nothing
+  inert <- subs[subs$scope == "none" & !subs$periods & subs$periods_txt %in% no, ]
+  if (nrow(inert))
+    problems <- c(problems, sprintf("scope 'none' and no periods — subscribes to nothing (%s / %s)",
+                                    inert$email, inert$dataset))
 
   known_datasets <- DBI::dbGetQuery(con,
                                     "SELECT DISTINCT dataset AS code FROM eurostat.metabase WHERE valid_to IS NULL")$code
@@ -69,14 +94,17 @@ load_subscriptions <- function(con,
   subs$kind <- ifelse(subs$dataset != "*" & subs$dataset %in% known_folders,
                       "folder", "dataset")
 
-  # clean set = valid scope, known dataset/folder (or '*'), de-duplicated
+  # clean set = valid scope and periods, not inert, known dataset/folder (or '*'),
+  # de-duplicated
   clean <- subs[
-    subs$scope %in% c("breaking", "all") &
+    subs$scope %in% valid_scopes &
+      subs$periods_txt %in% c(yes, no) &
+      !(subs$scope == "none" & !subs$periods) &
       (subs$dataset == "*" |
          subs$dataset %in% known_datasets |
          subs$dataset %in% known_folders) &
       !duplicated(subs[, c("email", "dataset")]),
-    c("email", "dataset", "scope", "kind")]      # explicit columns incl. kind
+    c("email", "dataset", "scope", "kind", "periods")]   # explicit columns
 
   # --- safety gate: removals must affect at most one email ---
   current <- DBI::dbGetQuery(con, "SELECT email, dataset FROM eurostat.subscription")
@@ -159,11 +187,14 @@ subscribe_bot_to_ingested <- function(con,
       length(missing), paste(missing, collapse = "\n  ")))
   }
 
-  # subscribe the bot to the ingested set (breaking scope, dataset kind)
+  # subscribe the bot to the ingested set (breaking scope, dataset kind).
+  # periods = FALSE: the bot guards pipeline breakage; ingestion already knows
+  # when new data arrives.
   df <- data.frame(email = monitor_email,
                    dataset = ingested,
                    scope = "breaking",
                    kind = "dataset",
+                   periods = FALSE,
                    stringsAsFactors = FALSE)
 
   DBI::dbWithTransaction(con, {
