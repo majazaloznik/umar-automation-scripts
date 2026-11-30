@@ -1,6 +1,6 @@
 # source("\\\\192.168.38.7\\public$\\Avtomatizacija\\umar-automation-scripts\\R\\grafi\\00_setup.R")
 
-filename <- "GT_15_PPI_namenske_auto.xlsx"
+filename <- "EO_16_PPI_namenske_auto.xlsx"
 ################################################################################
 base::message("\nPreparing data for the chart in ", filename)
 
@@ -19,8 +19,8 @@ raw <- process_codes_vectorized(codes, con) |>
                                      substr(period_id, 6, 7), "-01"))) |>
   arrange(period_id)
 
-wb <- load_wb(filename)
+wb <- load_wb_eo(filename)
 
 wb <- write_wb(wb, raw)
 
-try_save(filename)
+try_save_eo(filename)
