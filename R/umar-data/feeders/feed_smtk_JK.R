@@ -9,7 +9,7 @@
 # and the count reported is new periods only.
 ################################################################################
 UmarDataBotR::log_msg("smtk | start")
-src <- newest_file("\\\\192.168.38.7\\public$\\Users\\AKuštrin\\Dinamični_faktorski_model",
+src <- newest_file("\\\\192.168.38.7\\public$\\Users\\AKu\u0161trin\\Dinami\u010dni_faktorski_model",
                    "^smtk_\\d{4}_q\\d\\.xlsx$")
 target <- "\\\\192.168.38.7\\public$\\Avtomatizacija\\umar-data\\JK\\umar_serije_podatki_JK.xlsx"
 UmarDataBotR::log_msg("smtk: using %s", basename(src))
