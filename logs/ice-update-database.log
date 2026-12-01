@@ -1,4 +1,4 @@
-[2026-11-30 07:00:17] UMAR proxy is set!
+[2026-12-01 07:00:16] UMAR proxy is set!
 ICE already listed in the source table.
 table: 0 new row(s)
 category: 0 new row(s)
@@ -8,5 +8,94 @@ dimension_levels: 0 new row(s)
 unit: 0 new row(s)
 series: 0 new row(s)
 series_levels: 0 new row(s)
-GASOIL_RAW: no new data
-Run OK, latest data: 2026-11-27 (no new data) 
+
+=== PostgreSQL Column Names ===
+contract, time, value, flag
+Data loaded into tmp_prepared_data. Sample rows:
+  contract       time  value flag
+1   202612 2024-10-07 698.50     
+2   202612 2024-10-08 681.25     
+3   202612 2024-10-09 681.75     
+4   202612 2024-10-10 686.25     
+5   202612 2024-10-11 691.50     
+Matching dimensions:
+  - contract (ID: 1143)
+  - Matched dimension: contract -> column: contract
+Updated series_id for 14416 rows
+Updated vintage_id for 14416 rows
+After matching. Sample rows:
+  contract       time  value flag series_id vintage_id
+1   202612 2024-10-07 698.50         424376    7536727
+2   202612 2024-10-08 681.25         424376    7536727
+3   202612 2024-10-09 681.75         424376    7536727
+4   202612 2024-10-10 686.25         424376    7536727
+5   202612 2024-10-11 691.50         424376    7536727
+Rows with both series_id and vintage_id: 14416
+Inserted 1 new periods
+Inserted 14416 new data points
+Inserted 0 new flags
+GASOIL_RAW: 26 new vintage(s)
+Calculating hashes for new vintages...
+No empty vintages found.
+Processed 100/340 vintages
+Processed 200/340 vintages
+Processed 300/340 vintages
+Processed 340/340 vintages
+All vintage hashes updated successfully
+Processing single table ID 578...
+Processing table 1/1: ID 578, keep_vintage = TRUE
+Table ID 578: Transaction committed successfully
+Table ID 578: Deleted 0 older vintages and 22 redundant vintages
+Cleanup completed: Processed 1 tables
+Deleted 0 vintages from tables with keep_vintage = FALSE
+Deleted 22 redundant vintages from tables with keep_vintage = TRUE
+Cleanup completed successfully. Removing progress file.
+table: 0 new row(s)
+category_table: 0 new row(s)
+table_dimensions: 0 new row(s)
+dimension_levels: 0 new row(s)
+series: 0 new row(s)
+series_levels: 0 new row(s)
+
+=== PostgreSQL Column Names ===
+position, time, value, flag
+Data loaded into tmp_prepared_data. Sample rows:
+  position       time   value flag
+1      M01 2026-09-11 1479.25     
+2      M01 2026-09-14 1476.50     
+3      M01 2026-09-15 1568.25     
+4      M01 2026-09-16 1538.00     
+5      M01 2026-09-17 1490.75     
+Matching dimensions:
+  - position (ID: 1149)
+  - Matched dimension: position -> column: position
+Updated series_id for 6766 rows
+Updated vintage_id for 6766 rows
+After matching. Sample rows:
+  position       time   value flag series_id vintage_id
+1      M01 2026-09-11 1479.25         424395    7536753
+2      M01 2026-09-14 1476.50         424395    7536753
+3      M01 2026-09-15 1568.25         424395    7536753
+4      M01 2026-09-16 1538.00         424395    7536753
+5      M01 2026-09-17 1490.75         424395    7536753
+Rows with both series_id and vintage_id: 6766
+Inserted 0 new periods
+Inserted 6766 new data points
+Inserted 0 new flags
+GASOIL_POS: 23 new vintage(s)
+Calculating hashes for new vintages...
+No empty vintages found.
+Processed 100/337 vintages
+Processed 200/337 vintages
+Processed 300/337 vintages
+Processed 337/337 vintages
+All vintage hashes updated successfully
+Processing single table ID 581...
+Processing table 1/1: ID 581, keep_vintage = TRUE
+Table ID 581: Transaction committed successfully
+Table ID 581: Deleted 0 older vintages and 20 redundant vintages
+Cleanup completed: Processed 1 tables
+Deleted 0 vintages from tables with keep_vintage = FALSE
+Deleted 20 redundant vintages from tables with keep_vintage = TRUE
+Cleanup completed successfully. Removing progress file.
+Run OK, latest data: 2026-11-30 (new data imported) 
