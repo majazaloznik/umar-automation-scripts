@@ -118,15 +118,24 @@ send_alerts_perperson <- function(con, alerts, sid) {
 #'
 #' @param addr Character recipient address.
 #' @param subject Character subject line.
-#' @param body Character body (wrapped in <pre> for aligned columns).
+#' @param body Character body; rendered with explicit line breaks and a plain-text alternative.
 #'
 #' @return TRUE if sent, FALSE otherwise.
 send_subscriber_email <- function(addr, subject, body) {
+  # explicit layout so nothing depends on <pre> surviving the recipient's
+  # client or mail gateway: newlines -> <br>, spaces -> &nbsp;
+  html <- gsub("\n", "<br>", gsub(" ", "&nbsp;", body, fixed = TRUE), fixed = TRUE)
+  html <- sprintf(
+    "<div style=\"font-family:Consolas,'Courier New',monospace;font-size:13px\">%s</div>",
+    html)
+  text <- gsub("&#129302;", "\U0001F916", body, fixed = TRUE)   # entity is HTML-only
+
   tryCatch({
     msg <- gmailr::gm_mime() |>
       gmailr::gm_to(addr) |>
       gmailr::gm_subject(subject) |>
-      gmailr::gm_html_body(sprintf("<pre style=\"font-family:monospace\">%s</pre>", body))
+      gmailr::gm_text_body(text) |>
+      gmailr::gm_html_body(html)
     gmailr::gm_send_message(msg)
     TRUE
   }, error = function(e) {
