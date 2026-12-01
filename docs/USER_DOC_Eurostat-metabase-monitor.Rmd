@@ -4,7 +4,7 @@ subtitle: "Navodila za uporabnike"
 output:
   bookdown::pdf_document2:
   number_sections: yes
-author: v2. 31.8.2026 -- mz
+author: v3. 1.12.2026 -- mz
 toc: false
 ---
 
@@ -15,18 +15,20 @@ Ta dokument opisuje avtomatski monitoring strukturnih sprememb na Eurostatovi ba
 
 Umar Data Bot od avgusta 2026 dalje sledi strukturnim spremembam na Eurostatovi bazi in od tega datuma dalje hrani tudi zgodovino vseh sprememb. 
 
-Sledene so naslednje spremembe:
+Sledene so naslednje *strukturne* spremembe:
 
 1. ***izbris tabele***
 2. objava nove tabele
 3. ***izbris dimenzije znotraj tabele*** 
 4. ***dodajanje novih dimenzij znotraj tabele***
-5. ***izbris kategorij znotraj dimenzij***
+5. ***izbris kategorij znotraj dimenzij*** (tudi izbris starih obdobij)
 6. dodajanje novih kategorij znotraj dimenzij.
+
+Ločeno se sledi tudi *objavi novih obdobij*. 
 
 Spremembe se aktivirajo dvakrat na dan: ob 11:00 in 23:00. *Tukaj ne gre za napoved sprememb, ampak za izvršeno dejstvo - žal Eurostat ne objavlja napovedi strukturnih sprememb.*
 
-***NOVO! Zdaj se lahko prijaviš na avtomatične maile, ki te bodo obveščali o (relevantnih) spremembah. NOVO!*** 
+***NOVO! Zdaj se lahko prijaviš na avtomatične maile, ki te bodo obveščali o (tebi relevantnih) spremembah. NOVO!*** 
 
 Pri tem lahko izbereš ali te zanimajo:
 
@@ -34,11 +36,12 @@ Pri tem lahko izbereš ali te zanimajo:
 - spremembe samo na izbranih tabelah, ki te zanimajo (recimo koda `namq_10_gdp`)
 - spremembe na celih **mapah** (kategorijah) — npr. vse tabele pod mapo "National accounts" - koda `nama`.
 
-Hkrati lahko tudi določiš ali te za dotične tabele zanimajo:
+Hkrati lahko tudi določiš ali te za dotične tabele zanimajo (`'scope'`):
 
-- vse možne spremembe, torej vseh 6 tipov izbrisov & dodajanj naštetih zgoraj
+- vse možne strukturne spremembe, torej vseh 6 tipov izbrisov & dodajanj naštetih zgoraj
 - samo *breaking* spremembe, to so 4 tipi sprememb (zgoraj označeni), ki ti lahko pokvarijo poizvedbe.
 
+Ne glede na `scope`, lahko ločeno z izbiro v polju `periods` izbereš tudi obveščanje o objavi novih podatkov, torej podatkov za novo obdobje. 
 
 ## Postopek
 
@@ -46,7 +49,7 @@ Prijava na maile poteka preko skupnega Excel fajla na mreži:
 
 `O:\Avtomatizacija\umar-automation-scripts\data\umar_data_bot_subscriptions\eurostat_email_prijave.xlsx`
 
-V njem je tabela, ki ima 4 stolpce. 
+V njem je tabela, ki ima 5 stolpcev. 
 
 1. **email** - elektronski naslov, kamor hočeš dobivati sporočila o spremembah
 
@@ -54,9 +57,11 @@ V njem je tabela, ki ima 4 stolpce.
 
 Kodo — tabele ali mape — najdeš v oklepaju v Eurostatovem drevesu podatkov ([Detailed datasets - link](https://ec.europa.eu/eurostat/data/database)). Na primer `nama_10_gdp` je koda posamične tabele, `nama_10_ma` pa koda cele mape, ki vsebuje (trenutno) šest tabel. Če vpišeš kodo mape, boš dobil/a obvestila o spremembah na vseh tabelah v tej mapi.
 
-3. **scope** - ima dve možni vrednosti: `all` ali `breaking`. Prva možnost pomeni, da dobiš obvestilo o vseh šestih tipih sprememb, druga pa samo o štirih ta "nevarnih". 
+3. **scope** - ima dve možni vrednosti: `all` ali `breaking`. Prva možnost pomeni, da dobiš obvestilo o vseh šestih tipih sprememb, druga pa samo o štirih ta "nevarnih". Lahko pustiš tudi prazno, če te zanimajo samo obdobja (glej naslednjo točko).
 
-4. **notes** - to je za Data Bota popolnoma nepomembno polje - tukaj je samo zato, da si lahko notri napišeš karkoli ti srce poželi. 
+4. **periods** - `TRUE` ali `FALSE` - izberi `TRUE`, če želiš biti obveščen/a o objavi podatkov za novo obdobje za izbrane tabele. Lahko izbereš samo `periods` in pustiš `scope` prazen. 
+
+5. **notes** - to je za Data Bota popolnoma nepomembno polje - tukaj je samo zato, da si lahko notri napišeš karkoli ti srce poželi. 
 
 ```{r, echo=FALSE, out.width="85%", fig.cap="Primer izpolnjenih vrstic"}
 knitr::include_graphics("images/eu_m01.png")
@@ -78,11 +83,10 @@ knitr::include_graphics("images/eu_m03.png")
 - Če se pri kodi zatipkaš in koda ne obstaja (ne kot tabela ne kot mapa), Data Bot te vrstice ne bo upošteval, Maja pa bo dobila obvestilo o napaki in ti javila, kaj moraš popraviti.
 
 
-
 Torej, če povzamemo:
 
-- vedno moraš izpolniti prva tri polja
 - za vsako posamezno tabelo ali področje dodaš novo vrstico - spremembe seveda dobiš v enem samem mailu!
+- določiš lahko `scope` **in/ali** `periods`
 - shraniš in to je to!
 
 Vedno lahko kasneje dodaš nove vrstice (vrstni red ni važen). Lahko tudi brišeš svoje vrstice, če hočeš nehati slediti določeni tabeli. Seveda ne brisati tujih vrstic, a prav?
