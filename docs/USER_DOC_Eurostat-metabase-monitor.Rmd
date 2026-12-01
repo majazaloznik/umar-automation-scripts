@@ -57,7 +57,7 @@ V njem je tabela, ki ima 5 stolpcev.
 
 Kodo — tabele ali mape — najdeš v oklepaju v Eurostatovem drevesu podatkov ([Detailed datasets - link](https://ec.europa.eu/eurostat/data/database)). Na primer `nama_10_gdp` je koda posamične tabele, `nama_10_ma` pa koda cele mape, ki vsebuje (trenutno) šest tabel. Če vpišeš kodo mape, boš dobil/a obvestila o spremembah na vseh tabelah v tej mapi.
 
-3. **scope** - ima dve možni vrednosti: `all` ali `breaking`. Prva možnost pomeni, da dobiš obvestilo o vseh šestih tipih sprememb, druga pa samo o štirih ta "nevarnih". Lahko pustiš tudi prazno, če te zanimajo samo obdobja (glej naslednjo točko).
+3. **scope** - ima tri možni vrednosti: `all`, `breaking` ali `none`. Prva možnost pomeni, da dobiš obvestilo o vseh šestih tipih sprememb, druga pa samo o štirih ta "nevarnih". Lahko pa izbereš tudi `none`, če te zanimajo samo obdobja (glej naslednjo točko).
 
 4. **periods** - `TRUE` ali `FALSE` - izberi `TRUE`, če želiš biti obveščen/a o objavi podatkov za novo obdobje za izbrane tabele. Lahko izbereš samo `periods` in pustiš `scope` prazen. 
 
@@ -86,7 +86,7 @@ knitr::include_graphics("images/eu_m03.png")
 Torej, če povzamemo:
 
 - za vsako posamezno tabelo ali področje dodaš novo vrstico - spremembe seveda dobiš v enem samem mailu!
-- določiš lahko `scope` **in/ali** `periods`
+- obvezno izpolniš prve štiri stolpce,
 - shraniš in to je to!
 
 Vedno lahko kasneje dodaš nove vrstice (vrstni red ni važen). Lahko tudi brišeš svoje vrstice, če hočeš nehati slediti določeni tabeli. Seveda ne brisati tujih vrstic, a prav?
