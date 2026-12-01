@@ -36,7 +36,7 @@ Pri tem lahko izbereš ali te zanimajo:
 - spremembe samo na izbranih tabelah, ki te zanimajo (recimo koda `namq_10_gdp`)
 - spremembe na celih **mapah** (kategorijah) — npr. vse tabele pod mapo "National accounts" - koda `nama`.
 
-Hkrati lahko tudi določiš ali te za dotične tabele zanimajo (`'scope'`):
+Hkrati lahko tudi določiš (v stolpcu `scope`) ali te za dotične tabele zanimajo :
 
 - vse možne strukturne spremembe, torej vseh 6 tipov izbrisov & dodajanj naštetih zgoraj
 - samo *breaking* spremembe, to so 4 tipi sprememb (zgoraj označeni), ki ti lahko pokvarijo poizvedbe.
@@ -57,9 +57,9 @@ V njem je tabela, ki ima 5 stolpcev.
 
 Kodo — tabele ali mape — najdeš v oklepaju v Eurostatovem drevesu podatkov ([Detailed datasets - link](https://ec.europa.eu/eurostat/data/database)). Na primer `nama_10_gdp` je koda posamične tabele, `nama_10_ma` pa koda cele mape, ki vsebuje (trenutno) šest tabel. Če vpišeš kodo mape, boš dobil/a obvestila o spremembah na vseh tabelah v tej mapi.
 
-3. **scope** - ima tri možni vrednosti: `all`, `breaking` ali `none`. Prva možnost pomeni, da dobiš obvestilo o vseh šestih tipih sprememb, druga pa samo o štirih ta "nevarnih". Lahko pa izbereš tudi `none`, če te zanimajo samo obdobja (glej naslednjo točko).
+3. **scope** - ima tri možne vrednosti: `all`, `breaking` ali `none`. Prva možnost pomeni, da dobiš obvestilo o vseh šestih tipih sprememb, druga pa samo o štirih ta "nevarnih". Lahko pa izbereš tudi `none`, če te zanimajo samo obdobja (glej naslednjo točko).
 
-4. **periods** - `TRUE` ali `FALSE` - izberi `TRUE`, če želiš biti obveščen/a o objavi podatkov za novo obdobje za izbrane tabele. Lahko izbereš samo `periods` in pustiš `scope` prazen. 
+4. **periods** - `TRUE` ali `FALSE` - izberi `TRUE`, če želiš biti obveščen/a o objavi podatkov za novo obdobje za izbrane tabele. Lahko izbereš samo `periods` in daš `scope = none`. 
 
 5. **notes** - to je za Data Bota popolnoma nepomembno polje - tukaj je samo zato, da si lahko notri napišeš karkoli ti srce poželi. 
 
@@ -67,7 +67,7 @@ Kodo — tabele ali mape — najdeš v oklepaju v Eurostatovem drevesu podatkov 
 knitr::include_graphics("images/eu_m01.png")
 ```
 
-*Še par navodil opozorili glede kod map:*
+*Še par navodil/opozorili glede kod map:*
 
 - Kod za mape oz. področja NE jemlji iz veje  **"Selected datasets"**, ki imajo predpono `t_` (npr. `t_nama_10`) — za te kode Eurostat ne omogoča ustreznega dostopa do drevesne strukture. 
 
@@ -85,7 +85,7 @@ knitr::include_graphics("images/eu_m03.png")
 
 Torej, če povzamemo:
 
-- za vsako posamezno tabelo ali področje dodaš novo vrstico - spremembe seveda dobiš v enem samem mailu!
+- za vsako posamezno tabelo ali področje dodaš novo vrstico - spremembe seveda dobiš za vse tabele skupaj.
 - obvezno izpolniš prve štiri stolpce,
 - shraniš in to je to!
 
@@ -120,7 +120,7 @@ In še to: tudi, če se ne prijaviš na nobeno tabelo, lahko vedno prideš do Ma
     + Migrant integration and children in migration -- `mi`
     + Economic globalisation indicators -- `egi`
     + Equality and non-discrimination -- `eq`
-    + Quality of employment -- `qol`
+    + Quality of employment -- `qoe`
     + Agri-environmental indicators -- `ai`
     + Climate change -- `cli`
     + Skills-related statistics -- `sks`
