@@ -32,9 +32,9 @@ flowchart LR
 
 ## Viri
 
-| Vir | Kdo | Kje | Kdaj pride |
-|---|---|---|---|
-| mesečni podatki o trošarinah | LF | data/trosarine/ (ročno odloženo) | MF pošlje datoteko, ki jo je treba ročno odložiti v mapo |
+| Vir | Kdo | Kje | Kdaj pride | Preverjanje |
+|---|---|---|---|---|
+| mesečni podatki o trošarinah | LF | data/trosarine/ (ročno odloženo) | MF pošlje datoteko, ki jo je treba ročno odložiti v mapo | — |
 
 ## Taski
 

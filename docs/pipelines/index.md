@@ -43,27 +43,27 @@ Generirano iz `registry/pipelines.yml` z `R/registry/render_registry.R`. Ne urej
 
 ## Viri
 
-| Vir | Kdo | Kdaj pride | Vpliva na |
-|---|---|---|---|
-| SiStat PX tabele | — | samodejno, po koledarju objav SURS | [out_indicator_report](output-out_indicator_report.md), [out_eo_tabele](output-out_eo_tabele.md), [out_gt_si](output-out_gt_si.md) |
-| BS PX tabele | — | samodejno; BS objavlja nepravilno, zato tečemo dnevno | [out_gt_si](output-out_gt_si.md) |
-| Eurostat API | — | samodejno | [out_gt_si](output-out_gt_si.md) |
-| ECB Data Portal | — | samodejno | [out_gt_si](output-out_gt_si.md) |
-| ICE gasoil futures | — | samodejno, delovni dnevi | — |
-| tedenski izvoz davčnih računov FURS | — | FURS tedensko odloži zip; če je najnovejši starejši od 10 dni, runner javi ISSUES | — |
-| metapodatki davčnih serij | UDB | ročno, ob novih serijah | — |
-| World Bank commodity prices (CMO) | — | samodejno, mesečno v začetku meseca | — |
-| poraba elektrike po odjemnih skupinah | AK | Andrej odloži novo datoteko v mapo | — |
-| finančna vzdržnost gospodinjstev | HM | ročno odložena datoteka | — |
-| masa plač in prejemniki plač po SKD | DR | Denis posodobi datoteko po objavi SURS (~45 dni po koncu meseca) | [out_eo_tabele](output-out_eo_tabele.md) |
-| rezultati kratkoročnega dinamičnega faktorskega modela (nowcast BDP) | AK | Andrej odloži novo datoteko ob vsaki oceni modela; ob reestimaciji se spremenijo tudi pretekle vrednosti | — |
-| mesečni podatki o trošarinah | LF | MF pošlje datoteko, ki jo je treba ročno odložiti v mapo | [out_trosarine_preracuni](output-out_trosarine_preracuni.md) |
-| desezonirani delovno aktivni, registrirani brezposelni, ILO | DR | Denis desezonira podatke in jih odloži v mapo tekočega meseca | [out_gt_si](output-out_gt_si.md) |
-| desezonirani realni izvoz in uvoz blaga | DR | Denis desezonira podatke in jih odloži v mapo tekočega meseca | [out_gt_si](output-out_gt_si.md) |
-| plače za GT tabelo | DR | Denis posodobi datoteko | [out_gt_si](output-out_gt_si.md) |
-| donosnosti 10-letnih obveznic | MP | Marjan ročno dopiše mesec | [out_gt_si](output-out_gt_si.md) |
-| SURS koledar objav | — | samodejno | [out_gt_si](output-out_gt_si.md) |
-| datumi objav ZRSZ | — | ročno, enkrat letno s https://www.ess.gov.si/partnerji/trg-dela/koledar-objav/ | [out_gt_si](output-out_gt_si.md) |
+| Vir | Kdo | Kdaj pride | Preverjanje | Vpliva na |
+|---|---|---|---|---|
+| SiStat PX tabele | — | samodejno, po koledarju objav SURS | — | [out_indicator_report](output-out_indicator_report.md), [out_eo_tabele](output-out_eo_tabele.md), [out_gt_si](output-out_gt_si.md) |
+| BS PX tabele | — | samodejno; BS objavlja nepravilno, zato tečemo dnevno | — | [out_gt_si](output-out_gt_si.md) |
+| Eurostat API | — | samodejno | — | [out_gt_si](output-out_gt_si.md) |
+| ECB Data Portal | — | samodejno | — | [out_gt_si](output-out_gt_si.md) |
+| ICE gasoil futures | — | samodejno, delovni dnevi | — | — |
+| tedenski izvoz davčnih računov FURS | — | FURS tedensko odloži zip; če je najnovejši starejši od 10 dni, runner javi ISSUES | — | — |
+| metapodatki davčnih serij | UDB | ročno, ob novih serijah | — | — |
+| World Bank commodity prices (CMO) | — | samodejno, mesečno v začetku meseca | — | — |
+| poraba elektrike po odjemnih skupinah | AK | Andrej odloži novo datoteko v mapo | — | — |
+| finančna vzdržnost gospodinjstev | HM | ročno odložena datoteka | — | — |
+| masa plač in prejemniki plač po SKD | DR | Denis posodobi datoteko po objavi SURS (~45 dni po koncu meseca) | — | [out_eo_tabele](output-out_eo_tabele.md) |
+| rezultati kratkoročnega dinamičnega faktorskega modela (nowcast BDP) | AK | Andrej odloži novo datoteko ob vsaki oceni modela; ob reestimaciji se spremenijo tudi pretekle vrednosti | feeder preveri imena stolpcev na listih Q in M; če Andrej v modelu kaj preimenuje, feeder ustavi in javi ISSUES z novimi imeni | — |
+| mesečni podatki o trošarinah | LF | MF pošlje datoteko, ki jo je treba ročno odložiti v mapo | — | [out_trosarine_preracuni](output-out_trosarine_preracuni.md) |
+| desezonirani delovno aktivni, registrirani brezposelni, ILO | DR | Denis desezonira podatke in jih odloži v mapo tekočega meseca | — | [out_gt_si](output-out_gt_si.md) |
+| desezonirani realni izvoz in uvoz blaga | DR | Denis desezonira podatke in jih odloži v mapo tekočega meseca | — | [out_gt_si](output-out_gt_si.md) |
+| plače za GT tabelo | DR | Denis posodobi datoteko | — | [out_gt_si](output-out_gt_si.md) |
+| donosnosti 10-letnih obveznic | MP | Marjan ročno dopiše mesec | — | [out_gt_si](output-out_gt_si.md) |
+| SURS koledar objav | — | samodejno | — | [out_gt_si](output-out_gt_si.md) |
+| datumi objav ZRSZ | — | ročno, enkrat letno s https://www.ess.gov.si/partnerji/trg-dela/koledar-objav/ | — | [out_gt_si](output-out_gt_si.md) |
 
 ## Odprte točke
 
@@ -88,7 +88,6 @@ Generirano iz `registry/pipelines.yml` z `R/registry/render_registry.R`. Ne urej
 - warning: umar-add_series_metadata/add_metadata: no reads/writes yet
 - warning: umar-update_indicator_report/indicator_report_manual: no reads/writes yet
 - warning: spicka-posodobitev_tabele_zaposlenih/spicka: no reads/writes yet
-- warning: bat not in any task: batch-scripts/jk-update_smtk_data.bat
 - warning: bat not in any task: batch-scripts/local-surs-changes-api-update.bat
 - warning: bat not in any task: batch-scripts/mf_database_update_and_excels.bat
 - warning: bat not in any task: batch-scripts/umar_dd_app_start.bat

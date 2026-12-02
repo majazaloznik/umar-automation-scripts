@@ -44,10 +44,10 @@ flowchart LR
 
 ## Viri
 
-| Vir | Kdo | Kje | Kdaj pride |
-|---|---|---|---|
-| SiStat PX tabele | — | pxweb.stat.si | samodejno, po koledarju objav SURS |
-| masa plač in prejemniki plač po SKD | DR | Users/DRogan/EO/Plače (nove SKD skupine).xlsx | Denis posodobi datoteko po objavi SURS (~45 dni po koncu meseca) |
+| Vir | Kdo | Kje | Kdaj pride | Preverjanje |
+|---|---|---|---|---|
+| SiStat PX tabele | — | pxweb.stat.si | samodejno, po koledarju objav SURS | — |
+| masa plač in prejemniki plač po SKD | DR | Users/DRogan/EO/Plače (nove SKD skupine).xlsx | Denis posodobi datoteko po objavi SURS (~45 dni po koncu meseca) | — |
 
 ## Taski
 

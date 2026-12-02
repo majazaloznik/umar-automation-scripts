@@ -70,18 +70,18 @@ flowchart LR
 
 ## Viri
 
-| Vir | Kdo | Kje | Kdaj pride |
-|---|---|---|---|
-| desezonirani delovno aktivni, registrirani brezposelni, ILO | DR | DESEZONIRANJE/Trg dela/<serija>/Leto YYYY/MM/ | Denis desezonira podatke in jih odloži v mapo tekočega meseca |
-| desezonirani realni izvoz in uvoz blaga | DR | DESEZONIRANJE/Zunanja trgovina/<serija>/Leto YYYY/MM/ | Denis desezonira podatke in jih odloži v mapo tekočega meseca |
-| plače za GT tabelo | DR | Users/DRogan/GT/GT-place (REK).xlsx, list "tgg - tabela" | Denis posodobi datoteko |
-| donosnosti 10-letnih obveznic | MP | data/donosnosti/Donosnosti_10Ya.xlsx, list Mesecno | Marjan ročno dopiše mesec |
-| SURS koledar objav | — | stat.si ReleaseCalendarCsv | samodejno |
-| datumi objav ZRSZ | — | R/gt-tabela-si-update.R, vektor zrsz_days (v kodi!) | ročno, enkrat letno s https://www.ess.gov.si/partnerji/trg-dela/koledar-objav/ |
-| BS PX tabele | — | px.bsi.si | samodejno; BS objavlja nepravilno, zato tečemo dnevno |
-| SiStat PX tabele | — | pxweb.stat.si | samodejno, po koledarju objav SURS |
-| ECB Data Portal | — | data.ecb.europa.eu | samodejno |
-| Eurostat API | — | ec.europa.eu/eurostat | samodejno |
+| Vir | Kdo | Kje | Kdaj pride | Preverjanje |
+|---|---|---|---|---|
+| desezonirani delovno aktivni, registrirani brezposelni, ILO | DR | DESEZONIRANJE/Trg dela/<serija>/Leto YYYY/MM/ | Denis desezonira podatke in jih odloži v mapo tekočega meseca | — |
+| desezonirani realni izvoz in uvoz blaga | DR | DESEZONIRANJE/Zunanja trgovina/<serija>/Leto YYYY/MM/ | Denis desezonira podatke in jih odloži v mapo tekočega meseca | — |
+| plače za GT tabelo | DR | Users/DRogan/GT/GT-place (REK).xlsx, list "tgg - tabela" | Denis posodobi datoteko | — |
+| donosnosti 10-letnih obveznic | MP | data/donosnosti/Donosnosti_10Ya.xlsx, list Mesecno | Marjan ročno dopiše mesec | — |
+| SURS koledar objav | — | stat.si ReleaseCalendarCsv | samodejno | — |
+| datumi objav ZRSZ | — | R/gt-tabela-si-update.R, vektor zrsz_days (v kodi!) | ročno, enkrat letno s https://www.ess.gov.si/partnerji/trg-dela/koledar-objav/ | — |
+| BS PX tabele | — | px.bsi.si | samodejno; BS objavlja nepravilno, zato tečemo dnevno | — |
+| SiStat PX tabele | — | pxweb.stat.si | samodejno, po koledarju objav SURS | — |
+| ECB Data Portal | — | data.ecb.europa.eu | samodejno | — |
+| Eurostat API | — | ec.europa.eu/eurostat | samodejno | — |
 
 ## Taski
 

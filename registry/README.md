@@ -41,7 +41,7 @@ tasks:
         reads:  [store_a, src_b]
         writes: [store_c]
 
-sources:  {<id>: {what, owner, where, arrives}}   # arrives: kdo/kdaj, v slovenščini
+sources:  {<id>: {what, owner, where, arrives, checks}}   # arrives: kdo/kdaj; checks: kaj feeder preveri, v slovenščini
 stores:   {<id>: {what, where}}
 outputs:  {<id>: {what, type, where, users}}
 ```

@@ -28,9 +28,9 @@ flowchart LR
 
 ## Viri
 
-| Vir | Kdo | Kje | Kdaj pride |
-|---|---|---|---|
-| SiStat PX tabele | — | pxweb.stat.si | samodejno, po koledarju objav SURS |
+| Vir | Kdo | Kje | Kdaj pride | Preverjanje |
+|---|---|---|---|---|
+| SiStat PX tabele | — | pxweb.stat.si | samodejno, po koledarju objav SURS | — |
 
 ## Taski
 

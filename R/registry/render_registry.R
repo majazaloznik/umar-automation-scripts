@@ -120,7 +120,7 @@ check_registry <- function(r, schtasks = NULL) {
   allowed <- list(
     tasks   = c("scheduler", "schedule", "bat", "log", "email", "r", "after", "rerun_note", "notes", "steps"),
     steps   = c("script", "reads", "writes"),
-    sources = c("what", "owner", "where", "arrives"),
+    sources = c("what", "owner", "where", "arrives", "checks"),
     stores  = c("what", "where"),
     outputs = c("what", "type", "where", "users"))
   check_keys <- function(items, ok, label)
@@ -293,9 +293,9 @@ render_docs <- function(r, problems) {
       paste0("`", oid, "` · ", o$type %||% "", " · ", o$where %||% ""), "",
       paste("Uporabniki:", paste(unlist(o$users), collapse = ", ")), "",
       "## Od kod pride", "", mermaid(up, r$nodes, r$edges, reg), "",
-      "## Viri", "", "| Vir | Kdo | Kje | Kdaj pride |", "|---|---|---|---|",
+      "## Viri", "", "| Vir | Kdo | Kje | Kdaj pride | Preverjanje |", "|---|---|---|---|---|",
       purrr::map_chr(srcs, \(s) { x <- reg$sources[[s]]
-      sprintf("| %s | %s | %s | %s |", md_esc(x$what), md_esc(x$owner), md_esc(x$where), md_esc(x$arrives)) }),
+      sprintf("| %s | %s | %s | %s | %s |", md_esc(x$what), md_esc(x$owner), md_esc(x$where), md_esc(x$arrives), md_esc(x$checks)) }),
       "", "## Taski", "", "| Task | Kdaj | .bat | Log |", "|---|---|---|---|",
       purrr::map_chr(tasks, \(t) { x <- reg$tasks[[t]]
       sprintf("| [%s](task-%s.md) | %s | `%s` | `%s` |", t, t, md_esc(x$schedule), x$bat %||% "", fmt_log(x$log)) })))
@@ -330,7 +330,7 @@ render_docs <- function(r, problems) {
   # index
   src_rows <- purrr::map_chr(names(reg$sources), \(s) { x <- reg$sources[[s]]
   outs <- downstream_outputs(s, r$edges, r$nodes)
-  sprintf("| %s | %s | %s | %s |", md_esc(x$what), md_esc(x$owner), md_esc(x$arrives),
+  sprintf("| %s | %s | %s | %s | %s |", md_esc(x$what), md_esc(x$owner), md_esc(x$arrives), md_esc(x$checks),
           if (length(outs)) paste0("[", outs, "](output-", outs, ".md)", collapse = ", ") else "—") })
   w("index.md", c(
     "# UMAR pipelines", "",
@@ -342,7 +342,7 @@ render_docs <- function(r, problems) {
     "", "## Taski", "", "| Task | Kdaj | Log |", "|---|---|---|",
     purrr::imap_chr(reg$tasks, \(t, id)
                     sprintf("| [%s](task-%s.md) | %s | `%s` |", id, id, md_esc(t$schedule), fmt_log(t$log))),
-    "", "## Viri", "", "| Vir | Kdo | Kdaj pride | Vpliva na |", "|---|---|---|---|", src_rows,
+    "", "## Viri", "", "| Vir | Kdo | Kdaj pride | Preverjanje | Vpliva na |", "|---|---|---|---|---|", src_rows,
     if (nrow(problems)) c("", "## Odprte točke", "", paste0("- ", problems$level, ": ", problems$msg))))
 }
 
