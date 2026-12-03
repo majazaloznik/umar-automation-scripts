@@ -15,8 +15,7 @@ source("R/common/admin-common.R")   # platform_con()
 run <- UmarDataBotR::run_start(
   "desez_update_database",
   maintainer = "maja.zaloznik@gmail.com",
-  recipients = c("maja.zaloznik@gmail.com", "denis.rogan@gov.si", "andrej.kustrin@gov.si",
-                 "mojca.koprivnikar@gov.si"),
+  recipients = c("maja.zaloznik@gmail.com"),
   heartbeat  = TRUE,
   user_intro = paste("To je avtomatsko generirano sporo\u010dilo o posodobitvi",
                      "podatkov iz mape DESEZONIRANJE."))
@@ -37,6 +36,27 @@ UmarDataBotR::with_run(run, {
   UmarDataBotR::run_summary(run, "Uvo\u017eeni podatki: %s",
                             if (length(inserted)) paste(names(inserted), inserted, sep = " = ", collapse = ", ")
                             else "nobenih")
+
+  # per-person notices: whoever is on `notify` for a source whose table got data
+  if (length(inserted) > 0) UmarDataBotR::run_step(run, "notify source owners", {
+    cfg <- DESEZONIRANJEfetchR::desezoniranje_config
+    updated_tables <- unique(sub("_.*$", "", names(inserted)))
+    who <- purrr::map(cfg, \(s) if (s$table_id %in% updated_tables)
+      data.frame(initials = s$notify %||% character(), table = s$table_id))
+    who <- unique(purrr::list_rbind(who))
+    if (nrow(who) > 0) {
+      who$email <- purrr::map_chr(who$initials, \(i)
+                                  UMARaccessR::sql_get_email_from_author_initials(i, con) %||% NA_character_)
+      unknown <- unique(who$initials[is.na(who$email)])
+      if (length(unknown)) UmarDataBotR::log_msg("no email for initials: %s", toString(unknown))
+      UmarDataBotR::bot_auth()
+      purrr::iwalk(split(who$table, who$email), \(tables, to) UmarDataBotR::send_bot_email(
+        to, "Posodobitev: desezonirani podatki",
+        paste0("Na bazo so prene\u0161eni novi desezonirani podatki za tabele: ",
+               paste(sort(unique(tables)), collapse = ", "),
+               ".<br><br>Tvoj Umar Data Bot &#129302;")))
+    }
+  }, critical = FALSE)
 
   if (length(inserted) > 0) {
     # result names are <table code>_<SA|Orig>
