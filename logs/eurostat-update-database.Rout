@@ -1,5 +1,5 @@
-[2026-12-05 23:00:16] UMAR proxy is set!
-Run started: 2026-12-05 23:00:17 
+[2026-12-06 11:00:16] UMAR proxy is set!
+Run started: 2026-12-06 11:00:17 
 
 Attaching package: 'dplyr'
 
@@ -211,8 +211,32 @@ Skipping import for teiis550 due to vintage preparation issue: These vintages fo
 =================================================================
 Importing data points from: teimf040
 =================================================================
-Note: These vintages for table teimf040 are not new, they will not be inserted again.
-Skipping import for teimf040 due to vintage preparation issue: These vintages for table teimf040 are not new, they will not be inserted again.
+
+=== PostgreSQL Column Names ===
+interval_id, int_rt, geo, flag, TIME_PERIOD, value, time
+Data loaded into tmp_prepared_data. Sample rows:
+  interval_id int_rt geo flag TIME_PERIOD   value    time
+1           M IRT_M3  EA <NA>  2025-12-01 2.04843 2025M12
+2           M IRT_M3  EA <NA>  2026-01-01 2.02773 2026M01
+3           M IRT_M3  EA <NA>  2026-02-01 2.01130 2026M02
+4           M IRT_M3  EA <NA>  2026-03-01 2.10941 2026M03
+5           M IRT_M3  EA <NA>  2026-04-01 2.17530 2026M04
+Matching dimensions:
+  - geo (ID: 711)
+  - Matched dimension: geo -> column: geo
+Updated series_id for 12 rows
+Updated vintage_id for 12 rows
+After matching. Sample rows:
+  interval_id int_rt geo flag TIME_PERIOD   value    time series_id vintage_id
+1           M IRT_M3  EA <NA>  2025-12-01 2.04843 2025M12    117535    7538592
+2           M IRT_M3  EA <NA>  2026-01-01 2.02773 2026M01    117535    7538592
+3           M IRT_M3  EA <NA>  2026-02-01 2.01130 2026M02    117535    7538592
+4           M IRT_M3  EA <NA>  2026-03-01 2.10941 2026M03    117535    7538592
+5           M IRT_M3  EA <NA>  2026-04-01 2.17530 2026M04    117535    7538592
+Rows with both series_id and vintage_id: 12
+Inserted 0 new periods
+Inserted 12 new data points
+Inserted 0 new flags
 
 =================================================================
 Importing data points from: teimf050
@@ -305,10 +329,10 @@ Note: These vintages for table irt_lt_mcby_m are not new, they will not be inser
 Skipping import for irt_lt_mcby_m due to vintage preparation issue: These vintages for table irt_lt_mcby_m are not new, they will not be inserted again.
 Calculating hashes for new vintages...
 Removed 3 empty vintages.
-Processed 100/314 vintages
-Processed 200/314 vintages
-Processed 300/314 vintages
-Processed 314/314 vintages
+Processed 100/315 vintages
+Processed 200/315 vintages
+Processed 300/315 vintages
+Processed 315/315 vintages
 All vintage hashes updated successfully
 Processing single table ID 343...
 Processing table 1/1: ID 343, keep_vintage = TRUE
@@ -512,7 +536,6 @@ Table ID 362: Deleted 0 older vintages and 0 redundant vintages
 Cleanup completed: Processed 1 tables
 Deleted 0 vintages from tables with keep_vintage = FALSE
 Deleted 0 redundant vintages from tables with keep_vintage = TRUE
-Cleanup completed successfully. Removing progress file.
 Calculating hashes for new vintages...
 No empty vintages found.
 Processed 100/314 vintages
@@ -658,9 +681,9 @@ All vintage hashes updated successfully
 Processing single table ID 373...
 Processing table 1/1: ID 373, keep_vintage = FALSE
 Table ID 373: Transaction committed successfully
-Table ID 373: Deleted 0 older vintages and 0 redundant vintages
+Table ID 373: Deleted 1 older vintages and 0 redundant vintages
 Cleanup completed: Processed 1 tables
-Deleted 0 vintages from tables with keep_vintage = FALSE
+Deleted 1 vintages from tables with keep_vintage = FALSE
 Deleted 0 redundant vintages from tables with keep_vintage = TRUE
 Cleanup completed successfully. Removing progress file.
 Calculating hashes for new vintages...
@@ -888,3 +911,6 @@ Cleanup completed: Processed 1 tables
 Deleted 0 vintages from tables with keep_vintage = FALSE
 Deleted 0 redundant vintages from tables with keep_vintage = TRUE
 Cleanup completed successfully. Removing progress file.
+Warning message:
+In file.remove(progress_file) :
+  cannot remove file 'vintage_cleanup_progress.rds', reason 'Permission denied'
