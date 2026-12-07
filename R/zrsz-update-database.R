@@ -1,4 +1,4 @@
-# devtools::install_github("majazaloznik/ZRSZfetchR")
+# pak::pkg_install("majazaloznik/ZRSZfetchR")
 
 library(ZRSZfetchR)
 
