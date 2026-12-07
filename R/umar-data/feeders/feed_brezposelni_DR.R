@@ -11,6 +11,7 @@ target <- "\\\\192.168.38.7\\public$\\Avtomatizacija\\umar-data\\DR\\umar_serije
 min6 <- ZRSZfetchR::extract_min6_series(base)
 names(min6) <- c("period", "UMAR-ZRSZ--DR010--2--S--S--M")
 
+min1 <- ZRSZfetchR::extract_min1_series(base)
 min1_codes <- c(
   pr       = "UMAR-ZRSZ--DR011--2--S--S--M",     # B13
   pr_pz    = "UMAR-ZRSZ--DR011--IPZ--S--S--M",   # B14
