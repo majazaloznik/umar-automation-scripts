@@ -52,7 +52,7 @@ flowchart LR
 |---|---|---|---|---|
 | SiStat PX tabele | — | pxweb.stat.si | samodejno, po koledarju objav SURS | — |
 | masa plač in prejemniki plač po SKD | DR | Users/DRogan/EO/Plače (nove SKD skupine).xlsx | Denis posodobi datoteko po objavi SURS (~45 dni po koncu meseca) | — |
-| brezposelni po razlogih prijave/odjave | DR | data\brezposelni\MIN tabele\ MIN-1 in MIN-6 .xlsx tabele | MIN tabele odloži DR začetek meseca | MIN-6 išče vrstico po besedilu; MIN-1 zaenkrat še ne |
+| brezposelni po razlogih prijave/odjave | DR | data\brezposelni\MIN tabele\ MIN-1 in MIN-6 .xlsx tabele | MIN tabele odloži DR začetek meseca | v MIN_1 in MIN_6 preveri pravilno vrstico v prvem stolpcu. |
 
 ## Taski
 

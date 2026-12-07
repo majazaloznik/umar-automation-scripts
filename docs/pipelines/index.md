@@ -64,7 +64,7 @@ Generirano iz `registry/pipelines.yml` z `R/registry/render_registry.R`. Ne urej
 | donosnosti 10-letnih obveznic | MP | Marjan ročno dopiše mesec | — | [out_gt_si](output-out_gt_si.md) |
 | SURS koledar objav | — | samodejno | — | [out_gt_si](output-out_gt_si.md) |
 | datumi objav ZRSZ | — | ročno, enkrat letno s https://www.ess.gov.si/partnerji/trg-dela/koledar-objav/ | — | [out_gt_si](output-out_gt_si.md) |
-| brezposelni po razlogih prijave/odjave | DR | MIN tabele odloži DR začetek meseca | MIN-6 išče vrstico po besedilu; MIN-1 zaenkrat še ne | [out_eo_tabele](output-out_eo_tabele.md) |
+| brezposelni po razlogih prijave/odjave | DR | MIN tabele odloži DR začetek meseca | v MIN_1 in MIN_6 preveri pravilno vrstico v prvem stolpcu. | [out_eo_tabele](output-out_eo_tabele.md) |
 
 ## Odprte točke
 
