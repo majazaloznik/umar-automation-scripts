@@ -64,6 +64,7 @@ Generirano iz `registry/pipelines.yml` z `R/registry/render_registry.R`. Ne urej
 | donosnosti 10-letnih obveznic | MP | Marjan ročno dopiše mesec | — | [out_gt_si](output-out_gt_si.md) |
 | SURS koledar objav | — | samodejno | — | [out_gt_si](output-out_gt_si.md) |
 | datumi objav ZRSZ | — | ročno, enkrat letno s https://www.ess.gov.si/partnerji/trg-dela/koledar-objav/ | — | [out_gt_si](output-out_gt_si.md) |
+| brezposelni po razlogih prijave/odjave | DR | MIN tabele odloži DR začetek meseca | MIN-6 išče vrstico po besedilu; MIN-1 zaenkrat še ne | [out_eo_tabele](output-out_eo_tabele.md) |
 
 ## Odprte točke
 
@@ -73,6 +74,7 @@ Generirano iz `registry/pipelines.yml` z `R/registry/render_registry.R`. Ne urej
 - warning: eo_tabele_update/eo_06_pb: no reads/writes yet
 - warning: eo_tabele_update/eo_07_fin_trgi: no reads/writes yet
 - warning: eo_tabele_update/eo_08_jf: no reads/writes yet
+- error: desez-update-database-daily/desez_import: script not found: R/desez-update-database.R
 - warning: desez-update-database-daily/desez_import: no reads/writes yet
 - warning: donosnosti-update-database/donosnosti_import: no reads/writes yet
 - warning: ecb_tecaji-update_daily/tecaji_daily: no reads/writes yet

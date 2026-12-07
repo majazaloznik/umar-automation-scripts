@@ -10,12 +10,14 @@ Uporabniki: TODO
 flowchart LR
   src_surs["src_surs"]:::source
   src_denis_place["src_denis_place<br/>DR"]:::source
+  src_zrsz_min["src_zrsz_min<br/>DR"]:::source
   platform_SURS["platform_SURS<br/>SURS tabele na platformi"]:::store
   platform_UMAR_DR["platform_UMAR_DR<br/>tabele DR0xx na platformi"]:::store
   umardata_DR["umardata_DR<br/>umar-data/DR/umar_serije_poda…"]:::store
   out_eo_tabele["out_eo_tabele<br/>EO tabele (ID, EX; SLO in ENG)"]:::output
   subgraph task_umar_add_data["task: umar-add_data"]
     feed_place_DR["feed_place_DR"]:::step
+    feed_brezposelni_DR["feed_brezposelni_DR"]:::step
     ingest_DR["ingest_DR"]:::step
   end
   style task_umar_add_data fill:none,stroke:#888780,stroke-dasharray:4 3,color:#888780
@@ -29,6 +31,8 @@ flowchart LR
   style task_eo_tabele_update fill:none,stroke:#888780,stroke-dasharray:4 3,color:#888780
   src_denis_place --> feed_place_DR
   feed_place_DR --> umardata_DR
+  src_zrsz_min --> feed_brezposelni_DR
+  feed_brezposelni_DR --> umardata_DR
   umardata_DR --> ingest_DR
   ingest_DR --> platform_UMAR_DR
   src_surs --> surs_import
@@ -48,6 +52,7 @@ flowchart LR
 |---|---|---|---|---|
 | SiStat PX tabele | — | pxweb.stat.si | samodejno, po koledarju objav SURS | — |
 | masa plač in prejemniki plač po SKD | DR | Users/DRogan/EO/Plače (nove SKD skupine).xlsx | Denis posodobi datoteko po objavi SURS (~45 dni po koncu meseca) | — |
+| brezposelni po razlogih prijave/odjave | DR | data\brezposelni\MIN tabele\ MIN-1 in MIN-6 .xlsx tabele | MIN tabele odloži DR začetek meseca | MIN-6 išče vrstico po besedilu; MIN-1 zaenkrat še ne |
 
 ## Taski
 

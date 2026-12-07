@@ -29,6 +29,7 @@ flowchart LR
   src_denis_place["src_denis_place<br/>DR"]:::source
   src_smtk["src_smtk<br/>AK"]:::source
   src_mf_trosarine["src_mf_trosarine<br/>LF"]:::source
+  src_zrsz_min["src_zrsz_min<br/>DR"]:::source
   platform_UMAR_AK["platform_UMAR_AK<br/>tabele AK0xx na platformi"]:::store
   platform_UMAR_DR["platform_UMAR_DR<br/>tabele DR0xx na platformi"]:::store
   platform_UMAR_HM["platform_UMAR_HM<br/>tabele HM0xx na platformi"]:::store
@@ -51,6 +52,7 @@ flowchart LR
     feed_place_DR["feed_place_DR"]:::step
     feed_smtk_JK["feed_smtk_JK"]:::step
     feed_trosarine_LF["feed_trosarine_LF"]:::step
+    feed_brezposelni_DR["feed_brezposelni_DR"]:::step
     ingest_AK["ingest_AK"]:::step
     ingest_DR["ingest_DR"]:::step
     ingest_HM["ingest_HM"]:::step
@@ -73,6 +75,8 @@ flowchart LR
   feed_smtk_JK --> umardata_JK
   src_mf_trosarine --> feed_trosarine_LF
   feed_trosarine_LF --> umardata_LF
+  src_zrsz_min --> feed_brezposelni_DR
+  feed_brezposelni_DR --> umardata_DR
   umardata_AK --> ingest_AK
   ingest_AK --> platform_UMAR_AK
   umardata_DR --> ingest_DR

@@ -85,6 +85,10 @@ tasks:
         script: R/umar-data/feeders/feed_trosarine_LF.R
         reads: [src_mf_trosarine]
         writes: [umardata_LF]
+      feed_brezposelni_DR:
+        script: R/umar-data/feeders/feed_brezposelni_DR.R
+        reads: [src_zrsz_min]
+        writes: [umardata_DR]
       # one ingest step per umar-data folder, as in the log ("OK: ingest DR")
       ingest_AK:    {script: R/umar-data/umar_data_update.R, reads: [umardata_AK], writes: [platform_UMAR_AK]}
       ingest_DR:    {script: R/umar-data/umar_data_update.R, reads: [umardata_DR], writes: [platform_UMAR_DR]}
@@ -410,6 +414,12 @@ sources:
     what: datumi objav ZRSZ
     where: R/gt-tabela-si-update.R, vektor zrsz_days (v kodi!)
     arrives: ročno, enkrat letno s https://www.ess.gov.si/partnerji/trg-dela/koledar-objav/
+  src_zrsz_min:
+    what: brezposelni po razlogih prijave/odjave
+    owner: DR
+    where: data\brezposelni\MIN tabele\ MIN-1 in MIN-6 .xlsx tabele
+    arrives: MIN tabele odloži DR začetek meseca
+    checks: MIN-6 išče vrstico po besedilu; MIN-1 zaenkrat še ne
 
 # ==============================================================================
 stores:
