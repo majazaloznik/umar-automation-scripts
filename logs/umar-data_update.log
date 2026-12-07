@@ -1,88 +1,53 @@
-[2026-12-07 14:40:46] UMAR proxy is set!
-[2026-12-07 14:40:46] Run started: umar_data_update
-[2026-12-07 14:40:46] start processing feeder files
-[2026-12-07 14:40:46] MIN tabele | start
-[2026-12-07 14:40:54] FAILED: feed_brezposelni_DR -- object 'min1' not found
-[2026-12-07 14:40:54] commodity prices | start
-[2026-12-07 14:40:56] umar_serije_podatki_UB.xlsx [M]: no changes
-[2026-12-07 14:40:56] OK: feed_commodity_prices_UB
-[2026-12-07 14:40:56] elektrika | start
-[2026-12-07 14:40:56] elektrika: using Poraba el. po odjemnih skupinah za Majo.xlsx
-[2026-12-07 14:40:56] umar_serije_podatki_AK.xlsx [M]: no changes
-[2026-12-07 14:40:56] OK: feed_elektrika_AK
-[2026-12-07 14:40:56] finanèna vzdržnost | start
-[2026-12-07 14:40:56] finanèna vzdržnost: using FinancialDistress_0926.xlsx
-[2026-12-07 14:40:56] umar_serije_podatki_HM.xlsx [M]: no changes
-[2026-12-07 14:40:56] OK: feed_fin_vzdrznost_HM
-[2026-12-07 14:40:57] plaèe | start
-[2026-12-07 14:40:57] umar_serije_podatki_DR.xlsx [M] DR012: no changes
-[2026-12-07 14:40:58] umar_serije_podatki_DR.xlsx [M] DR013: no changes
-[2026-12-07 14:40:58] OK: feed_place_DR
-[2026-12-07 14:40:58] smtk | start
-[2026-12-07 14:40:58] smtk: using smtk_2026_q4.xlsx
-[2026-12-07 14:41:00] umar_serije_podatki_JK.xlsx [Q] written: 1 new period(s)
-[2026-12-07 14:41:03] umar_serije_podatki_JK.xlsx [M] written: 1 new period(s)
-[2026-12-07 14:41:03] OK: feed_smtk_JK
-[2026-12-07 14:41:03] trošarine | start
-[2026-12-07 14:41:03] trošarine: latest: UMAR FS sep26 trošarine.xlsx  (mtime 2026-11-05 09:53:42)
-[2026-12-07 14:41:03] trošarine: new rows: 40
-[2026-12-07 14:41:04] trošarine: master rows: 261
-[2026-12-07 14:41:04] trošarine: no new data: 2026-09-01 already in master
-[2026-12-07 14:41:04] OK: feed_trosarine_LF
-[2026-12-07 14:41:04] Nova obdobja v umar-data: brezposelni_DR=NA, commodity_prices_UB=0, elektrika_AK=0, fin_vzdrznost_HM=0, place_DR=0, smtk_JK=2, trosarine_LF=0
-[2026-12-07 14:41:04] start database ingest
-[2026-12-07 14:41:05] OK: connect platform
-[2026-12-07 14:41:24] OK: ingest AJPES
-[2026-12-07 14:41:25] OK: ingest AK
-[2026-12-07 14:41:27] OK: ingest CE
-[2026-12-07 14:41:34] OK: ingest DR
-[2026-12-07 14:41:35] OK: ingest HM
-[2026-12-07 14:41:37] OK: ingest JK
-[2026-12-07 14:41:42] OK: ingest LF
-[2026-12-07 14:41:43] OK: ingest MH
-[2026-12-07 14:41:46] OK: ingest MK
-[2026-12-07 14:41:51] OK: ingest UB
-[2026-12-07 14:41:52] OK: ingest UDB
-[2026-12-07 14:41:52] Uvoženi podatki: JK=972
-Auto-refreshing stale OAuth token.
-[2026-12-07 14:41:54] OK: author emails
-[2026-12-07 14:41:54] start postprocessing in database
-[2026-12-07 14:41:54] OK: find affected tables
-Calculating hashes for new vintages...
-No empty vintages found.
-Processed 100/318 vintages
-Processed 200/318 vintages
-Processed 300/318 vintages
-Processed 318/318 vintages
-All vintage hashes updated successfully
-Processing single table ID 260...
-Processing table 1/1: ID 260, keep_vintage = FALSE
-Table ID 260: Transaction committed successfully
-Table ID 260: Deleted 2 older vintages and 0 redundant vintages
-Cleanup completed: Processed 1 tables
-Deleted 2 vintages from tables with keep_vintage = FALSE
-Deleted 0 redundant vintages from tables with keep_vintage = TRUE
-Cleanup completed successfully. Removing progress file.
-[2026-12-07 14:42:14] OK: vintage_cleanup 260
-Calculating hashes for new vintages...
-No empty vintages found.
-Processed 100/314 vintages
-Processed 200/314 vintages
-Processed 300/314 vintages
-Processed 314/314 vintages
-All vintage hashes updated successfully
-Processing single table ID 261...
-Processing table 1/1: ID 261, keep_vintage = FALSE
-Table ID 261: Transaction committed successfully
-Table ID 261: Deleted 2 older vintages and 0 redundant vintages
-Cleanup completed: Processed 1 tables
-Deleted 2 vintages from tables with keep_vintage = FALSE
-Deleted 0 redundant vintages from tables with keep_vintage = TRUE
-Cleanup completed successfully. Removing progress file.
-[2026-12-07 14:42:19] OK: vintage_cleanup 261
-[2026-12-07 14:44:39] OK: refresh views
-[2026-12-07 14:44:39] start derived calculations
-[2026-12-07 14:44:42] trošarine preraèuni: database to 2026-09-01, workbook to 2026-09-01, nothing to do
-[2026-12-07 14:44:42] OK: trosarine_monthly_calculations
-[2026-12-07 14:44:42] Run finished: issues (1 issue(s), 0 warning(s))
-[2026-12-07 14:44:43] Sent 1 email(s).
+[2026-12-07 14:49:15] UMAR proxy is set!
+[2026-12-07 14:49:15] Run started: umar_data_update
+[2026-12-07 14:49:15] start processing feeder files
+[2026-12-07 14:49:16] MIN tabele | start
+[2026-12-07 14:49:28] umar_serije_podatki_DR.xlsx [M] MIN-6: no changes
+[2026-12-07 14:49:28] umar_serije_podatki_DR.xlsx [M] MIN-1: no changes
+[2026-12-07 14:49:28] OK: feed_brezposelni_DR
+[2026-12-07 14:49:28] commodity prices | start
+[2026-12-07 14:49:31] umar_serije_podatki_UB.xlsx [M]: no changes
+[2026-12-07 14:49:31] OK: feed_commodity_prices_UB
+[2026-12-07 14:49:31] elektrika | start
+[2026-12-07 14:49:31] elektrika: using Poraba el. po odjemnih skupinah za Majo.xlsx
+[2026-12-07 14:49:31] umar_serije_podatki_AK.xlsx [M]: no changes
+[2026-12-07 14:49:31] OK: feed_elektrika_AK
+[2026-12-07 14:49:31] finanèna vzdržnost | start
+[2026-12-07 14:49:31] finanèna vzdržnost: using FinancialDistress_0926.xlsx
+[2026-12-07 14:49:31] umar_serije_podatki_HM.xlsx [M]: no changes
+[2026-12-07 14:49:31] OK: feed_fin_vzdrznost_HM
+[2026-12-07 14:49:31] plaèe | start
+[2026-12-07 14:49:32] umar_serije_podatki_DR.xlsx [M] DR012: no changes
+[2026-12-07 14:49:32] umar_serije_podatki_DR.xlsx [M] DR013: no changes
+[2026-12-07 14:49:32] OK: feed_place_DR
+[2026-12-07 14:49:32] smtk | start
+[2026-12-07 14:49:32] smtk: using smtk_2026_q4.xlsx
+[2026-12-07 14:49:33] umar_serije_podatki_JK.xlsx [Q]: no changes
+[2026-12-07 14:49:34] umar_serije_podatki_JK.xlsx [M]: no changes
+[2026-12-07 14:49:34] OK: feed_smtk_JK
+[2026-12-07 14:49:34] trošarine | start
+[2026-12-07 14:49:34] trošarine: latest: UMAR FS sep26 trošarine.xlsx  (mtime 2026-11-05 09:53:42)
+[2026-12-07 14:49:34] trošarine: new rows: 40
+[2026-12-07 14:49:35] trošarine: master rows: 261
+[2026-12-07 14:49:35] trošarine: no new data: 2026-09-01 already in master
+[2026-12-07 14:49:35] OK: feed_trosarine_LF
+[2026-12-07 14:49:35] Nova obdobja v umar-data: brezposelni_DR=0, commodity_prices_UB=0, elektrika_AK=0, fin_vzdrznost_HM=0, place_DR=0, smtk_JK=0, trosarine_LF=0
+[2026-12-07 14:49:35] start database ingest
+[2026-12-07 14:49:36] OK: connect platform
+[2026-12-07 14:49:54] OK: ingest AJPES
+[2026-12-07 14:49:55] OK: ingest AK
+[2026-12-07 14:49:56] OK: ingest CE
+[2026-12-07 14:50:04] OK: ingest DR
+[2026-12-07 14:50:05] OK: ingest HM
+[2026-12-07 14:50:06] OK: ingest JK
+[2026-12-07 14:50:11] OK: ingest LF
+[2026-12-07 14:50:13] OK: ingest MH
+[2026-12-07 14:50:15] OK: ingest MK
+[2026-12-07 14:50:20] OK: ingest UB
+[2026-12-07 14:50:21] OK: ingest UDB
+[2026-12-07 14:50:21] Uvoženi podatki: nobenih
+[2026-12-07 14:50:21] start derived calculations
+[2026-12-07 14:50:23] trošarine preraèuni: database to 2026-09-01, workbook to 2026-09-01, nothing to do
+[2026-12-07 14:50:23] OK: trosarine_monthly_calculations
+[2026-12-07 14:50:23] Run finished: ok (0 issue(s), 0 warning(s))
+[2026-12-07 14:50:24] Sent 1 email(s).
