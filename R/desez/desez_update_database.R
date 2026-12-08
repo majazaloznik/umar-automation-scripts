@@ -41,8 +41,8 @@ UmarDataBotR::with_run(run, {
   if (length(inserted) > 0) UmarDataBotR::run_step(run, "notify source owners", {
     cfg <- DESEZONIRANJEfetchR::desezoniranje_config
     updated_tables <- unique(sub("_.*$", "", names(inserted)))
-    who <- purrr::map(cfg, \(s) if (s$table_id %in% updated_tables)
-      data.frame(initials = s$notify %||% character(), table = s$table_id))
+    who <- purrr::map(cfg, \(s) if (s$table_id %in% updated_tables && length(s$notify))
+      data.frame(initials = s$notify, table = s$table_id))
     who <- unique(purrr::list_rbind(who))
     if (nrow(who) > 0) {
       who$email <- purrr::map_chr(who$initials, \(i)
