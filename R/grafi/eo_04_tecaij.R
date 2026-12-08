@@ -43,7 +43,7 @@ con_tecaji <- DBI::dbConnect(RPostgres::Postgres(),
                       client_encoding = "utf8")
 
 DBI::dbExecute(con_tecaji, "set search_path to tecaji")
-Sys.setlocale("LC_CTYPE", "Slovenian_Slovenia.utf8")
+
 raw <- tbl(con_tecaji, "tečaji_četrtletni") |>
   filter(type %in% codes,
          year > 2014,
