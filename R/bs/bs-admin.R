@@ -5,6 +5,7 @@
 #' 2. bs_update_table(px_code)
 #' 3. delete_latest_vintages(table_id)
 #' 4. delete_table(table_id)
+#' 5. archive_table(table_id), then bs_add_table(px_code): BS changed the structure
 
 source("R/common/admin-common.R")
 

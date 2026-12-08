@@ -108,6 +108,58 @@ delete_table <- function(table_id) {
              })
 }
 
+#' Archive a table whose structure has changed at the source
+#'
+#' Keeps the table and all its data, but moves it out of the way so the new
+#' structure can be imported under the original code: the table code gets
+#' `suffix`, its `update` flag is set to `FALSE`, and every series code
+#' `<...>--<code>--<...>` becomes `<...>--<code><suffix>--<...>` with
+#' `live = FALSE`. Runs in one transaction and rolls back if not every series
+#' of the table was renamed. Asks for confirmation. Logged to the table's
+#' source log.
+#'
+#' Follow with the source's add-table function (e.g. [bs_add_table()]) for the
+#' original code. Materialized views pick up the new codes at their next refresh.
+#'
+#' @param table_id platform table id.
+#' @param suffix appended to the table code and to the table code inside the
+#'   series codes.
+#' @return list with `table` and `series`, the number of rows updated, invisibly.
+#' @keywords internal
+archive_table <- function(table_id, suffix = "_archive") {
+  con <- platform_con(); on.exit(DBI::dbDisconnect(con))
+  info <- table_info(con, table_id)
+  old <- info$code
+  new <- paste0(old, suffix)
+  admin_do(info$source,
+           sprintf("archive table %s (%s -> %s)", table_id, old, new),
+           destructive = TRUE,
+           preview = c(sprintf("Table %s: %s -- %s", table_id, old, info$name),
+                       sprintf("Rename to %s, update = FALSE; %d series renamed to --%s--, live = FALSE.",
+                               new, info$n_series, new)),
+           {
+             res <- DBI::dbWithTransaction(con, {
+               n_tbl <- DBI::dbExecute(con,
+                 'UPDATE platform."table" SET code = $1, "update" = FALSE WHERE id = $2',
+                 params = list(new, table_id))
+               n_ser <- DBI::dbExecute(con,
+                 "UPDATE platform.series
+                     SET code = replace(code, '--' || $1 || '--', '--' || $2 || '--'),
+                         live = FALSE
+                   WHERE table_id = $3 AND strpos(code, '--' || $1 || '--') > 0",
+                 params = list(old, new, table_id))
+               if (n_tbl != 1 || n_ser != info$n_series) {
+                 stop(sprintf("renamed %d table(s) and %d of %d series; rolled back",
+                              n_tbl, n_ser, info$n_series), call. = FALSE)
+               }
+               list(table = n_tbl, series = n_ser)
+             })
+             UmarDataBotR::log_msg("archived %s as %s: %d series renamed, live = FALSE",
+                                   old, new, res$series)
+             res
+           })
+}
+
 #' Connect to the platform database
 #'
 #' Opens a new connection to the local `platform` database. The password is
@@ -139,3 +191,5 @@ davcne_con <- function() DBI::dbConnect(RPostgres::Postgres(),
                                           user = "postgres",
                                           password = Sys.getenv("PG_PG_PSW"),
                                           client_encoding = "utf8")
+
+
