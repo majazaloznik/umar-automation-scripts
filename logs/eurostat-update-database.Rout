@@ -1,5 +1,5 @@
-[2026-12-09 11:00:15] UMAR proxy is set!
-Run started: 2026-12-09 11:00:16 
+[2026-12-09 23:00:16] UMAR proxy is set!
+Run started: 2026-12-09 23:00:17 
 
 Attaching package: 'dplyr'
 
@@ -21,26 +21,152 @@ Skipping import for teicp000 due to vintage preparation issue: These vintages fo
 =================================================================
 Importing data points from: teina010
 =================================================================
-Note: These vintages for table teina010 are not new, they will not be inserted again.
-Skipping import for teina010 due to vintage preparation issue: These vintages for table teina010 are not new, they will not be inserted again.
+
+=== PostgreSQL Column Names ===
+interval_id, na_item, s_adj, unit, geo, flag, TIME_PERIOD, value, time
+Data loaded into tmp_prepared_data. Sample rows:
+  interval_id na_item s_adj        unit  geo flag TIME_PERIOD   value   time
+1           Q    B1GQ   SCA MIO_EUR_SCA EA20 <NA>  2023-10-01 3738474 2023Q4
+2           Q    B1GQ   SCA MIO_EUR_SCA EA20 <NA>  2024-01-01 3784739 2024Q1
+3           Q    B1GQ   SCA MIO_EUR_SCA EA20 <NA>  2024-04-01 3808282 2024Q2
+4           Q    B1GQ   SCA MIO_EUR_SCA EA20 <NA>  2024-07-01 3847844 2024Q3
+5           Q    B1GQ   SCA MIO_EUR_SCA EA20 <NA>  2024-10-01 3886746 2024Q4
+Matching dimensions:
+  - geo (ID: 666)
+  - Matched dimension: geo -> column: geo
+Updated series_id for 24 rows
+Updated vintage_id for 24 rows
+After matching. Sample rows:
+  interval_id na_item s_adj        unit  geo flag TIME_PERIOD   value   time
+1           Q    B1GQ   SCA MIO_EUR_SCA EA20 <NA>  2023-10-01 3738474 2023Q4
+2           Q    B1GQ   SCA MIO_EUR_SCA EA20 <NA>  2024-01-01 3784739 2024Q1
+3           Q    B1GQ   SCA MIO_EUR_SCA EA20 <NA>  2024-04-01 3808282 2024Q2
+4           Q    B1GQ   SCA MIO_EUR_SCA EA20 <NA>  2024-07-01 3847844 2024Q3
+5           Q    B1GQ   SCA MIO_EUR_SCA EA20 <NA>  2024-10-01 3886746 2024Q4
+  series_id vintage_id
+1    117498    7540926
+2    117498    7540926
+3    117498    7540926
+4    117498    7540926
+5    117498    7540926
+Rows with both series_id and vintage_id: 24
+Inserted 0 new periods
+Inserted 24 new data points
+Inserted 0 new flags
 
 =================================================================
 Importing data points from: teina011
 =================================================================
-Note: These vintages for table teina011 are not new, they will not be inserted again.
-Skipping import for teina011 due to vintage preparation issue: These vintages for table teina011 are not new, they will not be inserted again.
+
+=== PostgreSQL Column Names ===
+interval_id, na_item, unit, geo, flag, TIME_PERIOD, value, time
+Data loaded into tmp_prepared_data. Sample rows:
+  interval_id na_item       unit  geo flag TIME_PERIOD value   time
+1           Q    B1GQ PCH_Q1_SCA EA20 <NA>  2023-10-01   0.0 2023Q4
+2           Q    B1GQ PCH_Q1_SCA EA20 <NA>  2024-01-01   0.5 2024Q1
+3           Q    B1GQ PCH_Q1_SCA EA20 <NA>  2024-04-01   0.2 2024Q2
+4           Q    B1GQ PCH_Q1_SCA EA20 <NA>  2024-07-01   0.5 2024Q3
+5           Q    B1GQ PCH_Q1_SCA EA20 <NA>  2024-10-01   0.3 2024Q4
+Matching dimensions:
+  - unit (ID: 667)
+  - geo (ID: 668)
+  - Matched dimension: unit -> column: unit
+  - Matched dimension: geo -> column: geo
+Updated series_id for 72 rows
+Updated vintage_id for 72 rows
+After matching. Sample rows:
+  interval_id na_item       unit  geo flag TIME_PERIOD value   time series_id
+1           Q    B1GQ PCH_Q1_SCA EA20 <NA>  2026-07-01   0.4 2026Q3    117499
+2           Q    B1GQ PCH_Q1_SCA EA20 <NA>  2026-04-01   0.7 2026Q2    117499
+3           Q    B1GQ PCH_Q1_SCA EA20 <NA>  2023-10-01   0.0 2023Q4    117499
+4           Q    B1GQ PCH_Q1_SCA EA20 <NA>  2026-01-01   0.0 2026Q1    117499
+5           Q    B1GQ PCH_Q1_SCA EA20 <NA>  2025-10-01   0.2 2025Q4    117499
+  vintage_id
+1    7540928
+2    7540928
+3    7540928
+4    7540928
+5    7540928
+Rows with both series_id and vintage_id: 72
+Inserted 0 new periods
+Inserted 72 new data points
+Inserted 0 new flags
 
 =================================================================
 Importing data points from: teina021
 =================================================================
-Note: These vintages for table teina021 are not new, they will not be inserted again.
-Skipping import for teina021 due to vintage preparation issue: These vintages for table teina021 are not new, they will not be inserted again.
+
+=== PostgreSQL Column Names ===
+interval_id, unit, na_item, geo, flag, TIME_PERIOD, value, time
+Data loaded into tmp_prepared_data. Sample rows:
+  interval_id       unit     na_item  geo flag TIME_PERIOD value   time
+1           Q PCH_Q1_SCA P31_S14_S15 EA20 <NA>  2023-10-01   0.1 2023Q4
+2           Q PCH_Q1_SCA P31_S14_S15 EA20 <NA>  2024-01-01   0.8 2024Q1
+3           Q PCH_Q1_SCA P31_S14_S15 EA20 <NA>  2024-04-01   0.2 2024Q2
+4           Q PCH_Q1_SCA P31_S14_S15 EA20 <NA>  2024-07-01   0.6 2024Q3
+5           Q PCH_Q1_SCA P31_S14_S15 EA20 <NA>  2024-10-01   0.5 2024Q4
+Matching dimensions:
+  - unit (ID: 671)
+  - geo (ID: 672)
+  - Matched dimension: unit -> column: unit
+  - Matched dimension: geo -> column: geo
+Updated series_id for 72 rows
+Updated vintage_id for 72 rows
+After matching. Sample rows:
+  interval_id       unit     na_item  geo flag TIME_PERIOD value   time
+1           Q PCH_Q1_SCA P31_S14_S15 EA20 <NA>  2026-07-01   0.3 2026Q3
+2           Q PCH_Q1_SCA P31_S14_S15 EA20 <NA>  2026-04-01   0.4 2026Q2
+3           Q PCH_Q1_SCA P31_S14_S15 EA20 <NA>  2023-10-01   0.1 2023Q4
+4           Q PCH_Q1_SCA P31_S14_S15 EA20 <NA>  2026-01-01   0.0 2026Q1
+5           Q PCH_Q1_SCA P31_S14_S15 EA20 <NA>  2025-10-01   0.6 2025Q4
+  series_id vintage_id
+1    117505    7540934
+2    117505    7540934
+3    117505    7540934
+4    117505    7540934
+5    117505    7540934
+Rows with both series_id and vintage_id: 72
+Inserted 0 new periods
+Inserted 72 new data points
+Inserted 0 new flags
 
 =================================================================
 Importing data points from: teina041
 =================================================================
-Note: These vintages for table teina041 are not new, they will not be inserted again.
-Skipping import for teina041 due to vintage preparation issue: These vintages for table teina041 are not new, they will not be inserted again.
+
+=== PostgreSQL Column Names ===
+interval_id, na_item, unit, geo, flag, TIME_PERIOD, value, time
+Data loaded into tmp_prepared_data. Sample rows:
+  interval_id na_item       unit  geo flag TIME_PERIOD value   time
+1           Q    P51G PCH_Q1_SCA EA20 <NA>  2023-10-01   0.6 2023Q4
+2           Q    P51G PCH_Q1_SCA EA20 <NA>  2024-01-01  -1.5 2024Q1
+3           Q    P51G PCH_Q1_SCA EA20 <NA>  2024-04-01  -2.6 2024Q2
+4           Q    P51G PCH_Q1_SCA EA20 <NA>  2024-07-01   1.9 2024Q3
+5           Q    P51G PCH_Q1_SCA EA20 <NA>  2024-10-01   0.6 2024Q4
+Matching dimensions:
+  - unit (ID: 673)
+  - geo (ID: 674)
+  - Matched dimension: unit -> column: unit
+  - Matched dimension: geo -> column: geo
+Updated series_id for 72 rows
+Updated vintage_id for 72 rows
+After matching. Sample rows:
+  interval_id na_item       unit  geo flag TIME_PERIOD value   time series_id
+1           Q    P51G PCH_Q1_SCA EA20 <NA>  2026-07-01  -0.2 2026Q3    117507
+2           Q    P51G PCH_Q1_SCA EA20 <NA>  2026-04-01   0.0 2026Q2    117507
+3           Q    P51G PCH_Q1_SCA EA20 <NA>  2023-10-01   0.6 2023Q4    117507
+4           Q    P51G PCH_Q1_SCA EA20 <NA>  2026-01-01   0.0 2026Q1    117507
+5           Q    P51G PCH_Q1_SCA EA20 <NA>  2025-10-01   0.6 2025Q4    117507
+  vintage_id
+1    7540940
+2    7540940
+3    7540940
+4    7540940
+5    7540940
+Rows with both series_id and vintage_id: 72
+Inserted 0 new periods
+Inserted 72 new data points
+Inserted 0 new flags
 
 =================================================================
 Importing data points from: teina500
@@ -200,11 +326,11 @@ After matching. Sample rows:
 4           M PRC_PRR_DOM   B-E36   NSA I21_NSA EA20 <NA>  2026-08-01 134.2
 5           M PRC_PRR_DOM   B-E36   NSA I21_NSA EA20 <NA>  2026-07-01 131.7
      time series_id vintage_id
-1 2025M12    349076    7540872
-2 2026M10    349076    7540872
-3 2026M09    349076    7540872
-4 2026M08    349076    7540872
-5 2026M07    349076    7540872
+1 2025M12    349076    7540953
+2 2026M10    349076    7540953
+3 2026M09    349076    7540953
+4 2026M08    349076    7540953
+5 2026M07    349076    7540953
 Rows with both series_id and vintage_id: 66
 Inserted 0 new periods
 Inserted 66 new data points
@@ -219,116 +345,20 @@ Skipping import for teiis011 due to vintage preparation issue: These vintages fo
 =================================================================
 Importing data points from: teiis080
 =================================================================
-
-=== PostgreSQL Column Names ===
-interval_id, indic_bt, nace_r2, unit, geo, flag, TIME_PERIOD, value, time
-Data loaded into tmp_prepared_data. Sample rows:
-  interval_id indic_bt nace_r2    unit  geo flag TIME_PERIOD value    time
-1           M      PRD     B-D I21_SCA EA20 <NA>  2025-11-01  98.8 2025M11
-2           M      PRD     B-D I21_SCA EA20 <NA>  2025-12-01  98.5 2025M12
-3           M      PRD     B-D I21_SCA EA20 <NA>  2026-01-01  97.3 2026M01
-4           M      PRD     B-D I21_SCA EA20 <NA>  2026-02-01  97.6 2026M02
-5           M      PRD     B-D I21_SCA EA20 <NA>  2026-03-01  98.0 2026M03
-Matching dimensions:
-  - unit (ID: 700)
-  - geo (ID: 701)
-  - Matched dimension: unit -> column: unit
-  - Matched dimension: geo -> column: geo
-Updated series_id for 66 rows
-Updated vintage_id for 66 rows
-After matching. Sample rows:
-  interval_id indic_bt nace_r2       unit  geo flag TIME_PERIOD value    time
-1           M      PRD     B-D PCH_M12_CA EA20 <NA>  2026-04-01   0.3 2026M04
-2           M      PRD     B-D PCH_M12_CA EA20 <NA>  2025-11-01   2.1 2025M11
-3           M      PRD     B-D PCH_M12_CA EA20 <NA>  2025-12-01   2.3 2025M12
-4           M      PRD     B-D PCH_M12_CA EA20 <NA>  2026-01-01  -1.2 2026M01
-5           M      PRD     B-D PCH_M12_CA EA20 <NA>  2026-02-01  -1.2 2026M02
-  series_id vintage_id
-1    117525    7540875
-2    117525    7540875
-3    117525    7540875
-4    117525    7540875
-5    117525    7540875
-Rows with both series_id and vintage_id: 66
-Inserted 0 new periods
-Inserted 66 new data points
-Inserted 6 new flags
+Note: These vintages for table teiis080 are not new, they will not be inserted again.
+Skipping import for teiis080 due to vintage preparation issue: These vintages for table teiis080 are not new, they will not be inserted again.
 
 =================================================================
 Importing data points from: teiis500
 =================================================================
-
-=== PostgreSQL Column Names ===
-interval_id, indic_bt, nace_r2, unit, geo, flag, TIME_PERIOD, value, time
-Data loaded into tmp_prepared_data. Sample rows:
-  interval_id indic_bt nace_r2    unit  geo flag TIME_PERIOD value    time
-1           M      PRD       F I21_SCA EA20 <NA>  2025-11-01 104.2 2025M11
-2           M      PRD       F I21_SCA EA20 <NA>  2025-12-01 104.4 2025M12
-3           M      PRD       F I21_SCA EA20 <NA>  2026-01-01 103.3 2026M01
-4           M      PRD       F I21_SCA EA20 <NA>  2026-02-01 102.7 2026M02
-5           M      PRD       F I21_SCA EA20 <NA>  2026-03-01 104.7 2026M03
-Matching dimensions:
-  - unit (ID: 702)
-  - geo (ID: 703)
-  - Matched dimension: unit -> column: unit
-  - Matched dimension: geo -> column: geo
-Updated series_id for 66 rows
-Updated vintage_id for 66 rows
-After matching. Sample rows:
-  interval_id indic_bt nace_r2       unit  geo flag TIME_PERIOD value    time
-1           M      PRD       F PCH_M12_CA EA20 <NA>  2026-04-01   0.1 2026M04
-2           M      PRD       F PCH_M12_CA EA20 <NA>  2025-11-01   1.1 2025M11
-3           M      PRD       F PCH_M12_CA EA20 <NA>  2025-12-01   1.1 2025M12
-4           M      PRD       F PCH_M12_CA EA20 <NA>  2026-01-01  -5.6 2026M01
-5           M      PRD       F PCH_M12_CA EA20 <NA>  2026-02-01  -4.2 2026M02
-  series_id vintage_id
-1    117527    7540881
-2    117527    7540881
-3    117527    7540881
-4    117527    7540881
-5    117527    7540881
-Rows with both series_id and vintage_id: 66
-Inserted 0 new periods
-Inserted 66 new data points
-Inserted 6 new flags
+Note: These vintages for table teiis500 are not new, they will not be inserted again.
+Skipping import for teiis500 due to vintage preparation issue: These vintages for table teiis500 are not new, they will not be inserted again.
 
 =================================================================
 Importing data points from: teiis240
 =================================================================
-
-=== PostgreSQL Column Names ===
-interval_id, indic_bt, nace_r2, unit, geo, flag, TIME_PERIOD, value, time
-Data loaded into tmp_prepared_data. Sample rows:
-  interval_id indic_bt nace_r2    unit  geo flag TIME_PERIOD value    time
-1           M  VOL_SLS     G47 I21_SCA EA20 <NA>  2025-11-01 103.9 2025M11
-2           M  VOL_SLS     G47 I21_SCA EA20 <NA>  2025-12-01 103.9 2025M12
-3           M  VOL_SLS     G47 I21_SCA EA20 <NA>  2026-01-01 104.2 2026M01
-4           M  VOL_SLS     G47 I21_SCA EA20 <NA>  2026-02-01 103.7 2026M02
-5           M  VOL_SLS     G47 I21_SCA EA20 <NA>  2026-03-01 104.6 2026M03
-Matching dimensions:
-  - unit (ID: 704)
-  - geo (ID: 705)
-  - Matched dimension: unit -> column: unit
-  - Matched dimension: geo -> column: geo
-Updated series_id for 72 rows
-Updated vintage_id for 72 rows
-After matching. Sample rows:
-  interval_id indic_bt nace_r2    unit  geo flag TIME_PERIOD value    time
-1           M  VOL_SLS     G47 I21_SCA EA20 <NA>  2026-10-01 104.1 2026M10
-2           M  VOL_SLS     G47 I21_SCA EA20 <NA>  2026-09-01 103.7 2026M09
-3           M  VOL_SLS     G47 I21_SCA EA20 <NA>  2026-08-01 104.4 2026M08
-4           M  VOL_SLS     G47 I21_SCA EA20 <NA>  2026-07-01 103.9 2026M07
-5           M  VOL_SLS     G47 I21_SCA EA20 <NA>  2026-06-01 104.7 2026M06
-  series_id vintage_id
-1    349100    7540888
-2    349100    7540888
-3    349100    7540888
-4    349100    7540888
-5    349100    7540888
-Rows with both series_id and vintage_id: 72
-Inserted 0 new periods
-Inserted 72 new data points
-Inserted 0 new flags
+Note: These vintages for table teiis240 are not new, they will not be inserted again.
+Skipping import for teiis240 due to vintage preparation issue: These vintages for table teiis240 are not new, they will not be inserted again.
 
 =================================================================
 Importing data points from: teicp270
@@ -339,40 +369,8 @@ Skipping import for teicp270 due to vintage preparation issue: These vintages fo
 =================================================================
 Importing data points from: teiis550
 =================================================================
-
-=== PostgreSQL Column Names ===
-interval_id, indic_bt, nace_r2, unit, geo, flag, TIME_PERIOD, value, time
-Data loaded into tmp_prepared_data. Sample rows:
-  interval_id indic_bt nace_r2    unit  geo flag TIME_PERIOD value    time
-1           M BPRM_SQM   F_CC1 I21_SCA EA20 <NA>  2025-11-01  82.1 2025M11
-2           M BPRM_SQM   F_CC1 I21_SCA EA20 <NA>  2025-12-01  86.1 2025M12
-3           M BPRM_SQM   F_CC1 I21_SCA EA20 <NA>  2026-01-01  86.3 2026M01
-4           M BPRM_SQM   F_CC1 I21_SCA EA20 <NA>  2026-02-01  85.6 2026M02
-5           M BPRM_SQM   F_CC1 I21_SCA EA20 <NA>  2026-03-01  89.5 2026M03
-Matching dimensions:
-  - unit (ID: 708)
-  - geo (ID: 709)
-  - Matched dimension: unit -> column: unit
-  - Matched dimension: geo -> column: geo
-Updated series_id for 60 rows
-Updated vintage_id for 60 rows
-After matching. Sample rows:
-  interval_id indic_bt nace_r2        unit  geo flag TIME_PERIOD value    time
-1           M BPRM_SQM   F_CC1 PCH_M12_NSA EA20 <NA>  2025-11-01   3.3 2025M11
-2           M BPRM_SQM   F_CC1 PCH_M12_NSA EA20 <NA>  2026-04-01  -2.3 2026M04
-3           M BPRM_SQM   F_CC1 PCH_M12_NSA EA20 <NA>  2026-03-01  14.7 2026M03
-4           M BPRM_SQM   F_CC1 PCH_M12_NSA EA20 <NA>  2026-02-01   3.9 2026M02
-5           M BPRM_SQM   F_CC1 PCH_M12_NSA EA20 <NA>  2026-01-01   3.4 2026M01
-  series_id vintage_id
-1    117533    7540893
-2    117533    7540893
-3    117533    7540893
-4    117533    7540893
-5    117533    7540893
-Rows with both series_id and vintage_id: 60
-Inserted 0 new periods
-Inserted 60 new data points
-Inserted 6 new flags
+Note: These vintages for table teiis550 are not new, they will not be inserted again.
+Skipping import for teiis550 due to vintage preparation issue: These vintages for table teiis550 are not new, they will not be inserted again.
 
 =================================================================
 Importing data points from: teimf040
@@ -395,44 +393,8 @@ Skipping import for teimf200 due to vintage preparation issue: These vintages fo
 =================================================================
 Importing data points from: sts_sepr_m
 =================================================================
-
-=== PostgreSQL Column Names ===
-interval_id, indic_bt, nace_r2, s_adj, unit, geo, flag, TIME_PERIOD, value, time
-Data loaded into tmp_prepared_data. Sample rows:
-  interval_id indic_bt nace_r2 s_adj unit  geo flag TIME_PERIOD value    time
-1           M      PRD H-N_X_K    CA  I15 EA20    i  2015-01-01  93.3 2015M01
-2           M      PRD H-N_X_K    CA  I15 EA20    i  2015-02-01  87.9 2015M02
-3           M      PRD H-N_X_K    CA  I15 EA20    i  2015-03-01  99.5 2015M03
-4           M      PRD H-N_X_K    CA  I15 EA20    i  2015-04-01  96.9 2015M04
-5           M      PRD H-N_X_K    CA  I15 EA20    i  2015-05-01  95.1 2015M05
-Matching dimensions:
-  - nace_r2 (ID: 716)
-  - s_adj (ID: 717)
-  - unit (ID: 718)
-  - geo (ID: 719)
-  - Matched dimension: nace_r2 -> column: nace_r2
-  - Matched dimension: s_adj -> column: s_adj
-  - Matched dimension: unit -> column: unit
-  - Matched dimension: geo -> column: geo
-Updated series_id for 1316 rows
-Updated vintage_id for 1316 rows
-After matching. Sample rows:
-  interval_id indic_bt nace_r2 s_adj unit  geo flag TIME_PERIOD value    time
-1           M      PRD H-N_X_K    CA  I15 EA20    i  2017-05-01 103.5 2017M05
-2           M      PRD H-N_X_K    CA  I15 EA20    i  2015-01-01  93.3 2015M01
-3           M      PRD H-N_X_K    CA  I15 EA20    i  2015-02-01  87.9 2015M02
-4           M      PRD H-N_X_K    CA  I15 EA20    i  2015-03-01  99.5 2015M03
-5           M      PRD H-N_X_K    CA  I15 EA20    i  2015-04-01  96.9 2015M04
-  series_id vintage_id
-1    349106    7540900
-2    349106    7540900
-3    349106    7540900
-4    349106    7540900
-5    349106    7540900
-Rows with both series_id and vintage_id: 1316
-Inserted 0 new periods
-Inserted 1316 new data points
-Inserted 704 new flags
+Note: These vintages for table sts_sepr_m are not new, they will not be inserted again.
+Skipping import for sts_sepr_m due to vintage preparation issue: These vintages for table sts_sepr_m are not new, they will not be inserted again.
 
 =================================================================
 Importing data points from: prc_hicp_manr
@@ -491,8 +453,44 @@ Skipping import for ert_bil_eur_q due to vintage preparation issue: These vintag
 =================================================================
 Importing data points from: namq_10_gdp
 =================================================================
-Note: These vintages for table namq_10_gdp are not new, they will not be inserted again.
-Skipping import for namq_10_gdp due to vintage preparation issue: These vintages for table namq_10_gdp are not new, they will not be inserted again.
+
+=== PostgreSQL Column Names ===
+interval_id, unit, s_adj, na_item, geo, flag, TIME_PERIOD, value, time
+Data loaded into tmp_prepared_data. Sample rows:
+  interval_id       unit s_adj na_item geo flag TIME_PERIOD   value   time
+1           Q CLV10_MEUR   SCA    B1GQ  AT <NA>  1995-01-01 53811.9 1995Q1
+2           Q CLV10_MEUR   SCA    B1GQ  AT <NA>  1995-04-01 54447.4 1995Q2
+3           Q CLV10_MEUR   SCA    B1GQ  AT <NA>  1995-07-01 54773.4 1995Q3
+4           Q CLV10_MEUR   SCA    B1GQ  AT <NA>  1995-10-01 55156.9 1995Q4
+5           Q CLV10_MEUR   SCA    B1GQ  AT <NA>  1996-01-01 55246.0 1996Q1
+Matching dimensions:
+  - unit (ID: 1113)
+  - s_adj (ID: 1114)
+  - na_item (ID: 1115)
+  - geo (ID: 1116)
+  - Matched dimension: unit -> column: unit
+  - Matched dimension: s_adj -> column: s_adj
+  - Matched dimension: na_item -> column: na_item
+  - Matched dimension: geo -> column: geo
+Updated series_id for 1591 rows
+Updated vintage_id for 1591 rows
+After matching. Sample rows:
+  interval_id       unit s_adj na_item geo flag TIME_PERIOD   value   time
+1           Q CLV10_MEUR   SCA    B1GQ  AT <NA>  1995-01-01 53811.9 1995Q1
+2           Q CLV10_MEUR   SCA    B1GQ  AT <NA>  1995-04-01 54447.4 1995Q2
+3           Q CLV10_MEUR   SCA    B1GQ  AT <NA>  1995-07-01 54773.4 1995Q3
+4           Q CLV10_MEUR   SCA    B1GQ  AT <NA>  1995-10-01 55156.9 1995Q4
+5           Q CLV10_MEUR   SCA    B1GQ  AT <NA>  1996-01-01 55246.0 1996Q1
+  series_id vintage_id
+1    394903    7540955
+2    394903    7540955
+3    394903    7540955
+4    394903    7540955
+5    394903    7540955
+Rows with both series_id and vintage_id: 1591
+Inserted 0 new periods
+Inserted 1591 new data points
+Inserted 34 new flags
 
 =================================================================
 Importing data points from: namq_10_lp_ulc
@@ -506,11 +504,11 @@ Importing data points from: irt_lt_mcby_m
 Note: These vintages for table irt_lt_mcby_m are not new, they will not be inserted again.
 Skipping import for irt_lt_mcby_m due to vintage preparation issue: These vintages for table irt_lt_mcby_m are not new, they will not be inserted again.
 Calculating hashes for new vintages...
-Removed 17 empty vintages.
-Processed 100/355 vintages
-Processed 200/355 vintages
-Processed 300/355 vintages
-Processed 355/355 vintages
+Removed 3 empty vintages.
+Processed 100/353 vintages
+Processed 200/353 vintages
+Processed 300/353 vintages
+Processed 353/353 vintages
 All vintage hashes updated successfully
 Processing single table ID 343...
 Processing table 1/1: ID 343, keep_vintage = TRUE
@@ -755,9 +753,9 @@ All vintage hashes updated successfully
 Processing single table ID 365...
 Processing table 1/1: ID 365, keep_vintage = FALSE
 Table ID 365: Transaction committed successfully
-Table ID 365: Deleted 0 older vintages and 0 redundant vintages
+Table ID 365: Deleted 6 older vintages and 0 redundant vintages
 Cleanup completed: Processed 1 tables
-Deleted 0 vintages from tables with keep_vintage = FALSE
+Deleted 6 vintages from tables with keep_vintage = FALSE
 Deleted 0 redundant vintages from tables with keep_vintage = TRUE
 Cleanup completed successfully. Removing progress file.
 Calculating hashes for new vintages...
@@ -785,9 +783,9 @@ All vintage hashes updated successfully
 Processing single table ID 367...
 Processing table 1/1: ID 367, keep_vintage = FALSE
 Table ID 367: Transaction committed successfully
-Table ID 367: Deleted 6 older vintages and 0 redundant vintages
+Table ID 367: Deleted 0 older vintages and 0 redundant vintages
 Cleanup completed: Processed 1 tables
-Deleted 6 vintages from tables with keep_vintage = FALSE
+Deleted 0 vintages from tables with keep_vintage = FALSE
 Deleted 0 redundant vintages from tables with keep_vintage = TRUE
 Cleanup completed successfully. Removing progress file.
 Calculating hashes for new vintages...
@@ -800,9 +798,9 @@ All vintage hashes updated successfully
 Processing single table ID 368...
 Processing table 1/1: ID 368, keep_vintage = FALSE
 Table ID 368: Transaction committed successfully
-Table ID 368: Deleted 6 older vintages and 0 redundant vintages
+Table ID 368: Deleted 0 older vintages and 0 redundant vintages
 Cleanup completed: Processed 1 tables
-Deleted 6 vintages from tables with keep_vintage = FALSE
+Deleted 0 vintages from tables with keep_vintage = FALSE
 Deleted 0 redundant vintages from tables with keep_vintage = TRUE
 Cleanup completed successfully. Removing progress file.
 Calculating hashes for new vintages...
@@ -815,9 +813,9 @@ All vintage hashes updated successfully
 Processing single table ID 369...
 Processing table 1/1: ID 369, keep_vintage = FALSE
 Table ID 369: Transaction committed successfully
-Table ID 369: Deleted 6 older vintages and 0 redundant vintages
+Table ID 369: Deleted 0 older vintages and 0 redundant vintages
 Cleanup completed: Processed 1 tables
-Deleted 6 vintages from tables with keep_vintage = FALSE
+Deleted 0 vintages from tables with keep_vintage = FALSE
 Deleted 0 redundant vintages from tables with keep_vintage = TRUE
 Cleanup completed successfully. Removing progress file.
 Calculating hashes for new vintages...
@@ -845,9 +843,9 @@ All vintage hashes updated successfully
 Processing single table ID 371...
 Processing table 1/1: ID 371, keep_vintage = FALSE
 Table ID 371: Transaction committed successfully
-Table ID 371: Deleted 6 older vintages and 0 redundant vintages
+Table ID 371: Deleted 0 older vintages and 0 redundant vintages
 Cleanup completed: Processed 1 tables
-Deleted 6 vintages from tables with keep_vintage = FALSE
+Deleted 0 vintages from tables with keep_vintage = FALSE
 Deleted 0 redundant vintages from tables with keep_vintage = TRUE
 Cleanup completed successfully. Removing progress file.
 Calculating hashes for new vintages...
@@ -905,9 +903,9 @@ All vintage hashes updated successfully
 Processing single table ID 377...
 Processing table 1/1: ID 377, keep_vintage = FALSE
 Table ID 377: Transaction committed successfully
-Table ID 377: Deleted 10 older vintages and 0 redundant vintages
+Table ID 377: Deleted 0 older vintages and 0 redundant vintages
 Cleanup completed: Processed 1 tables
-Deleted 10 vintages from tables with keep_vintage = FALSE
+Deleted 0 vintages from tables with keep_vintage = FALSE
 Deleted 0 redundant vintages from tables with keep_vintage = TRUE
 Cleanup completed successfully. Removing progress file.
 Calculating hashes for new vintages...
@@ -1055,9 +1053,9 @@ All vintage hashes updated successfully
 Processing single table ID 560...
 Processing table 1/1: ID 560, keep_vintage = FALSE
 Table ID 560: Transaction committed successfully
-Table ID 560: Deleted 0 older vintages and 0 redundant vintages
+Table ID 560: Deleted 12 older vintages and 0 redundant vintages
 Cleanup completed: Processed 1 tables
-Deleted 0 vintages from tables with keep_vintage = FALSE
+Deleted 12 vintages from tables with keep_vintage = FALSE
 Deleted 0 redundant vintages from tables with keep_vintage = TRUE
 Cleanup completed successfully. Removing progress file.
 Calculating hashes for new vintages...
