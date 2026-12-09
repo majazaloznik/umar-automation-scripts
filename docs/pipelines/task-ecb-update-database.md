@@ -4,9 +4,9 @@
 |---|---|
 | Task Scheduler | `\ecb-update-database` |
 | Kdaj | dnevno 10:00 |
-| .bat | `batch-scripts/ecb-update-database.bat` |
-| Log | `logs/ecb-update-database.Rout` |
-| Email (ime runa) | — |
+| .bat | `batch-scripts/ecb_update_database.bat` |
+| Log | `logs/ecb_update_database.Rout` |
+| Email (ime runa) | ecb_update_database |
 | R | 4.5.2 |
 | Teče po | — |
 | Pred | — |

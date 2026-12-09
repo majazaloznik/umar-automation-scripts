@@ -1,0 +1,259 @@
+diff --git a/R/ecb-update-database.R b/R/ecb-update-database.R
+deleted file mode 100644
+index 8ccee25..0000000
+--- a/R/ecb-update-database.R
++++ /dev/null
+@@ -1,36 +0,0 @@
+-# devtools::install_github("majazaloznik/ECBfetchR")
+-cat("Run started:", format(Sys.time(), "%Y-%m-%d %H:%M:%S"), "\n")
+-library(ECBfetchR)
+-
+-con <- DBI::dbConnect(RPostgres::Postgres(),
+-                      dbname = "platform",
+-                      host = "localhost",
+-                      port = 5432,
+-                      user = "postgres",
+-                      password = Sys.getenv("PG_PG_PSW"),
+-                      client_encoding = "utf8")
+-fix_ecb_url()
+-
+-# current list of tracked series
+-series_keys <- c("BPS.Q.N.I9.W1.S1.S1.LE.N.FA._T.F._Z.EUR._T._X.N.ALL",
+-                 "BPS.Q.N.I9.W1.S1.S1.T.B.CA._Z._Z._Z.EUR_R_B1GQ._T._X.N.ALL",
+-                 "FM.M.U2.EUR.RT.MM.EURIBOR3MD_.HSTA",
+-                 "FM.M.U2.EUR.RT.MM.EURIBOR6MD_.HSTA")
+-
+-
+-purrr::walk(series_keys, ~{
+-  message("Processing: ", .x)
+-  ECB_import_data_points(.x, con)
+-})
+-
+-update_tables <- UMARaccessR::sql_get_tables_from_source(con, "platform", 8, TRUE)
+-
+-# cleanup hashes for Eurostat tables.
+-purrr::walk(update_tables$id, ~UMARimportR::vintage_cleanup(con, .x, schema = "platform"))
+-
+-# # # insert struct for single series
+-# series_key <- "FM.D.U2.EUR.4F.KR.MRR_FR.LEV"
+-# ECB_import_structure(series_key, con)
+-# #
+-# # # insert data for single series
+-# ECB_import_data_points(series_key, con)
+diff --git a/R/ecb/ecb-admin.R b/R/ecb/ecb-admin.R
+new file mode 100644
+index 0000000..19e4a9a
+--- /dev/null
++++ b/R/ecb/ecb-admin.R
+@@ -0,0 +1,61 @@
++#' ECB admin tasks. source() this file, then call what you need; nothing runs
++#' on source. Every call is logged to logs/ECB-admin.log.
++#' options are:
++#' 1. ecb_add_series(series_key)   structure + data for a new series
++#' 2. ecb_update_series(series_key)
++#' 3. delete_latest_vintages(table_id) / delete_table(table_id)
++#' To stop tracking a series without deleting it, set series.live = FALSE.
++
++source("R/common/admin-common.R")
++
++#' Run an ECB admin action
++#'
++#' Thin wrapper around [admin_do()] with `source = "ECB"`.
++#'
++#' @param ... passed to [admin_do()] after `source`.
++#' @keywords internal
++ecb_do <- function(...) admin_do("ECB", ...)
++
++#' Add a new ECB series
++#'
++#' Imports the structure for one series (creating its dataflow table if
++#' needed), then its data. From then on the daily run picks it up.
++#'
++#' @param series_key ECB series key, e.g. "FM.M.U2.EUR.RT.MM.EURIBOR3MD_.HSTA".
++#'
++#' @return the result of `ECB_import_data_points()`, invisibly.
++#' @keywords internal
++ecb_add_series <- function(series_key) {
++  con <- platform_con(); on.exit(DBI::dbDisconnect(con))
++  ECBfetchR::fix_ecb_url()
++  ecb_do(paste("add series", series_key), {
++    ECBfetchR::ECB_import_structure(series_key, con)
++    UmarDataBotR::log_msg("structure imported")
++    res <- ECBfetchR::ECB_import_data_points(series_key, con)
++    UmarDataBotR::log_msg("%d new vintage(s), %d new data point(s)",
++                          res$new_vintages, res$new_datapoints)
++    res
++  })
++}
++
++#' Update one ECB series
++#'
++#' @param series_key ECB series key.
++#'
++#' @return the result of `ECB_import_data_points()`, invisibly.
++#' @keywords internal
++ecb_update_series <- function(series_key) {
++  con <- platform_con(); on.exit(DBI::dbDisconnect(con))
++  ECBfetchR::fix_ecb_url()
++  ecb_do(paste("update series", series_key), {
++    res <- ECBfetchR::ECB_import_data_points(series_key, con)
++    UmarDataBotR::log_msg("%d new vintage(s), %d new data point(s)",
++                          res$new_vintages, res$new_datapoints)
++    if (res$new_vintages > 0) {
++      # ECB tables are dataflows: the table code is the key's first part
++      table_id <- UMARaccessR::sql_get_table_id_from_table_code(con, sub("\\..*", "", series_key))
++      UMARimportR::vintage_cleanup(con, table_id, schema = "platform")
++    }
++    res
++  })
++}
+diff --git a/R/ecb/ecb_update_database.R b/R/ecb/ecb_update_database.R
+new file mode 100644
+index 0000000..56a8889
+--- /dev/null
++++ b/R/ecb/ecb_update_database.R
+@@ -0,0 +1,64 @@
++################################################################################
++# ECB -> PLATFORM
++# Daily at 10:00. Imports new data for every live series in the ECB tables
++# marked for update (source_id 8, update = TRUE), cleans up vintages and
++# refreshes the latest data view for the tables that changed. Idempotent: a
++# series whose last-modified date at the ECB is not newer than its last
++# vintage counts as no new data.
++#
++# A series that fails (including the ECB API being down) is an ISSUE for the
++# maintainer; the other series still run.
++#
++# To track a new series: ecb_add_series(series_key) in R/ecb/ecb-admin.R.
++# To stop tracking one: set its live flag to FALSE.
++################################################################################
++# pak::pkg_install("majazaloznik/ECBfetchR")
++# pak::pkg_install("majazaloznik/UmarDataBotR")
++setwd("\\\\192.168.38.7\\public$\\Avtomatizacija\\umar-automation-scripts\\")
++source("R/common/admin-common.R")   # platform_con()
++
++run <- UmarDataBotR::run_start(
++  "ecb_update_database",
++  maintainer = "maja.zaloznik@gmail.com",
++  heartbeat  = TRUE)
++
++UmarDataBotR::with_run(run, {
++  con <- UmarDataBotR::run_step(run, "connect platform", platform_con())
++  ECBfetchR::fix_ecb_url()
++
++  series <- UmarDataBotR::run_step(run, "get ECB series", {
++    tables <- UMARaccessR::sql_get_tables_from_source(con, "platform", 8, TRUE)
++    s <- purrr::map(tables$id, \(id) UMARaccessR::sql_get_series_from_table_id(id, con)) |>
++      purrr::list_rbind()
++    s <- s[s$live, c("table_id", "code")]
++    s$key <- ECBfetchR::series_key_from_code(s$code)
++    s
++  })
++
++  results <- purrr::map(series$key, \(key) UmarDataBotR::run_step(
++    run, paste("import", key),
++    ECBfetchR::ECB_import_data_points(key, con, schema = "platform"),
++    critical = FALSE)) |>
++    stats::setNames(series$key)
++
++  new_vintages <- purrr::map_dbl(results, \(r) r$new_vintages %||% 0)
++  new_points   <- purrr::map_dbl(results, \(r) r$new_datapoints %||% 0)
++  updated <- series[new_vintages > 0, ]
++
++  UmarDataBotR::new_data(run, nrow(updated) > 0)
++  UmarDataBotR::run_summary(run, "%d serij, %d z novimi podatki%s",
++    nrow(series), nrow(updated),
++    if (nrow(updated)) paste0(": ", paste(updated$key, new_points[updated$key],
++                                          sep = " = ", collapse = ", ")) else "")
++
++  purrr::walk(unique(updated$table_id), \(id) UmarDataBotR::run_step(
++    run, paste("vintage_cleanup table", id),
++    UMARimportR::vintage_cleanup(con, id, schema = "platform"),
++    critical = FALSE))
++
++  if (nrow(updated) > 0)
++    UmarDataBotR::run_step(run, "refresh mat_latest_data_points",
++      DBI::dbExecute(con, "REFRESH MATERIALIZED VIEW views.mat_latest_data_points"))
++
++  DBI::dbDisconnect(con)
++})
+diff --git a/batch-scripts/ecb-update-database.bat b/batch-scripts/ecb-update-database.bat
+deleted file mode 100644
+index 230bbee..0000000
+--- a/batch-scripts/ecb-update-database.bat
++++ /dev/null
+@@ -1,9 +0,0 @@
+-@ECHO OFF
+-Rem this is for running the ecb-update-database.R script which updates all the ecb series in the platform database.
+-"C:\Program Files\R\R-4.5.2\bin\x64\Rscript.exe" -e "source('\\\\192.168.38.7\\public$\\Avtomatizacija\\umar-automation-scripts\\R\\ecb-update-database.R')" > \\192.168.38.7\public$\Avtomatizacija\umar-automation-scripts\logs\ecb-update-database.Rout 2>&1
+-pushd \\192.168.38.7\public$\Avtomatizacija\umar-automation-scripts\
+-git config --global http.proxy http://proxy.gov.si:80
+-git add  logs\ecb-update-database.Rout
+-git commit -m "Umar data bot :robot: - daily ECB data platform update."
+-git push
+-CLS
+diff --git a/batch-scripts/ecb_update_database.bat b/batch-scripts/ecb_update_database.bat
+new file mode 100644
+index 0000000..e59a864
+--- /dev/null
++++ b/batch-scripts/ecb_update_database.bat
+@@ -0,0 +1,16 @@
++@ECHO OFF
++REM ECB -> platform, daily 10:00. Runner: R/ecb/ecb_update_database.R
++SET RSCRIPT="C:\Program Files\R\R-4.5.2\bin\x64\Rscript.exe"
++SET REPO=\\192.168.38.7\public$\Avtomatizacija\umar-automation-scripts
++
++%RSCRIPT% -e "source('%REPO:\=/%/R/ecb/ecb_update_database.R')" > %REPO%\logs\ecb_update_database.Rout 2>&1
++SET RC=%ERRORLEVEL%
++
++pushd %REPO%
++git config --global http.proxy http://proxy.gov.si:80
++git add logs\ecb_update_database.Rout
++git commit -m "Umar data bot :robot: - ecb_update_database (rc=%RC%)" -- logs\ecb_update_database.Rout
++git push
++popd
++
++EXIT /B %RC%
+diff --git a/registry/pipelines.yml b/registry/pipelines.yml
+index 2d1e72c..6508eb9 100644
+--- a/registry/pipelines.yml
++++ b/registry/pipelines.yml
+@@ -147,6 +147,19 @@ tasks:
+         reads: [src_surs]
+         writes: [platform_SURS]
+ 
++  ecb-update-database:
++    scheduler: '\ecb-update-database'
++    schedule: dnevno 10:00
++    bat: batch-scripts/ecb_update_database.bat
++    log: logs/ecb_update_database.Rout
++    email: [ecb_update_database]
++    r: 4.5.2
++    steps:
++      ecb_import:
++        script: R/ecb/ecb_update_database.R
++        reads: [src_ecb]
++        writes: [platform_ECB]
++
+   # ---- not migrated yet, arrows known ----------------------------------------
+ 
+   umar-update_indicator_report:
+@@ -209,18 +222,6 @@ tasks:
+     steps:
+       donosnosti_import: {script: R/donosnosti-update-database.R}
+ 
+-  ecb-update-database:
+-    scheduler: '\ecb-update-database'
+-    schedule: dnevno 10:00
+-    bat: batch-scripts/ecb-update-database.bat
+-    log: logs/ecb-update-database.Rout
+-    r: 4.5.2
+-    steps:
+-      ecb_import:
+-        script: R/ecb-update-database.R
+-        reads: [src_ecb]
+-        writes: [platform_ECB]
+-
+   ecb_tecaji-update_daily:
+     scheduler: '\ecb_tečaji-update_daily'
+     schedule: dnevno 16:00

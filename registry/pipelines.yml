@@ -147,6 +147,19 @@ tasks:
         reads: [src_surs]
         writes: [platform_SURS]
 
+  ecb-update-database:
+    scheduler: '\ecb-update-database'
+    schedule: dnevno 10:00
+    bat: batch-scripts/ecb_update_database.bat
+    log: logs/ecb_update_database.Rout
+    email: [ecb_update_database]
+    r: 4.5.2
+    steps:
+      ecb_import:
+        script: R/ecb/ecb_update_database.R
+        reads: [src_ecb]
+        writes: [platform_ECB]
+
   # ---- not migrated yet, arrows known ----------------------------------------
 
   umar-update_indicator_report:
@@ -208,18 +221,6 @@ tasks:
     log: logs/donosnosti-update-database.log
     steps:
       donosnosti_import: {script: R/donosnosti-update-database.R}
-
-  ecb-update-database:
-    scheduler: '\ecb-update-database'
-    schedule: dnevno 10:00
-    bat: batch-scripts/ecb-update-database.bat
-    log: logs/ecb-update-database.Rout
-    r: 4.5.2
-    steps:
-      ecb_import:
-        script: R/ecb-update-database.R
-        reads: [src_ecb]
-        writes: [platform_ECB]
 
   ecb_tecaji-update_daily:
     scheduler: '\ecb_tečaji-update_daily'

@@ -21,11 +21,11 @@ Generirano iz `registry/pipelines.yml` z `R/registry/render_registry.R`. Ne urej
 | [desez-update-database-daily](task-desez-update-database-daily.md) | dnevno 14:00 | `logs/desez_update_database.Rout` |
 | [zrsz-update-database](task-zrsz-update-database.md) | mesečno 4. in 5. ob 09:00 | `logs/zrsz_update_database.Rout` |
 | [surs-update-database](task-surs-update-database.md) | dnevno 10:32 | `logs/surs_update_database.Rout` |
+| [ecb-update-database](task-ecb-update-database.md) | dnevno 10:00 | `logs/ecb_update_database.Rout` |
 | [umar-update_indicator_report](task-umar-update_indicator_report.md) | dnevno 11:15 (po SURS) | `logs/update_indicator_report.Rout` |
 | [eo_tabele_update](task-eo_tabele_update.md) | petek 11:00 | `logs/eo_tabele_update.Rout` |
 | [gt-tabela-si-update](task-gt-tabela-si-update.md) | petek 13:00 | `logs/gt-tabela-si-update.Rout` |
 | [donosnosti-update-database](task-donosnosti-update-database.md) | dnevno 12:00 | `logs/donosnosti-update-database.log` |
-| [ecb-update-database](task-ecb-update-database.md) | dnevno 10:00 | `logs/ecb-update-database.Rout` |
 | [ecb_tecaji-update_daily](task-ecb_tecaji-update_daily.md) | dnevno 16:00 | `logs/tecaji-update_daily.Rout` |
 | [ecb_tecaji-update_monthly_quarterly](task-ecb_tecaji-update_monthly_quarterly.md) | enkratni sprožilci, ob 10:00 po ECB koledarju za Harmonized Competitiveness Indicators EXR, vneseni enkrat na leto za 12 mesecev naprej. | `logs/tecaji-update_monthly_quarterly.Rout` |
 | [eurostat-update-database](task-eurostat-update-database.md) | dnevno 11:00 in 23:00 | `logs/eurostat-update-database.Rout` |
@@ -70,7 +70,6 @@ Generirano iz `registry/pipelines.yml` z `R/registry/render_registry.R`. Ne urej
 
 ## Odprte točke
 
-- error: bs-update-database-daily: file not found: logs/bs_update_database.Rout
 - warning: eo_tabele_update/eo_02_ind: no reads/writes yet
 - warning: eo_tabele_update/eo_03_trg_dela: no reads/writes yet
 - warning: eo_tabele_update/eo_05_cene: no reads/writes yet

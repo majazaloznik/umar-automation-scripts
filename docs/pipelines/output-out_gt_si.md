@@ -31,14 +31,14 @@ flowchart LR
     surs_import["surs_import"]:::step
   end
   style task_surs_update_database fill:none,stroke:#888780,stroke-dasharray:4 3,color:#888780
-  subgraph task_gt_tabela_si_update["task: gt-tabela-si-update"]
-    gt_tabela_si["gt_tabela_si"]:::step
-  end
-  style task_gt_tabela_si_update fill:none,stroke:#888780,stroke-dasharray:4 3,color:#888780
   subgraph task_ecb_update_database["task: ecb-update-database"]
     ecb_import["ecb_import"]:::step
   end
   style task_ecb_update_database fill:none,stroke:#888780,stroke-dasharray:4 3,color:#888780
+  subgraph task_gt_tabela_si_update["task: gt-tabela-si-update"]
+    gt_tabela_si["gt_tabela_si"]:::step
+  end
+  style task_gt_tabela_si_update fill:none,stroke:#888780,stroke-dasharray:4 3,color:#888780
   subgraph task_eurostat_update_database["task: eurostat-update-database"]
     eurostat_import["eurostat_import"]:::step
   end
@@ -47,6 +47,8 @@ flowchart LR
   bs_import --> platform_BS
   src_surs --> surs_import
   surs_import --> platform_SURS
+  src_ecb --> ecb_import
+  ecb_import --> platform_ECB
   platform_SURS --> gt_tabela_si
   platform_BS --> gt_tabela_si
   platform_EUROSTAT --> gt_tabela_si
@@ -58,8 +60,6 @@ flowchart LR
   src_surs_koledar --> gt_tabela_si
   src_zrsz_days --> gt_tabela_si
   gt_tabela_si --> out_gt_si
-  src_ecb --> ecb_import
-  ecb_import --> platform_ECB
   src_eurostat --> eurostat_import
   eurostat_import --> platform_EUROSTAT
   classDef source fill:#F0997B,stroke:#712B13,color:#4A1B0C,stroke-width:1px
@@ -89,6 +89,6 @@ flowchart LR
 |---|---|---|---|
 | [bs-update-database-daily](task-bs-update-database-daily.md) | dnevno 11:00 | `batch-scripts/bs_update_database.bat` | `logs/bs_update_database.Rout` |
 | [surs-update-database](task-surs-update-database.md) | dnevno 10:32 | `batch-scripts/surs_update_database.bat` | `logs/surs_update_database.Rout` |
+| [ecb-update-database](task-ecb-update-database.md) | dnevno 10:00 | `batch-scripts/ecb_update_database.bat` | `logs/ecb_update_database.Rout` |
 | [gt-tabela-si-update](task-gt-tabela-si-update.md) | petek 13:00 | `batch-scripts/gt-tabela-si-update.bat` | `logs/gt-tabela-si-update.Rout` |
-| [ecb-update-database](task-ecb-update-database.md) | dnevno 10:00 | `batch-scripts/ecb-update-database.bat` | `logs/ecb-update-database.Rout` |
 | [eurostat-update-database](task-eurostat-update-database.md) | dnevno 11:00 in 23:00 | `batch-scripts/eurostat-update-database.bat` | `logs/eurostat-update-database.Rout` |
