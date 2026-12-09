@@ -17,7 +17,7 @@ Feederji in uvoz posameznih map so neodvisni: napaka v enem pošlje ISSUES, osta
 
 ## Ponovni zagon
 
-V Task Schedulerju desni klik na task › Run, ali poženi .bat. Izid je v logu zgoraj in v mailu bota.
+V Task Schedulerju desni klik na task → Run, ali poženi .bat. Izid je v logu zgoraj in v mailu bota.
 
 ## Koraki
 

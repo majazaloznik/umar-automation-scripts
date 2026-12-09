@@ -231,7 +231,7 @@ downstream_outputs <- function(id, edges, nodes) {
 mmd_id <- function(x) gsub("[^A-Za-z0-9_]", "_", x)
 md_esc <- function(x) {
   x <- paste(unlist(x), collapse = ", ")
-  if (is.na(x) || x == "") "—" else gsub("\\|", "\\\\|", x)
+  if (is.na(x) || x == "") "\u2014" else gsub("\\|", "\\\\|", x)
 }
 
 #' Mermaid flowchart for a set of node ids
@@ -290,7 +290,7 @@ render_docs <- function(r, problems) {
     tasks <- task_of(up, r$nodes)
     w(paste0("output-", oid, ".md"), c(
       paste("#", o$what %||% oid), "",
-      paste0("`", oid, "` · ", o$type %||% "", " · ", o$where %||% ""), "",
+      paste0("`", oid, "` \u00b7 ", o$type %||% "", " \u00b7 ", o$where %||% ""), "",
       paste("Uporabniki:", paste(unlist(o$users), collapse = ", ")), "",
       "## Od kod pride", "", mermaid(up, r$nodes, r$edges, reg), "",
       "## Viri", "", "| Vir | Kdo | Kje | Kdaj pride | Preverjanje |", "|---|---|---|---|---|",
@@ -311,18 +311,18 @@ render_docs <- function(r, problems) {
     w(paste0("task-", tid, ".md"), c(
       paste("# Task", tid), "",
       "| | |", "|---|---|",
-      sprintf("| Task Scheduler | `%s` |", t$scheduler %||% "—"),
+      sprintf("| Task Scheduler | `%s` |", t$scheduler %||% "\u2014"),
       sprintf("| Kdaj | %s |", md_esc(t$schedule)),
-      sprintf("| .bat | `%s` |", t$bat %||% "—"),
+      sprintf("| .bat | `%s` |", t$bat %||% "\u2014"),
       sprintf("| Log | `%s` |", fmt_log(t$log)),
       sprintf("| Email (ime runa) | %s |", md_esc(paste(unlist(t$email), collapse = ", "))),
       sprintf("| R | %s |", md_esc(t$r)),
-      sprintf("| Teče po | %s |", md_esc(paste(unlist(t$after), collapse = ", "))),
+      sprintf("| Te\u010de po | %s |", md_esc(paste(unlist(t$after), collapse = ", "))),
       sprintf("| Pred | %s |", md_esc(paste(feeds, collapse = ", "))),
       sprintf("| Ponovni zagon | %s |", t$rerun_note %||% "varen"),
       "", if (!is.null(t$notes)) c(t$notes, ""),
       "## Ponovni zagon", "",
-      "V Task Schedulerju desni klik na task → Run, ali poženi .bat. Izid je v logu zgoraj in v mailu bota.", "",
+      "V Task Schedulerju desni klik na task \u2192 Run, ali po\u017eeni .bat. Izid je v logu zgoraj in v mailu bota.", "",
       "## Koraki", "", mermaid(near, r$nodes, r$edges, reg), "",
       if (length(outs)) c("## Napaja", "", paste0("- [", outs, "](output-", outs, ".md)"))))
   }
@@ -331,10 +331,10 @@ render_docs <- function(r, problems) {
   src_rows <- purrr::map_chr(names(reg$sources), \(s) { x <- reg$sources[[s]]
   outs <- downstream_outputs(s, r$edges, r$nodes)
   sprintf("| %s | %s | %s | %s | %s |", md_esc(x$what), md_esc(x$owner), md_esc(x$arrives), md_esc(x$checks),
-          if (length(outs)) paste0("[", outs, "](output-", outs, ".md)", collapse = ", ") else "—") })
+          if (length(outs)) paste0("[", outs, "](output-", outs, ".md)", collapse = ", ") else "\u2014") })
   w("index.md", c(
     "# UMAR pipelines", "",
-    "Generirano iz `registry/pipelines.yml` z `R/registry/render_registry.R`. Ne urejaj ročno.", "",
+    "Generirano iz `registry/pipelines.yml` z `R/registry/render_registry.R`. Ne urejaj ro\u010dno.", "",
     "## Izhodi", "", "| Izhod | Tip | Uporabniki |", "|---|---|---|",
     purrr::imap_chr(reg$outputs, \(o, id)
                     sprintf("| [%s](output-%s.md) | %s | %s |", o$what %||% id, id, md_esc(o$type),
@@ -343,7 +343,7 @@ render_docs <- function(r, problems) {
     purrr::imap_chr(reg$tasks, \(t, id)
                     sprintf("| [%s](task-%s.md) | %s | `%s` |", id, id, md_esc(t$schedule), fmt_log(t$log))),
     "", "## Viri", "", "| Vir | Kdo | Kdaj pride | Preverjanje | Vpliva na |", "|---|---|---|---|---|", src_rows,
-    if (nrow(problems)) c("", "## Odprte točke", "", paste0("- ", problems$level, ": ", problems$msg))))
+    if (nrow(problems)) c("", "## Odprte to\u010dke", "", paste0("- ", problems$level, ": ", problems$msg))))
 }
 
 # ---- main ---------------------------------------------------------------------

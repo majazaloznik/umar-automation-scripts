@@ -102,6 +102,38 @@ tasks:
         reads: [platform_UMAR_LF: LF001 LF002]
         writes: [out_trosarine_preracuni]
 
+  desez-update-database-daily:
+    scheduler: '\desez-update-database-daily'
+    schedule: dnevno 14:00
+    bat: batch-scripts/desez_update_database.bat
+    log: logs/desez_update_database.Rout
+    email: [desez_update_database]
+    r: 4.5.2
+    steps:
+      desez_import:
+        script: R/desez/desez_update_database.R
+        reads: [src_desez]
+        writes: [platform_DESEZ]
+      desez_grafi:
+        script: R/gt_eo_grafi_update.R
+        reads: [platform_DESEZ]
+      spegu_trg_dela:
+        script: R/spegu_trg_dela_tabela.R
+        reads: [platform_DESEZ]
+
+  zrsz-update-database:
+    scheduler: '\zrsz-update-database'
+    schedule: mesečno 4. in 5. ob 09:00
+    bat: batch-scripts/zrsz_update_database.bat
+    log: logs/zrsz_update_database.Rout
+    email: [zrsz_update_database]
+    r: 4.5.2
+    steps:
+      zrsz_import:
+        script: R/zrsz/zrsz_update_database.R
+        reads: [src_zrsz]
+        writes: [platform_ZRSZ]
+
   # ---- not migrated yet, arrows known ----------------------------------------
 
   surs-update-database:
@@ -159,15 +191,6 @@ tasks:
         writes: [out_gt_si]
 
   # ---- not migrated yet, arrows TODO -----------------------------------------
-
-  desez-update-database-daily:
-    scheduler: '\desez-update-database-daily'
-    schedule: dnevno 14:00
-    bat: batch-scripts/desez_update_database.bat
-    log: logs/desez_update.Rout
-    r: 4.5.2
-    steps:
-      desez_import: {script: R/desez-update-database.R}
 
   donosnosti-update-database:
     scheduler: '\donosnosti-update-database'
@@ -298,14 +321,6 @@ tasks:
     steps:
       surs_changes: {script: R/surs-changes-api-update.R}
 
-  zrsz-update-database:
-    scheduler: '\zrsz-update-database'
-    schedule: mesečno 4. in 5. ob 09:00
-    bat: batch-scripts/zrsz-update-database.bat
-    log: logs/zrsz-update-database.Rout
-    r: 4.1.3
-    steps:
-      zrsz_import: {script: R/zrsz-update-database.R}
 
   tgg-si-update:
     scheduler: '\tgg-si-update'
@@ -389,6 +404,12 @@ sources:
     owner: LF
     where: data/trosarine/ (ročno odloženo)
     arrives: MF pošlje datoteko, ki jo je treba ročno odložiti v mapo
+  src_desez:
+    what: vse desezonirane serije (20 virov, DESEZONIRANJEfetchR::desezoniranje_config)
+    owner: DR
+    where: DESEZONIRANJE/<področje>/...
+    arrives: Denis desezonira podatke in jih odloži v mapo obdobja
+    checks: ime mape po vzorcu iz configa; manjkajoča ali napačno poimenovana mapa javi ISSUES
   src_desez_trg_dela:
     what: desezonirani delovno aktivni, registrirani brezposelni, ILO
     owner: DR
@@ -410,6 +431,11 @@ sources:
     where: data/donosnosti/Donosnosti_10Ya.xlsx, list Mesecno
     arrives: Marjan ročno dopiše mesec
   src_surs_koledar:  {what: SURS koledar objav, where: stat.si ReleaseCalendarCsv, arrives: samodejno}
+  src_zrsz:
+    what: ZRSZ Trg dela v številkah (9 tabel, ZRSZfetchR::zrsz_meta())
+    where: ess.gov.si/partnerji/trg-dela/trg-dela-v-stevilkah/
+    arrives: samodejno, ZRSZ objavi v začetku meseca
+    checks: vsaka tabela posebej; neuspel prenos ali branje javi ISSUES
   src_zrsz_days:
     what: datumi objav ZRSZ
     where: R/gt-tabela-si-update.R, vektor zrsz_days (v kodi!)
@@ -426,6 +452,8 @@ stores:
 
   platform_SURS:     {what: SURS tabele na platformi}
   platform_BS:       {what: BS tabele na platformi}
+  platform_ZRSZ:     {what: ZRSZ tabele na platformi}
+  platform_DESEZ:    {what: desezonirane tabele na platformi}
   platform_EUROSTAT: {what: Eurostat tabele na platformi}
   platform_ECB:      {what: ECB tabele na platformi}
   platform_ICE:      {what: "ICE tabele na platformi (GASOIL_RAW, GASOIL_POS)"}

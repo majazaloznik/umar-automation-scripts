@@ -18,10 +18,11 @@ Generirano iz `registry/pipelines.yml` z `R/registry/render_registry.R`. Ne urej
 | [bs-update-database-daily](task-bs-update-database-daily.md) | dnevno 11:00 | `logs/bs-update-database-daily.Rout` |
 | [furs-weekly](task-furs-weekly.md) | sreda 08:15 | `logs/furs_weekly_update.txt, logs/davcne_update_platform.txt` |
 | [umar-add_data](task-umar-add_data.md) | dnevno 10:20, petek še 12:00, 13:00, 14:00 | `logs/umar-data_update.log` |
+| [desez-update-database-daily](task-desez-update-database-daily.md) | dnevno 14:00 | `logs/desez_update_database.Rout` |
+| [zrsz-update-database](task-zrsz-update-database.md) | mesečno 4. in 5. ob 09:00 | `logs/zrsz_update_database.Rout` |
 | [surs-update-database](task-surs-update-database.md) | dnevno 10:32 | `logs/surs-update-database.Rout` |
 | [eo_tabele_update](task-eo_tabele_update.md) | petek 11:00 | `logs/eo_tabele_update.Rout` |
 | [gt-tabela-si-update](task-gt-tabela-si-update.md) | petek 13:00 | `logs/gt-tabela-si-update.Rout` |
-| [desez-update-database-daily](task-desez-update-database-daily.md) | dnevno 14:00 | `logs/desez_update.Rout` |
 | [donosnosti-update-database](task-donosnosti-update-database.md) | dnevno 12:00 | `logs/donosnosti-update-database.log` |
 | [ecb-update-database](task-ecb-update-database.md) | dnevno 10:00 | `logs/ecb-update-database.Rout` |
 | [ecb_tecaji-update_daily](task-ecb_tecaji-update_daily.md) | dnevno 16:00 | `logs/tecaji-update_daily.Rout` |
@@ -35,7 +36,6 @@ Generirano iz `registry/pipelines.yml` z `R/registry/render_registry.R`. Ne urej
 | [produktivnost-eurostat_update](task-produktivnost-eurostat_update.md) | enkratni sprožilci, zadnji 7. 12. 2026, Get dates from Eurostat release calendar for GDP main aggregates and employment and flash estimates | `logs/produktivnost-eurostat_update.Rout` |
 | [produktivnost-surs_update](task-produktivnost-surs_update.md) | dnevno 10:30 | `logs/produktivnost-surs_update.Rout` |
 | [surs-changes-api-update](task-surs-changes-api-update.md) | dnevno 17:25 | `logs/surs-changes-api-update.Rout` |
-| [zrsz-update-database](task-zrsz-update-database.md) | mesečno 4. in 5. ob 09:00 | `logs/zrsz-update-database.Rout` |
 | [tgg-si-update](task-tgg-si-update.md) | onemogočen (bil petek 10:45) | `logs/tgg-tabela-update.Rout` |
 | [umar-add_series_metadata](task-umar-add_series_metadata.md) | ročno (inicialke avtorja v Actions / Add arguments) | `logs/umar-add_new_series_metadata.Rout` |
 | [umar-update_indicator_report](task-umar-update_indicator_report.md) | ročno | `logs/update_indicator_report.Rout` |
@@ -58,11 +58,13 @@ Generirano iz `registry/pipelines.yml` z `R/registry/render_registry.R`. Ne urej
 | masa plač in prejemniki plač po SKD | DR | Denis posodobi datoteko po objavi SURS (~45 dni po koncu meseca) | — | [out_eo_tabele](output-out_eo_tabele.md) |
 | rezultati kratkoročnega dinamičnega faktorskega modela (nowcast BDP) | AK | Andrej odloži novo datoteko ob vsaki oceni modela; ob reestimaciji se spremenijo tudi pretekle vrednosti | feeder preveri imena stolpcev na listih Q in M; če Andrej v modelu kaj preimenuje, feeder ustavi in javi ISSUES z novimi imeni | — |
 | mesečni podatki o trošarinah | LF | MF pošlje datoteko, ki jo je treba ročno odložiti v mapo | — | [out_trosarine_preracuni](output-out_trosarine_preracuni.md) |
+| vse desezonirane serije (20 virov, DESEZONIRANJEfetchR::desezoniranje_config) | DR | Denis desezonira podatke in jih odloži v mapo obdobja | ime mape po vzorcu iz configa; manjkajoča ali napačno poimenovana mapa javi ISSUES | — |
 | desezonirani delovno aktivni, registrirani brezposelni, ILO | DR | Denis desezonira podatke in jih odloži v mapo tekočega meseca | — | [out_gt_si](output-out_gt_si.md) |
 | desezonirani realni izvoz in uvoz blaga | DR | Denis desezonira podatke in jih odloži v mapo tekočega meseca | — | [out_gt_si](output-out_gt_si.md) |
 | plače za GT tabelo | DR | Denis posodobi datoteko | — | [out_gt_si](output-out_gt_si.md) |
 | donosnosti 10-letnih obveznic | MP | Marjan ročno dopiše mesec | — | [out_gt_si](output-out_gt_si.md) |
 | SURS koledar objav | — | samodejno | — | [out_gt_si](output-out_gt_si.md) |
+| ZRSZ Trg dela v številkah (9 tabel, ZRSZfetchR::zrsz_meta()) | — | samodejno, ZRSZ objavi v začetku meseca | vsaka tabela posebej; neuspel prenos ali branje javi ISSUES | — |
 | datumi objav ZRSZ | — | ročno, enkrat letno s https://www.ess.gov.si/partnerji/trg-dela/koledar-objav/ | — | [out_gt_si](output-out_gt_si.md) |
 | brezposelni po razlogih prijave/odjave | DR | MIN tabele odloži DR začetek meseca | v MIN_1 in MIN_6 preveri pravilno vrstico v prvem stolpcu. | [out_eo_tabele](output-out_eo_tabele.md) |
 
@@ -74,8 +76,6 @@ Generirano iz `registry/pipelines.yml` z `R/registry/render_registry.R`. Ne urej
 - warning: eo_tabele_update/eo_06_pb: no reads/writes yet
 - warning: eo_tabele_update/eo_07_fin_trgi: no reads/writes yet
 - warning: eo_tabele_update/eo_08_jf: no reads/writes yet
-- error: desez-update-database-daily/desez_import: script not found: R/desez-update-database.R
-- warning: desez-update-database-daily/desez_import: no reads/writes yet
 - warning: donosnosti-update-database/donosnosti_import: no reads/writes yet
 - warning: ecb_tecaji-update_daily/tecaji_daily: no reads/writes yet
 - warning: ecb_tecaji-update_monthly_quarterly/tecaji_monthly: no reads/writes yet
@@ -85,7 +85,6 @@ Generirano iz `registry/pipelines.yml` z `R/registry/render_registry.R`. Ne urej
 - warning: produktivnost-eurostat_update/produktivnost_eurostat: no reads/writes yet
 - warning: produktivnost-surs_update/produktivnost_surs: no reads/writes yet
 - warning: surs-changes-api-update/surs_changes: no reads/writes yet
-- warning: zrsz-update-database/zrsz_import: no reads/writes yet
 - warning: tgg-si-update/tgg_tabela_si: no reads/writes yet
 - warning: umar-add_series_metadata/add_metadata: no reads/writes yet
 - warning: umar-update_indicator_report/indicator_report_manual: no reads/writes yet

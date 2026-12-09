@@ -16,7 +16,7 @@ Teče vse skripte v R/tabele/ po abecedi; eo_00_setup.R je skupna.
 
 ## Ponovni zagon
 
-V Task Schedulerju desni klik na task › Run, ali poženi .bat. Izid je v logu zgoraj in v mailu bota.
+V Task Schedulerju desni klik na task → Run, ali poženi .bat. Izid je v logu zgoraj in v mailu bota.
 
 ## Koraki
 

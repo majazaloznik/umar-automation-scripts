@@ -14,7 +14,7 @@
 
 ## Ponovni zagon
 
-V Task Schedulerju desni klik na task › Run, ali poženi .bat. Izid je v logu zgoraj in v mailu bota.
+V Task Schedulerju desni klik na task → Run, ali poženi .bat. Izid je v logu zgoraj in v mailu bota.
 
 ## Koraki
 
