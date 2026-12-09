@@ -1,6 +1,6 @@
 # poročilo o indikatorjih
 
-`out_indicator_report` · report · TODO
+`out_indicator_report` · report · \\192.168.38.7\public$\Avtomatizacija\indikatorji_porocilo
 
 Uporabniki: TODO
 
@@ -13,9 +13,12 @@ flowchart LR
   out_indicator_report["out_indicator_report<br/>poročilo o indikatorjih"]:::output
   subgraph task_surs_update_database["task: surs-update-database"]
     surs_import["surs_import"]:::step
-    indicator_report["indicator_report"]:::step
   end
   style task_surs_update_database fill:none,stroke:#888780,stroke-dasharray:4 3,color:#888780
+  subgraph task_umar_update_indicator_report["task: umar-update_indicator_report"]
+    indicator_report["indicator_report"]:::step
+  end
+  style task_umar_update_indicator_report fill:none,stroke:#888780,stroke-dasharray:4 3,color:#888780
   src_surs --> surs_import
   surs_import --> platform_SURS
   platform_SURS --> indicator_report
@@ -37,3 +40,4 @@ flowchart LR
 | Task | Kdaj | .bat | Log |
 |---|---|---|---|
 | [surs-update-database](task-surs-update-database.md) | dnevno 10:32 | `batch-scripts/surs_update_database.bat` | `logs/surs_update_database.Rout` |
+| [umar-update_indicator_report](task-umar-update_indicator_report.md) | dnevno 11:15 (po SURS) | `batch-scripts/update_report.bat` | `logs/update_indicator_report.Rout` |

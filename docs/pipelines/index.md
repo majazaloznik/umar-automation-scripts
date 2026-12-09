@@ -21,6 +21,7 @@ Generirano iz `registry/pipelines.yml` z `R/registry/render_registry.R`. Ne urej
 | [desez-update-database-daily](task-desez-update-database-daily.md) | dnevno 14:00 | `logs/desez_update_database.Rout` |
 | [zrsz-update-database](task-zrsz-update-database.md) | mesečno 4. in 5. ob 09:00 | `logs/zrsz_update_database.Rout` |
 | [surs-update-database](task-surs-update-database.md) | dnevno 10:32 | `logs/surs_update_database.Rout` |
+| [umar-update_indicator_report](task-umar-update_indicator_report.md) | dnevno 11:15 (po SURS) | `logs/update_indicator_report.Rout` |
 | [eo_tabele_update](task-eo_tabele_update.md) | petek 11:00 | `logs/eo_tabele_update.Rout` |
 | [gt-tabela-si-update](task-gt-tabela-si-update.md) | petek 13:00 | `logs/gt-tabela-si-update.Rout` |
 | [donosnosti-update-database](task-donosnosti-update-database.md) | dnevno 12:00 | `logs/donosnosti-update-database.log` |
@@ -38,7 +39,6 @@ Generirano iz `registry/pipelines.yml` z `R/registry/render_registry.R`. Ne urej
 | [surs-changes-api-update](task-surs-changes-api-update.md) | dnevno 17:25 | `logs/surs-changes-api-update.Rout` |
 | [tgg-si-update](task-tgg-si-update.md) | onemogočen (bil petek 10:45) | `logs/tgg-tabela-update.Rout` |
 | [umar-add_series_metadata](task-umar-add_series_metadata.md) | ročno (inicialke avtorja v Actions / Add arguments) | `logs/umar-add_new_series_metadata.Rout` |
-| [umar-update_indicator_report](task-umar-update_indicator_report.md) | ročno | `logs/update_indicator_report.Rout` |
 | [spicka-posodobitev_tabele_zaposlenih](task-spicka-posodobitev_tabele_zaposlenih.md) | ročno | `D:/umar_dd/logs/batch.Rout` |
 
 ## Viri
@@ -70,7 +70,6 @@ Generirano iz `registry/pipelines.yml` z `R/registry/render_registry.R`. Ne urej
 
 ## Odprte točke
 
-- error: surs-update-database: file not found: logs/surs_update_database.Rout
 - warning: eo_tabele_update/eo_02_ind: no reads/writes yet
 - warning: eo_tabele_update/eo_03_trg_dela: no reads/writes yet
 - warning: eo_tabele_update/eo_05_cene: no reads/writes yet
@@ -88,9 +87,7 @@ Generirano iz `registry/pipelines.yml` z `R/registry/render_registry.R`. Ne urej
 - warning: surs-changes-api-update/surs_changes: no reads/writes yet
 - warning: tgg-si-update/tgg_tabela_si: no reads/writes yet
 - warning: umar-add_series_metadata/add_metadata: no reads/writes yet
-- warning: umar-update_indicator_report/indicator_report_manual: no reads/writes yet
 - warning: spicka-posodobitev_tabele_zaposlenih/spicka: no reads/writes yet
 - warning: bat not in any task: batch-scripts/local-surs-changes-api-update.bat
 - warning: bat not in any task: batch-scripts/mf_database_update_and_excels.bat
-- warning: bat not in any task: batch-scripts/surs-update-database.bat
 - warning: bat not in any task: batch-scripts/umar_dd_app_start.bat

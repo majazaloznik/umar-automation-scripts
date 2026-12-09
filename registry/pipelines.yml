@@ -146,12 +146,20 @@ tasks:
         script: R/surs/surs_update_database.R
         reads: [src_surs]
         writes: [platform_SURS]
+
+  # ---- not migrated yet, arrows known ----------------------------------------
+
+  umar-update_indicator_report:
+    scheduler: '\umar-update_indicator_report'
+    schedule: dnevno 11:15 (po SURS)
+    bat: batch-scripts/update_report.bat
+    log: logs/update_indicator_report.Rout
+    r: 4.1.3   # Rmd-ji rabijo legacy UMARvisualisR (< 0.2.0)
+    steps:
       indicator_report:
         script: R/update_indicator_report.R
         reads: [platform_SURS]   # TODO: preveri, katere UMAR tabele
         writes: [out_indicator_report]
-
-  # ---- not migrated yet, arrows known ----------------------------------------
 
   eo_tabele_update:
     scheduler: '\eo_tabele_update'
@@ -343,15 +351,6 @@ tasks:
     steps:
       add_metadata: {script: R/umar-add_new_series_metadata.R}
 
-  umar-update_indicator_report:
-    scheduler: '\umar-update_indicator_report'
-    schedule: ročno
-    bat: batch-scripts/update_report.bat
-    log: logs/update_indicator_report.Rout
-    r: 4.1.3
-    steps:
-      indicator_report_manual: {script: R/update_indicator_report.R}
-
   spicka-posodobitev_tabele_zaposlenih:
     scheduler: '\spicka-posodobitev_tabele_zaposlenih'
     schedule: ročno
@@ -497,5 +496,5 @@ outputs:
   out_indicator_report:
     what: poročilo o indikatorjih
     type: report
-    where: TODO
+    where: \\192.168.38.7\public$\Avtomatizacija\indikatorji_porocilo
     users: [TODO]

@@ -2,7 +2,8 @@
 # SURS -> PLATFORM
 # Daily at 10:32. Imports new data for every SURS table marked for update
 # (source_id 1, update = TRUE), cleans up vintages and refreshes the latest
-# data view for the tables that changed, then renders the indicator report.
+# data view for the tables that changed. The indicator report is a separate
+# task (update_report.bat, R 4.1.3, legacy UMARvisualisR) that runs after this.
 # Idempotent: a table whose px publication date is already in the database
 # counts as no new data.
 #
@@ -53,9 +54,4 @@ UmarDataBotR::with_run(run, {
       DBI::dbExecute(con, "REFRESH MATERIALIZED VIEW views.mat_latest_data_points"))
 
   DBI::dbDisconnect(con)
-
-  # reads all sources, not only SURS, so it runs every day
-  UmarDataBotR::run_step(run, "indicator report",
-    source("R/update_indicator_report.R", local = new.env(), encoding = "UTF-8"),
-    critical = FALSE)
 })
