@@ -4,10 +4,10 @@
 |---|---|
 | Task Scheduler | `\bs-update-database-daily` |
 | Kdaj | dnevno 11:00 |
-| .bat | `batch-scripts/bs-update-database-daily.bat` |
-| Log | `logs/bs-update-database-daily.Rout` |
-| Email (ime runa) | BS-platform |
-| R | 4.1.3 |
+| .bat | `batch-scripts/bs_update_database.bat` |
+| Log | `logs/bs_update_database.Rout` |
+| Email (ime runa) | bs_update_database |
+| R | 4.5.2 |
 | Teče po | — |
 | Pred | — |
 | Ponovni zagon | varen |

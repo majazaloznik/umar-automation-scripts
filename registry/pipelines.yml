@@ -22,13 +22,13 @@ tasks:
   bs-update-database-daily:
     scheduler: '\bs-update-database-daily'
     schedule: dnevno 11:00
-    bat: batch-scripts/bs-update-database-daily.bat
-    log: logs/bs-update-database-daily.Rout
-    email: [BS-platform]
-    r: 4.1.3
+    bat: batch-scripts/bs_update_database.bat
+    log: logs/bs_update_database.Rout
+    email: [bs_update_database]
+    r: 4.5.2
     steps:
       bs_import:
-        script: R/bs/bs-update-database-daily.R
+        script: R/bs/bs_update_database.R
         reads: [src_bs]
         writes: [platform_BS]
 

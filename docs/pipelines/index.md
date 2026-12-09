@@ -15,7 +15,7 @@ Generirano iz `registry/pipelines.yml` z `R/registry/render_registry.R`. Ne urej
 
 | Task | Kdaj | Log |
 |---|---|---|
-| [bs-update-database-daily](task-bs-update-database-daily.md) | dnevno 11:00 | `logs/bs-update-database-daily.Rout` |
+| [bs-update-database-daily](task-bs-update-database-daily.md) | dnevno 11:00 | `logs/bs_update_database.Rout` |
 | [furs-weekly](task-furs-weekly.md) | sreda 08:15 | `logs/furs_weekly_update.txt, logs/davcne_update_platform.txt` |
 | [umar-add_data](task-umar-add_data.md) | dnevno 10:20, petek še 12:00, 13:00, 14:00 | `logs/umar-data_update.log` |
 | [desez-update-database-daily](task-desez-update-database-daily.md) | dnevno 14:00 | `logs/desez_update_database.Rout` |
@@ -70,6 +70,7 @@ Generirano iz `registry/pipelines.yml` z `R/registry/render_registry.R`. Ne urej
 
 ## Odprte točke
 
+- error: bs-update-database-daily: file not found: logs/bs_update_database.Rout
 - warning: eo_tabele_update/eo_02_ind: no reads/writes yet
 - warning: eo_tabele_update/eo_03_trg_dela: no reads/writes yet
 - warning: eo_tabele_update/eo_05_cene: no reads/writes yet
