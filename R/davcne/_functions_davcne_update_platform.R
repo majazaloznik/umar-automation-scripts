@@ -87,7 +87,7 @@ register_new_davcne_series <- function(long, meta_file, con, schema = "platform"
     dplyr::anti_join(existing, by = c("table_name", "dimension_levels_code"))
   if (nrow(new_rows) == 0) return(invisible(character(0)))
 
-  UMARbotR::log_msg("Registering %d new series: %s", nrow(new_rows),
+  UmarDataBotR::log_msg("Registering %d new series: %s", nrow(new_rows),
                     toString(paste(new_rows$table_name, new_rows$dimension_levels_code, sep = " / ")))
   existing[] <- lapply(existing, \(x) if (is.logical(x)) as.character(x) else x)  # all-NA cols read as logical
   UMARfetchR::update_structure_excel(meta_file, dplyr::bind_rows(existing, new_rows))
