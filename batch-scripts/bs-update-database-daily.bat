@@ -4,6 +4,6 @@ Rem this is for running the surs-update-database.R script which updates all the 
 pushd \\192.168.38.7\public$\Avtomatizacija\umar-automation-scripts\
 git config --global http.proxy http://proxy.gov.si:80
 git add  logs\bs-update-database-daily.Rout
-git commit -m "Umar data bot :robot: - daily BS data platform update."
+git commit -m "Umar data bot :robot: - daily BS data platform update (rc=%RC%)" -- logs\bs-update-database-daily.Rout
 git push
 CLS

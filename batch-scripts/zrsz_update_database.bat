@@ -9,7 +9,7 @@ SET RC=%ERRORLEVEL%
 pushd %REPO%
 git config --global http.proxy http://proxy.gov.si:80
 git add logs\zrsz_update_database.Rout
-git commit -m "Umar data bot :robot: - zrsz_update_database (rc=%RC%)"
+git commit -m "Umar data bot :robot: - zrsz_update_database (rc=%RC%)" -- logs\zrsz_update_database.Rout
 git push
 popd
 
