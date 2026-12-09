@@ -59,5 +59,5 @@ flowchart LR
 | Task | Kdaj | .bat | Log |
 |---|---|---|---|
 | [umar-add_data](task-umar-add_data.md) | dnevno 10:20, petek še 12:00, 13:00, 14:00 | `batch-scripts/umar-add_new_data.bat` | `logs/umar-data_update.log` |
-| [surs-update-database](task-surs-update-database.md) | dnevno 10:32 | `batch-scripts/surs-update-database.bat` | `logs/surs-update-database.Rout` |
+| [surs-update-database](task-surs-update-database.md) | dnevno 10:32 | `batch-scripts/surs_update_database.bat` | `logs/surs_update_database.Rout` |
 | [eo_tabele_update](task-eo_tabele_update.md) | petek 11:00 | `batch-scripts/eo_tabele_update.bat` | `logs/eo_tabele_update.Rout` |

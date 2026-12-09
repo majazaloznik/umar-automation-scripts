@@ -36,4 +36,4 @@ flowchart LR
 
 | Task | Kdaj | .bat | Log |
 |---|---|---|---|
-| [surs-update-database](task-surs-update-database.md) | dnevno 10:32 | `batch-scripts/surs-update-database.bat` | `logs/surs-update-database.Rout` |
+| [surs-update-database](task-surs-update-database.md) | dnevno 10:32 | `batch-scripts/surs_update_database.bat` | `logs/surs_update_database.Rout` |

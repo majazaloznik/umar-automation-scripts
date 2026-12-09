@@ -17,7 +17,7 @@ rmd_files <- c(
 
 out_files <-list.files("\\\\192.168.38.7\\public$\\Avtomatizacija\\indikatorji_porocilo\\indikatorji_po_poglavjih")[-1]
 
-time <- format(Sys.time(), "%d.%b%Y_%H%m")
+time <- format(Sys.time(), "%d.%b%Y_%H%M")
 render_rename <- function(rmd_file, outfile_name) {
   # Create temp directory for intermediates
   temp_dir <- file.path(tempdir(), "rmd_temp")
@@ -25,7 +25,7 @@ render_rename <- function(rmd_file, outfile_name) {
 
   # The file name with timestamp
   outfile <- paste0("\\\\192.168.38.7\\public$\\Avtomatizacija\\indikatorji_porocilo\\indikatorji_po_poglavjih\\",
-                    format(Sys.time(), "%d.%b%Y_%H%m"), "_", outfile_name)
+                    format(Sys.time(), "%d.%b%Y_%H%M"), "_", outfile_name)
   # The file name without timestamp
   origfile <- paste0("\\\\192.168.38.7\\public$\\Avtomatizacija\\indikatorji_porocilo\\indikatorji_po_poglavjih\\", outfile_name)
 
@@ -36,14 +36,10 @@ render_rename <- function(rmd_file, outfile_name) {
     intermediates_dir = temp_dir
   )
 
-  # Rename the file
-  tryCatch({
-    file.rename(outfile, origfile)
-  }, warning = function(w) {
-    print(paste("Warning: ", w))
-  }, error = function(e) {
-    print(paste("Error: ", e))
-  })
+  # if the file is open somewhere the rename fails; warn so the run reports it
+  if (!file.rename(outfile, origfile)) {
+    warning("could not replace ", origfile, " (open somewhere?)", call. = FALSE)
+  }
 }
 
 ### render all the Rmd files
@@ -78,13 +74,4 @@ index_update <- function(){
   writeLines(lines, "\\\\192.168.38.7\\public$\\Avtomatizacija\\indikatorji_porocilo\\indikatorji_po_poglavjih\\00-index.html")
 }
 
-tryCatch({
-  # Try to rename the file
-  index_update()
-}, warning = function(w) {
-  # Handle warnings here
-  print(paste("Warning: ", w))
-}, error = function(e) {
-  # Handle errors here
-  print(paste("Error: ", e))
-})
+index_update()

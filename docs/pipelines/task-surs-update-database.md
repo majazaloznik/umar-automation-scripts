@@ -4,10 +4,10 @@
 |---|---|
 | Task Scheduler | `\surs-update-database` |
 | Kdaj | dnevno 10:32 |
-| .bat | `batch-scripts/surs-update-database.bat` |
-| Log | `logs/surs-update-database.Rout` |
-| Email (ime runa) | — |
-| R | 4.1.3 |
+| .bat | `batch-scripts/surs_update_database.bat` |
+| Log | `logs/surs_update_database.Rout` |
+| Email (ime runa) | surs_update_database |
+| R | 4.5.2 |
 | Teče po | — |
 | Pred | eo_tabele_update |
 | Ponovni zagon | varen |

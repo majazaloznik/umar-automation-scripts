@@ -20,7 +20,7 @@ Generirano iz `registry/pipelines.yml` z `R/registry/render_registry.R`. Ne urej
 | [umar-add_data](task-umar-add_data.md) | dnevno 10:20, petek še 12:00, 13:00, 14:00 | `logs/umar-data_update.log` |
 | [desez-update-database-daily](task-desez-update-database-daily.md) | dnevno 14:00 | `logs/desez_update_database.Rout` |
 | [zrsz-update-database](task-zrsz-update-database.md) | mesečno 4. in 5. ob 09:00 | `logs/zrsz_update_database.Rout` |
-| [surs-update-database](task-surs-update-database.md) | dnevno 10:32 | `logs/surs-update-database.Rout` |
+| [surs-update-database](task-surs-update-database.md) | dnevno 10:32 | `logs/surs_update_database.Rout` |
 | [eo_tabele_update](task-eo_tabele_update.md) | petek 11:00 | `logs/eo_tabele_update.Rout` |
 | [gt-tabela-si-update](task-gt-tabela-si-update.md) | petek 13:00 | `logs/gt-tabela-si-update.Rout` |
 | [donosnosti-update-database](task-donosnosti-update-database.md) | dnevno 12:00 | `logs/donosnosti-update-database.log` |
@@ -70,6 +70,7 @@ Generirano iz `registry/pipelines.yml` z `R/registry/render_registry.R`. Ne urej
 
 ## Odprte točke
 
+- error: surs-update-database: file not found: logs/surs_update_database.Rout
 - warning: eo_tabele_update/eo_02_ind: no reads/writes yet
 - warning: eo_tabele_update/eo_03_trg_dela: no reads/writes yet
 - warning: eo_tabele_update/eo_05_cene: no reads/writes yet
@@ -91,4 +92,5 @@ Generirano iz `registry/pipelines.yml` z `R/registry/render_registry.R`. Ne urej
 - warning: spicka-posodobitev_tabele_zaposlenih/spicka: no reads/writes yet
 - warning: bat not in any task: batch-scripts/local-surs-changes-api-update.bat
 - warning: bat not in any task: batch-scripts/mf_database_update_and_excels.bat
+- warning: bat not in any task: batch-scripts/surs-update-database.bat
 - warning: bat not in any task: batch-scripts/umar_dd_app_start.bat

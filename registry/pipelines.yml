@@ -134,23 +134,24 @@ tasks:
         reads: [src_zrsz]
         writes: [platform_ZRSZ]
 
-  # ---- not migrated yet, arrows known ----------------------------------------
-
   surs-update-database:
     scheduler: '\surs-update-database'
     schedule: dnevno 10:32
-    bat: batch-scripts/surs-update-database.bat
-    log: logs/surs-update-database.Rout
-    r: 4.1.3
+    bat: batch-scripts/surs_update_database.bat
+    log: logs/surs_update_database.Rout
+    email: [surs_update_database]
+    r: 4.5.2
     steps:
       surs_import:
-        script: R/surs-update-database.R
+        script: R/surs/surs_update_database.R
         reads: [src_surs]
         writes: [platform_SURS]
       indicator_report:
         script: R/update_indicator_report.R
         reads: [platform_SURS]   # TODO: preveri, katere UMAR tabele
         writes: [out_indicator_report]
+
+  # ---- not migrated yet, arrows known ----------------------------------------
 
   eo_tabele_update:
     scheduler: '\eo_tabele_update'

@@ -88,7 +88,7 @@ flowchart LR
 | Task | Kdaj | .bat | Log |
 |---|---|---|---|
 | [bs-update-database-daily](task-bs-update-database-daily.md) | dnevno 11:00 | `batch-scripts/bs-update-database-daily.bat` | `logs/bs-update-database-daily.Rout` |
-| [surs-update-database](task-surs-update-database.md) | dnevno 10:32 | `batch-scripts/surs-update-database.bat` | `logs/surs-update-database.Rout` |
+| [surs-update-database](task-surs-update-database.md) | dnevno 10:32 | `batch-scripts/surs_update_database.bat` | `logs/surs_update_database.Rout` |
 | [gt-tabela-si-update](task-gt-tabela-si-update.md) | petek 13:00 | `batch-scripts/gt-tabela-si-update.bat` | `logs/gt-tabela-si-update.Rout` |
 | [ecb-update-database](task-ecb-update-database.md) | dnevno 10:00 | `batch-scripts/ecb-update-database.bat` | `logs/ecb-update-database.Rout` |
 | [eurostat-update-database](task-eurostat-update-database.md) | dnevno 11:00 in 23:00 | `batch-scripts/eurostat-update-database.bat` | `logs/eurostat-update-database.Rout` |
