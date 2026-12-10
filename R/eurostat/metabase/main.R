@@ -20,7 +20,15 @@ main <- function() {
   }
 
   init_email()
-  load_subscriptions(con)            # validate human input first; fails fast if corrupt
+  # a bad sheet keeps the previous subscriptions in the database and emails the
+  # maintainer, but must not stop the monitoring itself
+  tryCatch(
+    load_subscriptions(con),
+    error = function(e) {
+      send_failure_email(sprintf("subscription sheet not loaded, previous subscriptions kept: %s",
+                                 conditionMessage(e)))
+      warning("subscription sheet not loaded: ", conditionMessage(e), call. = FALSE)
+    })
   subscribe_bot_to_ingested(con)      # bot's own dependency subscriptions, after the Excel load
 
   # --- TOC ingest: keeps the folder tree fresh for resolution. Isolated so a

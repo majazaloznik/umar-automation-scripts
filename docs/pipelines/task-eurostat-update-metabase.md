@@ -4,9 +4,9 @@
 |---|---|
 | Task Scheduler | `\eurostat-update-metabase` |
 | Kdaj | dnevno 11:03 in 23:03 |
-| .bat | `batch-scripts/eurostat-update-metabase.bat` |
-| Log | `logs/eurostat_metabase.Rout` |
-| Email (ime runa) | — |
+| .bat | `batch-scripts/eurostat_update_metabase.bat` |
+| Log | `logs/eurostat_update_metabase.Rout` |
+| Email (ime runa) | eurostat_update_metabase |
 | R | 4.5.2 |
 | Teče po | — |
 | Pred | — |

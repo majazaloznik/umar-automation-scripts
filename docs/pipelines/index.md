@@ -22,14 +22,14 @@ Generirano iz `registry/pipelines.yml` z `R/registry/render_registry.R`. Ne urej
 | [zrsz-update-database](task-zrsz-update-database.md) | mesečno 4. in 5. ob 09:00 | `logs/zrsz_update_database.Rout` |
 | [surs-update-database](task-surs-update-database.md) | dnevno 10:32 | `logs/surs_update_database.Rout` |
 | [ecb-update-database](task-ecb-update-database.md) | dnevno 10:00 | `logs/ecb_update_database.Rout` |
+| [eurostat-update-database](task-eurostat-update-database.md) | dnevno 11:00 in 23:00 | `logs/eurostat_update_database.Rout` |
+| [eurostat-update-metabase](task-eurostat-update-metabase.md) | dnevno 11:03 in 23:03 | `logs/eurostat_update_metabase.Rout` |
 | [umar-update_indicator_report](task-umar-update_indicator_report.md) | dnevno 11:15 (po SURS) | `logs/update_indicator_report.Rout` |
 | [eo_tabele_update](task-eo_tabele_update.md) | petek 11:00 | `logs/eo_tabele_update.Rout` |
 | [gt-tabela-si-update](task-gt-tabela-si-update.md) | petek 13:00 | `logs/gt-tabela-si-update.Rout` |
 | [donosnosti-update-database](task-donosnosti-update-database.md) | dnevno 12:00 | `logs/donosnosti-update-database.log` |
 | [ecb_tecaji-update_daily](task-ecb_tecaji-update_daily.md) | dnevno 16:00 | `logs/tecaji-update_daily.Rout` |
 | [ecb_tecaji-update_monthly_quarterly](task-ecb_tecaji-update_monthly_quarterly.md) | enkratni sprožilci, ob 10:00 po ECB koledarju za Harmonized Competitiveness Indicators EXR, vneseni enkrat na leto za 12 mesecev naprej. | `logs/tecaji-update_monthly_quarterly.Rout` |
-| [eurostat-update-database](task-eurostat-update-database.md) | dnevno 11:00 in 23:00 | `logs/eurostat-update-database.Rout` |
-| [eurostat-update-metabase](task-eurostat-update-metabase.md) | dnevno 11:03 in 23:03 | `logs/eurostat_metabase.Rout` |
 | [gt-tabela-ea-update](task-gt-tabela-ea-update.md) | petek 13:00 | `logs/gt-tabela-ea-update.Rout` |
 | [gt_grafi_update](task-gt_grafi_update.md) | dnevno 11:03, petek še 12:03, 13:03, 14:03 | `logs/gt_grafi_update.Rout` |
 | [ice-update-database](task-ice-update-database.md) | dnevno 07:00 | `logs/ice-update-database.log` |
@@ -70,6 +70,8 @@ Generirano iz `registry/pipelines.yml` z `R/registry/render_registry.R`. Ne urej
 
 ## Odprte točke
 
+- error: eurostat-update-database: file not found: logs/eurostat_update_database.Rout
+- error: eurostat-update-metabase: file not found: logs/eurostat_update_metabase.Rout
 - warning: eo_tabele_update/eo_02_ind: no reads/writes yet
 - warning: eo_tabele_update/eo_03_trg_dela: no reads/writes yet
 - warning: eo_tabele_update/eo_05_cene: no reads/writes yet
