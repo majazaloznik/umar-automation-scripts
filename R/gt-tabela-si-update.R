@@ -159,6 +159,7 @@ process_codes_vectorized <- function(codes, con, schema = "platform", stotka = F
   combined_df <- results_ok |>
     purrr::map("df") |>
     purrr::reduce(dplyr::full_join, by = "period_id") |>
+    dplyr::arrange(period_id) |>
     dplyr::slice_tail(n = 6) |>
     dplyr::mutate(period_id = sub("Q", " Q", period_id),
                   period_id = sub("M0", "M", period_id),
@@ -211,6 +212,7 @@ process_codes_rates <- function(codes, con, schema = "platform") {
   combined_df <- results_ok |>
     purrr::map("df") |>
     purrr::reduce(dplyr::full_join, by = "period_id") |>
+    dplyr::arrange(period_id) |>
     dplyr::mutate(
       dplyr::across(
         dplyr::where(is.numeric),

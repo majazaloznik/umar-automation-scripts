@@ -90,13 +90,7 @@ try_save_eo <- function(filename){
 }
 
 process_codes_vectorized <- function(codes, con, schema = "platform") {
-  codes |>
-    purrr::map(\(code) {
-      vin <- sql_get_vintage_from_series_code(con, code, schema = schema)
-      sql_get_data_points_from_vintage(con, vin, schema) |>
-        dplyr::rename(!!code := value)
-    }) |>
-    purrr::reduce(dplyr::full_join, by = "period_id")
+  UMARaccessR::get_series_table(codes, con, schema = schema)
 }
 
 rebase_multiple <- function(data, value_cols, period_col = "period_id", base_year) {

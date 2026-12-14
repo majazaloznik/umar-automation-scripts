@@ -13,13 +13,7 @@ con <- DBI::dbConnect(RPostgres::Postgres(),
 
 
 process_codes_vectorized <- function(codes, con, schema = "platform") {
-  codes |>
-    purrr::map(\(code) {
-      vin <- sql_get_vintage_from_series_code(con, code, schema = schema)
-      sql_get_data_points_from_vintage(con, vin, schema) |>
-        dplyr::rename(!!code := value)
-    }) |>
-    purrr::reduce(dplyr::full_join, by = "period_id")
+  UMARaccessR::get_series_table(codes, con, schema = schema)
 }
 
 process_indicators <- function(raw, n_years = 3, n_quarters = 8, n_months = 24, full = FALSE, yoy = FALSE, agg_fun = "sum") {
