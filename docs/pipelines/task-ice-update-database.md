@@ -4,10 +4,10 @@
 |---|---|
 | Task Scheduler | `\ice-update-database` |
 | Kdaj | dnevno 07:00 |
-| .bat | `batch-scripts/ice-update-database.bat` |
-| Log | `logs/ice-update-database.log` |
-| Email (ime runa) | — |
-| R | — |
+| .bat | `batch-scripts/ice_update_database.bat` |
+| Log | `logs/ice_update_database.Rout` |
+| Email (ime runa) | ice_update_database |
+| R | 4.5.2 |
 | Teče po | — |
 | Pred | — |
 | Ponovni zagon | varen |

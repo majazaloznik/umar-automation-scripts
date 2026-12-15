@@ -199,6 +199,19 @@ tasks:
         reads: [src_donosnosti, src_udb_metadata]
         writes: [platform_BLOOMBERG]
 
+  ice-update-database:
+    scheduler: '\ice-update-database'
+    schedule: dnevno 07:00
+    bat: batch-scripts/ice_update_database.bat
+    log: logs/ice_update_database.Rout
+    email: [ice_update_database]
+    r: 4.5.2
+    steps:
+      ice_import:
+        script: R/ice/ice_update_database.R
+        reads: [src_ice]
+        writes: [platform_ICE]
+
   # ---- not migrated yet, arrows known ----------------------------------------
 
   umar-update_indicator_report:
@@ -288,17 +301,6 @@ tasks:
     r: 4.5.2
     steps:
       gt_eo_grafi: {script: R/gt_eo_grafi_update.R}
-
-  ice-update-database:
-    scheduler: '\ice-update-database'
-    schedule: dnevno 07:00
-    bat: batch-scripts/ice-update-database.bat
-    log: logs/ice-update-database.log
-    steps:
-      ice_import:
-        script: R/ice-update-database.R
-        reads: [src_ice]
-        writes: [platform_ICE]
 
 
   mf_update_database:

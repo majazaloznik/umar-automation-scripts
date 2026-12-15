@@ -25,6 +25,7 @@ Generirano iz `registry/pipelines.yml` z `R/registry/render_registry.R`. Ne urej
 | [eurostat-update-database](task-eurostat-update-database.md) | dnevno 11:00 in 23:00 | `logs/eurostat_update_database.Rout` |
 | [eurostat-update-metabase](task-eurostat-update-metabase.md) | dnevno 11:03 in 23:03 | `logs/eurostat_update_metabase.Rout` |
 | [donosnosti-update-database](task-donosnosti-update-database.md) | dnevno 12:00 | `logs/donosnosti_update_database.Rout` |
+| [ice-update-database](task-ice-update-database.md) | dnevno 07:00 | `logs/ice_update_database.Rout` |
 | [umar-update_indicator_report](task-umar-update_indicator_report.md) | dnevno 11:15 (po SURS) | `logs/update_indicator_report.Rout` |
 | [eo_tabele_update](task-eo_tabele_update.md) | petek 11:00 | `logs/eo_tabele_update.Rout` |
 | [gt-tabela-si-update](task-gt-tabela-si-update.md) | petek 13:00 | `logs/gt-tabela-si-update.Rout` |
@@ -32,7 +33,6 @@ Generirano iz `registry/pipelines.yml` z `R/registry/render_registry.R`. Ne urej
 | [ecb_tecaji-update_monthly_quarterly](task-ecb_tecaji-update_monthly_quarterly.md) | enkratni sprožilci, ob 10:00 po ECB koledarju za Harmonized Competitiveness Indicators EXR, vneseni enkrat na leto za 12 mesecev naprej. | `logs/tecaji-update_monthly_quarterly.Rout` |
 | [gt-tabela-ea-update](task-gt-tabela-ea-update.md) | petek 13:00 | `logs/gt-tabela-ea-update.Rout` |
 | [gt_grafi_update](task-gt_grafi_update.md) | dnevno 11:03, petek še 12:03, 13:03, 14:03 | `logs/gt_grafi_update.Rout` |
-| [ice-update-database](task-ice-update-database.md) | dnevno 07:00 | `logs/ice-update-database.log` |
 | [mf_update_database](task-mf_update_database.md) | mesečno, prvi in zadnji delovni dan 10:15 | `logs/mf_update.Rout` |
 | [produktivnost-eurostat_update](task-produktivnost-eurostat_update.md) | enkratni sprožilci, zadnji 7. 12. 2026, Get dates from Eurostat release calendar for GDP main aggregates and employment and flash estimates | `logs/produktivnost-eurostat_update.Rout` |
 | [produktivnost-surs_update](task-produktivnost-surs_update.md) | dnevno 10:30 | `logs/produktivnost-surs_update.Rout` |
