@@ -122,8 +122,17 @@ rebase_multiple_m <- function(data, value_cols, period_col = "period_id", base_m
     ))
 }
 
+check_regular <- function(period_id) {
+  freq <- ifelse(grepl("M", period_id), 12L, 4L)
+  index <- as.integer(substr(period_id, 1, 4)) * freq +
+    as.integer(sub("^\\d{4}[MQ]", "", period_id))
+  stopifnot("mixed frequencies" = length(unique(freq)) == 1L,
+            "gaps or unsorted periods" = all(diff(index) == 1L))
+}
+
 rolling_mean <- function(data, value_cols, period_col = "period_id", k = 3,
                          fill = NA, align = "right") {
+  check_regular(data[[period_col]])
   data |>
     dplyr::mutate(dplyr::across(
       dplyr::all_of(value_cols),
