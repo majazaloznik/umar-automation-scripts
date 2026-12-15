@@ -24,10 +24,10 @@ Generirano iz `registry/pipelines.yml` z `R/registry/render_registry.R`. Ne urej
 | [ecb-update-database](task-ecb-update-database.md) | dnevno 10:00 | `logs/ecb_update_database.Rout` |
 | [eurostat-update-database](task-eurostat-update-database.md) | dnevno 11:00 in 23:00 | `logs/eurostat_update_database.Rout` |
 | [eurostat-update-metabase](task-eurostat-update-metabase.md) | dnevno 11:03 in 23:03 | `logs/eurostat_update_metabase.Rout` |
+| [donosnosti-update-database](task-donosnosti-update-database.md) | dnevno 12:00 | `logs/donosnosti_update_database.Rout` |
 | [umar-update_indicator_report](task-umar-update_indicator_report.md) | dnevno 11:15 (po SURS) | `logs/update_indicator_report.Rout` |
 | [eo_tabele_update](task-eo_tabele_update.md) | petek 11:00 | `logs/eo_tabele_update.Rout` |
 | [gt-tabela-si-update](task-gt-tabela-si-update.md) | petek 13:00 | `logs/gt-tabela-si-update.Rout` |
-| [donosnosti-update-database](task-donosnosti-update-database.md) | dnevno 12:00 | `logs/donosnosti-update-database.log` |
 | [ecb_tecaji-update_daily](task-ecb_tecaji-update_daily.md) | dnevno 16:00 | `logs/tecaji-update_daily.Rout` |
 | [ecb_tecaji-update_monthly_quarterly](task-ecb_tecaji-update_monthly_quarterly.md) | enkratni sprožilci, ob 10:00 po ECB koledarju za Harmonized Competitiveness Indicators EXR, vneseni enkrat na leto za 12 mesecev naprej. | `logs/tecaji-update_monthly_quarterly.Rout` |
 | [gt-tabela-ea-update](task-gt-tabela-ea-update.md) | petek 13:00 | `logs/gt-tabela-ea-update.Rout` |
@@ -62,7 +62,7 @@ Generirano iz `registry/pipelines.yml` z `R/registry/render_registry.R`. Ne urej
 | desezonirani delovno aktivni, registrirani brezposelni, ILO | DR | Denis desezonira podatke in jih odloži v mapo tekočega meseca | — | [out_gt_si](output-out_gt_si.md) |
 | desezonirani realni izvoz in uvoz blaga | DR | Denis desezonira podatke in jih odloži v mapo tekočega meseca | — | [out_gt_si](output-out_gt_si.md) |
 | plače za GT tabelo | DR | Denis posodobi datoteko | — | [out_gt_si](output-out_gt_si.md) |
-| donosnosti 10-letnih obveznic | MP | Marjan ročno dopiše mesec | — | [out_gt_si](output-out_gt_si.md) |
+| dnevne donosnosti 10-letnih obveznic (Bloomberg, 10 držav) | MP | Marjan osveži iz Bloomberga približno enkrat tedensko | bloki po glavi "Date"; spremenjena struktura ali nabor držav ustavi uvoz; datoteka starejša od 10 dni javi ISSUES | [out_gt_si](output-out_gt_si.md) |
 | SURS koledar objav | — | samodejno | — | [out_gt_si](output-out_gt_si.md) |
 | ZRSZ Trg dela v številkah (9 tabel, ZRSZfetchR::zrsz_meta()) | — | samodejno, ZRSZ objavi v začetku meseca | vsaka tabela posebej; neuspel prenos ali branje javi ISSUES | — |
 | datumi objav ZRSZ | — | ročno, enkrat letno s https://www.ess.gov.si/partnerji/trg-dela/koledar-objav/ | — | [out_gt_si](output-out_gt_si.md) |
@@ -70,15 +70,12 @@ Generirano iz `registry/pipelines.yml` z `R/registry/render_registry.R`. Ne urej
 
 ## Odprte točke
 
-- error: eurostat-update-database: file not found: logs/eurostat_update_database.Rout
-- error: eurostat-update-metabase: file not found: logs/eurostat_update_metabase.Rout
 - warning: eo_tabele_update/eo_02_ind: no reads/writes yet
 - warning: eo_tabele_update/eo_03_trg_dela: no reads/writes yet
 - warning: eo_tabele_update/eo_05_cene: no reads/writes yet
 - warning: eo_tabele_update/eo_06_pb: no reads/writes yet
 - warning: eo_tabele_update/eo_07_fin_trgi: no reads/writes yet
 - warning: eo_tabele_update/eo_08_jf: no reads/writes yet
-- warning: donosnosti-update-database/donosnosti_import: no reads/writes yet
 - warning: ecb_tecaji-update_daily/tecaji_daily: no reads/writes yet
 - warning: ecb_tecaji-update_monthly_quarterly/tecaji_monthly: no reads/writes yet
 - warning: gt-tabela-ea-update/gt_tabela_ea: no reads/writes yet

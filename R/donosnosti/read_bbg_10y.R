@@ -1,42 +1,9 @@
 ################################################################################
-# setup for reading the bloomberg data from the MF excel dump
+# Reader for the Bloomberg 10Y yields in the weekly MF Excel dump
+# (data/donosnosti/Donosnosti_10Ya.xlsx, sheet "RAW DATA"). Used by
+# R/donosnosti/donosnosti_update_database.R.
 ################################################################################
-con <- DBI::dbConnect(RPostgres::Postgres(),
-                      dbname = "platform",
-                      host = "localhost",
-                      port = 5432,
-                      user = "postgres",
-                      password = Sys.getenv("PG_PG_PSW"),
-                      client_encoding = "utf8")
 
-send_status_email <- function(subject, body, recipients) {
-  setwd("\\\\192.168.38.7\\public$\\Avtomatizacija\\umar-automation-scripts\\")
-  gmailr::gm_auth_configure(path = "data/gmailr/credentials.json")
-  gmailr::gm_auth(email = "umar.data.bot@gmail.com", cache = ".secret")
-  gmailr::gm_mime() |>
-    gmailr::gm_bcc(recipients) |>
-    gmailr::gm_subject(subject) |>
-    gmailr::gm_html_body(body) |>
-    gmailr::gm_send_message()
-}
-
-email_list_failure <- "maja.zaloznik@gmail.com"
-
-table_id <- function(code) {
-  id <- UMARaccessR::sql_get_table_id_from_table_code(con, code)
-  if (is.na(id)) stop("Table ", code, " not found", call. = FALSE)
-  id
-}
-
-#' Read Bloomberg 10Y yields from the weekly MF Excel dump
-#'
-#' reads data from the excel that Marjan updates once weekly with daily
-#' data from Bloomberg and writes to the database. currently no exception
-#' handling or email logs
-#'
-#'
-#'
-#'
 #' Read Bloomberg 10Y yields from the weekly MF Excel dump
 #'
 #' Finds series blocks by their "Date" header label (no hardcoded cell
@@ -150,84 +117,3 @@ read_bbg_10y <- function(path,
 
   list(meta = meta, series = series)
 }
-
-################################################################################
-# run
-################################################################################
-cat("Start donosnosti run\n")
-result <- tryCatch({
-  bbg_file <-  "\\\\192.168.38.7\\public$\\Avtomatizacija\\umar-automation-scripts\\data\\donosnosti\\Donosnosti_10Ya.xlsx"
-  meta_file <-  "\\\\192.168.38.7\\public$\\Avtomatizacija\\umar-data\\UDB\\umar_serije_metadata_UDB.xlsx"
-
-  struct_all <- openxlsx::read.xlsx(meta_file, sheet = "timeseries")
-  struct_d <- struct_all[struct_all$interval == "D" & grepl("^BLOOMBERG", struct_all$series_code), ]
-
-  bbg <- read_bbg_10y(bbg_file, expected_countries = struct_d$dimension_levels_text)
-  code_map <- stats::setNames(struct_d$series_code, struct_d$dimension_levels_text)
-  unmapped <- setdiff(names(bbg$series), names(code_map))
-
-    if (length(unmapped)) stop("No series code for: ", toString(unmapped))
-
-  wide <- bbg$series |>
-    purrr::imap(\(x, country) stats::setNames(x, c("period", code_map[[country]]))) |>
-    purrr::reduce(dplyr::full_join, by = "period") |>
-    dplyr::arrange(period) |>
-    as.data.frame()
-
-  struct_m  <- struct_all[struct_all$interval == "M" & grepl("^BLOOMBERG", struct_all$series_code), ]
-  d_to_dim  <- stats::setNames(struct_d$dimension_levels_code, struct_d$series_code)      # D code -> AT
-  dim_to_m  <- stats::setNames(struct_m$series_code, struct_m$dimension_levels_code)  # AT -> M code
-
-  monthly <- wide |>
-    tidyr::pivot_longer(-period, names_to = "code", values_to = "value", values_drop_na = TRUE) |>
-    dplyr::mutate(month = lubridate::floor_date(period, "month")) |>
-    dplyr::filter(month < lubridate::floor_date(max(period), "month"),      # complete months only
-                  month > lubridate::floor_date(min(period), "month")) |>   # drop partial first month
-    dplyr::summarise(value = mean(value), .by = c(code, month)) |>
-    dplyr::mutate(code = unname(dim_to_m[d_to_dim[code]])) |>
-    tidyr::pivot_wider(names_from = code, values_from = value) |>
-    dplyr::rename(period = month) |>
-    dplyr::arrange(period) |>
-    as.data.frame()
-
-
-
-  n <- UMARfetchR::import_data_df(wide, "D", unname(code_map), con, "platform")
-  if (n == 0) warning("No new data points: has the MF file been refreshed?")
-
-  if (anyNA(names(monthly))) stop("Unmapped D -> M series")
-  m <- UMARfetchR::import_data_df(monthly, "M", unname(dim_to_m), con, "platform")
-
-  # refresh views only if something was inserted
-  if (n > 0 | m > 0)
-    DBI::dbExecute(con, "REFRESH MATERIALIZED VIEW views.mat_latest_data_points")
-
-  last_date <- DBI::dbGetQuery(con, sprintf(
-    "SELECT max(dp.period_id) AS last
-       FROM platform.data_points dp
-       JOIN platform.vintage v ON dp.vintage_id = v.id
-       JOIN platform.series s  ON v.series_id = s.id
-      WHERE s.table_id = %s", table_id("GASOIL_RAW")))$last
-
-  "ok"
-}, error = function(e) e)
-
-DBI::dbDisconnect(con)
-
-if (inherits(result, "error")) {
-  cat("Run FAILED:", conditionMessage(result), "\n")
-  send_status_email(
-    "NAPAKA: Posodobitev donosnosti na bazi ni uspela",
-    paste0("Avtomatska posodobitev Bloomberg donosnosti je spodletela.",
-           "<br><br>Napaka: ", conditionMessage(result),
-           "<br><br>Tvoj Umar Data Bot &#129302;"),
-    recipients = email_list_failure)
-  quit(save = "no", status = 1)
-} else {
-  cat("Run OK, latest data:", last_date,
-      if (n == 0) "(no new data)" else "(new data imported)", "\n")
-}
-
-
-
-

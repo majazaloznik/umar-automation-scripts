@@ -186,6 +186,19 @@ tasks:
         reads: [src_eurostat]
         writes: [eurostat_metabase]
 
+  donosnosti-update-database:
+    scheduler: '\donosnosti-update-database'
+    schedule: dnevno 12:00
+    bat: batch-scripts/donosnosti_update_database.bat
+    log: logs/donosnosti_update_database.Rout
+    email: [donosnosti_update_database]
+    r: 4.5.2
+    steps:
+      donosnosti_import:
+        script: R/donosnosti/donosnosti_update_database.R
+        reads: [src_donosnosti, src_udb_metadata]
+        writes: [platform_BLOOMBERG]
+
   # ---- not migrated yet, arrows known ----------------------------------------
 
   umar-update_indicator_report:
@@ -239,14 +252,6 @@ tasks:
         writes: [out_gt_si]
 
   # ---- not migrated yet, arrows TODO -----------------------------------------
-
-  donosnosti-update-database:
-    scheduler: '\donosnosti-update-database'
-    schedule: dnevno 12:00
-    bat: batch-scripts/donosnosti-update-database.bat
-    log: logs/donosnosti-update-database.log
-    steps:
-      donosnosti_import: {script: R/donosnosti-update-database.R}
 
   ecb_tecaji-update_daily:
     scheduler: '\ecb_tečaji-update_daily'
@@ -429,10 +434,11 @@ sources:
     where: Users/DRogan/GT/GT-place (REK).xlsx, list "tgg - tabela"
     arrives: Denis posodobi datoteko
   src_donosnosti:
-    what: donosnosti 10-letnih obveznic
+    what: dnevne donosnosti 10-letnih obveznic (Bloomberg, 10 držav)
     owner: MP   # TODO preveri inicialke
-    where: data/donosnosti/Donosnosti_10Ya.xlsx, list Mesecno
-    arrives: Marjan ročno dopiše mesec
+    where: data/donosnosti/Donosnosti_10Ya.xlsx, list RAW DATA
+    arrives: Marjan osveži iz Bloomberga približno enkrat tedensko
+    checks: bloki po glavi "Date"; spremenjena struktura ali nabor držav ustavi uvoz; datoteka starejša od 10 dni javi ISSUES
   src_surs_koledar:  {what: SURS koledar objav, where: stat.si ReleaseCalendarCsv, arrives: samodejno}
   src_zrsz:
     what: ZRSZ Trg dela v številkah (9 tabel, ZRSZfetchR::zrsz_meta())
@@ -459,6 +465,7 @@ stores:
   platform_DESEZ:    {what: desezonirane tabele na platformi}
   platform_EUROSTAT: {what: Eurostat tabele na platformi}
   platform_ECB:      {what: ECB tabele na platformi}
+  platform_BLOOMBERG: {what: "Bloomberg donosnosti (D in M) na platformi"}
   platform_ICE:      {what: "ICE tabele na platformi (GASOIL_RAW, GASOIL_POS)"}
   platform_DAVCNE:   {what: davčne serije (UDB) na platformi}
   platform_UMAR_AK:    {what: tabele AK0xx na platformi}
