@@ -185,6 +185,7 @@ process_codes_rates <- function(codes, con, schema = "platform") {
     .x, con, schema,
     date_fn = function(d) lubridate::as_date(lubridate::with_tz(d), "CET")
   ))
+  names(results) <- codes
   ok <- !purrr::map_lgl(results, is.null)
   if (!all(ok)) {
     log_msg("process_codes_rates: %d/%d codes failed: %s",
@@ -207,7 +208,11 @@ process_codes_rates <- function(codes, con, schema = "platform") {
     return(wanted |> dplyr::transmute(code = out_code, Zadnja = as.Date(NA)))
   }
 
-  dates <- purrr::map(results_ok, "date") |> unlist()
+  date_lookup <- tibble::tibble(
+    raw_code = names(results_ok),
+    Zadnja   = as.Date(unname(purrr::map_dbl(results_ok, \(r) as.numeric(r$date))),
+                       origin = "1970-01-01")
+  )
 
   combined_df <- results_ok |>
     purrr::map("df") |>
@@ -227,7 +232,9 @@ process_codes_rates <- function(codes, con, schema = "platform") {
                   period_id = sub("M", " m ", period_id)) |>
     tidyr::pivot_longer(-period_id, names_to = "code", values_to = "value") |>
     tidyr::pivot_wider(names_from = "period_id", values_from = "value") |>
-    dplyr::mutate(Zadnja = if (length(dates) > 0) as.Date(max(dates, na.rm = TRUE)) else as.Date(NA))
+    dplyr::left_join(dplyr::select(wanted, code = out_code, raw_code), by = "code") |>
+    dplyr::left_join(date_lookup, by = "raw_code") |>
+    dplyr::select(-raw_code)
 
   missing <- setdiff(wanted$out_code, combined_df$code)
   if (length(missing) > 0) {
