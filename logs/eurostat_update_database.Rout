@@ -1,23 +1,23 @@
-[2026-12-21 23:00:15] UMAR proxy is set!
-[2026-12-21 23:00:16] Run started: eurostat_update_database
-[2026-12-21 23:00:18] OK: connect platform
-[2026-12-21 23:00:18] OK: get Eurostat tables
-[2026-12-21 23:00:24] OK: Eurostat table of contents
+[2026-12-22 11:00:17] UMAR proxy is set!
+[2026-12-22 11:00:17] Run started: eurostat_update_database
+[2026-12-22 11:00:22] OK: connect platform
+[2026-12-22 11:00:22] OK: get Eurostat tables
+[2026-12-22 11:00:33] OK: Eurostat table of contents
 Importing data points from: teicp000
 No new data for teicp000
-[2026-12-21 23:00:24] OK: import teicp000
+[2026-12-22 11:00:33] OK: import teicp000
 Importing data points from: teina010
 No new data for teina010
-[2026-12-21 23:00:24] OK: import teina010
+[2026-12-22 11:00:33] OK: import teina010
 Importing data points from: teina011
 No new data for teina011
-[2026-12-21 23:00:24] OK: import teina011
+[2026-12-22 11:00:33] OK: import teina011
 Importing data points from: teina021
 No new data for teina021
-[2026-12-21 23:00:24] OK: import teina021
+[2026-12-22 11:00:33] OK: import teina021
 Importing data points from: teina041
 No new data for teina041
-[2026-12-21 23:00:24] OK: import teina041
+[2026-12-22 11:00:33] OK: import teina041
 Importing data points from: teina500
 
 === PostgreSQL Column Names ===
@@ -41,7 +41,7 @@ Rows with both series_id and vintage_id: 0
 Inserted 0 new periods
 Inserted 0 new data points
 Inserted 0 new flags
-[2026-12-21 23:00:26] OK: import teina500
+[2026-12-22 11:00:39] OK: import teina500
 Importing data points from: teina515
 
 === PostgreSQL Column Names ===
@@ -65,13 +65,13 @@ Rows with both series_id and vintage_id: 0
 Inserted 0 new periods
 Inserted 0 new data points
 Inserted 0 new flags
-[2026-12-21 23:00:27] OK: import teina515
+[2026-12-22 11:00:40] OK: import teina515
 Importing data points from: teina200
 No new data for teina200
-[2026-12-21 23:00:27] OK: import teina200
+[2026-12-22 11:00:40] OK: import teina200
 Importing data points from: teina225
 No new data for teina225
-[2026-12-21 23:00:27] OK: import teina225
+[2026-12-22 11:00:41] OK: import teina225
 Importing data points from: teiet215
 
 === PostgreSQL Column Names ===
@@ -93,25 +93,58 @@ Rows with both series_id and vintage_id: 0
 Inserted 0 new periods
 Inserted 0 new data points
 Inserted 0 new flags
-[2026-12-21 23:00:27] OK: import teiet215
+[2026-12-22 11:00:43] OK: import teiet215
 Importing data points from: teilm020
-No new data for teilm020
-[2026-12-21 23:00:27] OK: import teilm020
+
+=== PostgreSQL Column Names ===
+interval_id, s_adj, age, sex, unit, geo, flag, TIME_PERIOD, value, time
+Data loaded into tmp_prepared_data. Sample rows:
+  interval_id s_adj   age sex   unit  geo flag TIME_PERIOD value    time
+1           M    SA TOTAL   T PC_ACT EA21 <NA>  2025-12-01   6.3 2025M12
+2           M    SA TOTAL   T PC_ACT EA21 <NA>  2026-01-01   6.3 2026M01
+3           M    SA TOTAL   T PC_ACT EA21 <NA>  2026-02-01   6.4 2026M02
+4           M    SA TOTAL   T PC_ACT EA21 <NA>  2026-03-01   6.4 2026M03
+5           M    SA TOTAL   T PC_ACT EA21 <NA>  2026-04-01   6.4 2026M04
+Matching dimensions:
+  - sex (ID: 684)
+  - geo (ID: 685)
+  - Matched dimension: sex -> column: sex
+  - Matched dimension: geo -> column: geo
+Updated series_id for 11 rows
+Updated vintage_id for 11 rows
+After matching. Sample rows:
+  interval_id s_adj   age sex   unit  geo flag TIME_PERIOD value    time
+1           M    SA TOTAL   T PC_ACT EA21 <NA>  2025-12-01   6.3 2025M12
+2           M    SA TOTAL   T PC_ACT EA21 <NA>  2026-01-01   6.3 2026M01
+3           M    SA TOTAL   T PC_ACT EA21 <NA>  2026-02-01   6.4 2026M02
+4           M    SA TOTAL   T PC_ACT EA21 <NA>  2026-03-01   6.4 2026M03
+5           M    SA TOTAL   T PC_ACT EA21 <NA>  2026-04-01   6.4 2026M04
+  series_id vintage_id
+1    349071    7544182
+2    349071    7544182
+3    349071    7544182
+4    349071    7544182
+5    349071    7544182
+Rows with both series_id and vintage_id: 11
+Inserted 0 new periods
+Inserted 11 new data points
+Inserted 0 new flags
+[2026-12-22 11:00:45] OK: import teilm020
 Importing data points from: teilm310
 No new data for teilm310
-[2026-12-21 23:00:28] OK: import teilm310
+[2026-12-22 11:00:45] OK: import teilm310
 Importing data points from: teina310
 No new data for teina310
-[2026-12-21 23:00:28] OK: import teina310
+[2026-12-22 11:00:45] OK: import teina310
 Importing data points from: teina306
 No new data for teina306
-[2026-12-21 23:00:28] OK: import teina306
+[2026-12-22 11:00:45] OK: import teina306
 Importing data points from: teilm120
 No new data for teilm120
-[2026-12-21 23:00:28] OK: import teilm120
+[2026-12-22 11:00:45] OK: import teilm120
 Importing data points from: teilm130
 No new data for teilm130
-[2026-12-21 23:00:28] OK: import teilm130
+[2026-12-22 11:00:45] OK: import teilm130
 Importing data points from: teiis010
 
 === PostgreSQL Column Names ===
@@ -144,22 +177,61 @@ After matching. Sample rows:
 4           M PRC_PRR_DOM   B-E36   NSA I21_NSA EA20 <NA>  2026-08-01 134.2
 5           M PRC_PRR_DOM   B-E36   NSA I21_NSA EA20 <NA>  2026-07-01 131.7
      time series_id vintage_id
-1 2025M12    349076    7543989
-2 2026M10    349076    7543989
-3 2026M09    349076    7543989
-4 2026M08    349076    7543989
-5 2026M07    349076    7543989
+1 2025M12    349076    7544187
+2 2026M10    349076    7544187
+3 2026M09    349076    7544187
+4 2026M08    349076    7544187
+5 2026M07    349076    7544187
 Rows with both series_id and vintage_id: 66
 Inserted 0 new periods
 Inserted 66 new data points
 Inserted 0 new flags
-[2026-12-21 23:00:29] OK: import teiis010
+[2026-12-22 11:00:46] OK: import teiis010
 Importing data points from: teiis011
-No new data for teiis011
-[2026-12-21 23:00:29] OK: import teiis011
+
+=== PostgreSQL Column Names ===
+interval_id, indic_bt, nace_r2, s_adj, unit, geo, flag, TIME_PERIOD, value, time
+Data loaded into tmp_prepared_data. Sample rows:
+  interval_id indic_bt nace_r2 s_adj    unit  geo flag TIME_PERIOD value
+1           M  PRC_IMP     B-D   NSA I21_NSA EA20 <NA>  2025-12-01 109.7
+2           M  PRC_IMP     B-D   NSA I21_NSA EA20 <NA>  2026-01-01 110.7
+3           M  PRC_IMP     B-D   NSA I21_NSA EA20 <NA>  2026-02-01 111.4
+4           M  PRC_IMP     B-D   NSA I21_NSA EA20 <NA>  2026-03-01 115.4
+5           M  PRC_IMP     B-D   NSA I21_NSA EA20 <NA>  2026-04-01 118.7
+     time
+1 2025M12
+2 2026M01
+3 2026M02
+4 2026M03
+5 2026M04
+Matching dimensions:
+  - unit (ID: 698)
+  - geo (ID: 699)
+  - Matched dimension: unit -> column: unit
+  - Matched dimension: geo -> column: geo
+Updated series_id for 66 rows
+Updated vintage_id for 66 rows
+After matching. Sample rows:
+  interval_id indic_bt nace_r2 s_adj    unit  geo flag TIME_PERIOD value
+1           M  PRC_IMP     B-D   NSA I21_NSA EA20    i  2026-10-01 124.8
+2           M  PRC_IMP     B-D   NSA I21_NSA EA20 <NA>  2026-09-01 122.2
+3           M  PRC_IMP     B-D   NSA I21_NSA EA20 <NA>  2026-08-01 119.5
+4           M  PRC_IMP     B-D   NSA I21_NSA EA20 <NA>  2026-07-01 118.1
+5           M  PRC_IMP     B-D   NSA I21_NSA EA20 <NA>  2026-06-01 117.7
+     time series_id vintage_id
+1 2026M10    349082    7544191
+2 2026M09    349082    7544191
+3 2026M08    349082    7544191
+4 2026M07    349082    7544191
+5 2026M06    349082    7544191
+Rows with both series_id and vintage_id: 66
+Inserted 0 new periods
+Inserted 66 new data points
+Inserted 6 new flags
+[2026-12-22 11:00:48] OK: import teiis011
 Importing data points from: teiis080
 No new data for teiis080
-[2026-12-21 23:00:29] OK: import teiis080
+[2026-12-22 11:00:48] OK: import teiis080
 Importing data points from: teiis500
 
 === PostgreSQL Column Names ===
@@ -186,16 +258,16 @@ After matching. Sample rows:
 4           M      PRD       F I21_SCA EA20 <NA>  2026-07-01 102.2 2026M07
 5           M      PRD       F I21_SCA EA20 <NA>  2026-06-01 102.3 2026M06
   series_id vintage_id
-1    349094    7543993
-2    349094    7543993
-3    349094    7543993
-4    349094    7543993
-5    349094    7543993
+1    349094    7544197
+2    349094    7544197
+3    349094    7544197
+4    349094    7544197
+5    349094    7544197
 Rows with both series_id and vintage_id: 72
 Inserted 0 new periods
 Inserted 72 new data points
 Inserted 6 new flags
-[2026-12-21 23:00:30] OK: import teiis500
+[2026-12-22 11:00:49] OK: import teiis500
 Importing data points from: teiis240
 
 === PostgreSQL Column Names ===
@@ -222,19 +294,19 @@ After matching. Sample rows:
 4           M  VOL_SLS     G47    I21_SCA EA20 <NA>  2026-09-01 103.7 2026M09
 5           M  VOL_SLS     G47    I21_SCA EA20 <NA>  2026-08-01 104.4 2026M08
   series_id vintage_id
-1    117529    7543998
-2    117529    7543998
-3    349100    7543999
-4    349100    7543999
-5    349100    7543999
+1    117529    7544202
+2    117529    7544202
+3    349100    7544203
+4    349100    7544203
+5    349100    7544203
 Rows with both series_id and vintage_id: 66
 Inserted 0 new periods
 Inserted 66 new data points
 Inserted 0 new flags
-[2026-12-21 23:00:31] OK: import teiis240
+[2026-12-22 11:00:52] OK: import teiis240
 Importing data points from: teicp270
 No new data for teicp270
-[2026-12-21 23:00:31] OK: import teicp270
+[2026-12-22 11:00:52] OK: import teicp270
 Importing data points from: teiis550
 
 === PostgreSQL Column Names ===
@@ -261,108 +333,71 @@ After matching. Sample rows:
 4           M BPRM_SQM   F_CC1 PCH_M12_NSA EA20 <NA>  2026-06-01  12.3 2026M06
 5           M BPRM_SQM   F_CC1 PCH_M12_NSA EA20 <NA>  2026-05-01   4.4 2026M05
   series_id vintage_id
-1    117533    7544004
-2    117533    7544004
-3    117533    7544004
-4    117533    7544004
-5    117533    7544004
+1    117533    7544208
+2    117533    7544208
+3    117533    7544208
+4    117533    7544208
+5    117533    7544208
 Rows with both series_id and vintage_id: 54
 Inserted 0 new periods
 Inserted 54 new data points
 Inserted 6 new flags
-[2026-12-21 23:00:32] OK: import teiis550
+[2026-12-22 11:00:53] OK: import teiis550
 Importing data points from: teimf040
 No new data for teimf040
-[2026-12-21 23:00:32] OK: import teimf040
+[2026-12-22 11:00:53] OK: import teimf040
 Importing data points from: teimf050
 No new data for teimf050
-[2026-12-21 23:00:32] OK: import teimf050
+[2026-12-22 11:00:53] OK: import teimf050
 Importing data points from: teimf200
 No new data for teimf200
-[2026-12-21 23:00:32] OK: import teimf200
+[2026-12-22 11:00:53] OK: import teimf200
 Importing data points from: sts_sepr_m
-
-=== PostgreSQL Column Names ===
-interval_id, indic_bt, nace_r2, s_adj, unit, geo, flag, TIME_PERIOD, value, time
-Data loaded into tmp_prepared_data. Sample rows:
-  interval_id indic_bt nace_r2 s_adj unit  geo flag TIME_PERIOD value    time
-1           M      PRD H-N_X_K    CA  I15 EA20    i  2015-01-01  93.3 2015M01
-2           M      PRD H-N_X_K    CA  I15 EA20    i  2015-02-01  87.9 2015M02
-3           M      PRD H-N_X_K    CA  I15 EA20    i  2015-03-01  99.5 2015M03
-4           M      PRD H-N_X_K    CA  I15 EA20    i  2015-04-01  96.9 2015M04
-5           M      PRD H-N_X_K    CA  I15 EA20    i  2015-05-01  95.1 2015M05
-Matching dimensions:
-  - nace_r2 (ID: 716)
-  - s_adj (ID: 717)
-  - unit (ID: 718)
-  - geo (ID: 719)
-  - Matched dimension: nace_r2 -> column: nace_r2
-  - Matched dimension: s_adj -> column: s_adj
-  - Matched dimension: unit -> column: unit
-  - Matched dimension: geo -> column: geo
-Updated series_id for 1316 rows
-Updated vintage_id for 1316 rows
-After matching. Sample rows:
-  interval_id indic_bt nace_r2 s_adj unit  geo flag TIME_PERIOD value    time
-1           M      PRD H-N_X_K    CA  I15 EA20    i  2017-05-01 103.5 2017M05
-2           M      PRD H-N_X_K    CA  I15 EA20    i  2015-01-01  93.3 2015M01
-3           M      PRD H-N_X_K    CA  I15 EA20    i  2015-02-01  87.9 2015M02
-4           M      PRD H-N_X_K    CA  I15 EA20    i  2015-03-01  99.5 2015M03
-5           M      PRD H-N_X_K    CA  I15 EA20    i  2015-04-01  96.9 2015M04
-  series_id vintage_id
-1    349106    7544011
-2    349106    7544011
-3    349106    7544011
-4    349106    7544011
-5    349106    7544011
-Rows with both series_id and vintage_id: 1316
-Inserted 0 new periods
-Inserted 1316 new data points
-Inserted 704 new flags
-[2026-12-21 23:00:38] OK: import sts_sepr_m
+No new data for sts_sepr_m
+[2026-12-22 11:00:53] OK: import sts_sepr_m
 Importing data points from: prc_hicp_manr
 No new data for prc_hicp_manr
-[2026-12-21 23:00:38] OK: import prc_hicp_manr
+[2026-12-22 11:00:54] OK: import prc_hicp_manr
 Importing data points from: prc_hicp_mv12r
 No new data for prc_hicp_mv12r
-[2026-12-21 23:00:38] OK: import prc_hicp_mv12r
+[2026-12-22 11:00:54] OK: import prc_hicp_mv12r
 Importing data points from: prc_ipc_g20
 No new data for prc_ipc_g20
-[2026-12-21 23:00:38] OK: import prc_ipc_g20
+[2026-12-22 11:00:54] OK: import prc_ipc_g20
 Importing data points from: prc_hicp_minr
 No new data for prc_hicp_minr
-[2026-12-21 23:00:38] OK: import prc_hicp_minr
+[2026-12-22 11:00:54] OK: import prc_hicp_minr
 Importing data points from: teibs010
 No new data for teibs010
-[2026-12-21 23:00:38] OK: import teibs010
+[2026-12-22 11:00:54] OK: import teibs010
 Importing data points from: teibs020
 No new data for teibs020
-[2026-12-21 23:00:38] OK: import teibs020
+[2026-12-22 11:00:54] OK: import teibs020
 Importing data points from: ei_bssi_m_r2
 No new data for ei_bssi_m_r2
-[2026-12-21 23:00:38] OK: import ei_bssi_m_r2
+[2026-12-22 11:00:54] OK: import ei_bssi_m_r2
 Importing data points from: ert_eff_ic_q
 No new data for ert_eff_ic_q
-[2026-12-21 23:00:38] OK: import ert_eff_ic_q
+[2026-12-22 11:00:54] OK: import ert_eff_ic_q
 Importing data points from: ert_bil_eur_q
 No new data for ert_bil_eur_q
-[2026-12-21 23:00:38] OK: import ert_bil_eur_q
+[2026-12-22 11:00:54] OK: import ert_bil_eur_q
 Importing data points from: namq_10_gdp
 No new data for namq_10_gdp
-[2026-12-21 23:00:38] OK: import namq_10_gdp
+[2026-12-22 11:00:54] OK: import namq_10_gdp
 Importing data points from: namq_10_lp_ulc
 No new data for namq_10_lp_ulc
-[2026-12-21 23:00:38] OK: import namq_10_lp_ulc
+[2026-12-22 11:00:54] OK: import namq_10_lp_ulc
 Importing data points from: irt_lt_mcby_m
 No new data for irt_lt_mcby_m
-[2026-12-21 23:00:38] OK: import irt_lt_mcby_m
-[2026-12-21 23:00:38] 39 tabel, 8 z novimi podatki: teina500 = 0, teina515 = 0, teiet215 = 0, teiis010 = 66, teiis500 = 72, teiis240 = 66, teiis550 = 54, sts_sepr_m = 1316
+[2026-12-22 11:00:54] OK: import irt_lt_mcby_m
+[2026-12-22 11:00:54] 39 tabel, 9 z novimi podatki: teina500 = 0, teina515 = 0, teiet215 = 0, teilm020 = 11, teiis010 = 66, teiis011 = 66, teiis500 = 72, teiis240 = 66, teiis550 = 54
 Calculating hashes for new vintages...
-Removed 17 empty vintages.
-Processed 100/349 vintages
-Processed 200/349 vintages
-Processed 300/349 vintages
-Processed 349/349 vintages
+Removed 4 empty vintages.
+Processed 100/346 vintages
+Processed 200/346 vintages
+Processed 300/346 vintages
+Processed 346/346 vintages
 All vintage hashes updated successfully
 Processing single table ID 349...
 Processing table 1/1: ID 349, keep_vintage = FALSE
@@ -372,7 +407,7 @@ Cleanup completed: Processed 1 tables
 Deleted 0 vintages from tables with keep_vintage = FALSE
 Deleted 0 redundant vintages from tables with keep_vintage = TRUE
 Cleanup completed successfully. Removing progress file.
-[2026-12-21 23:01:03] OK: vintage_cleanup teina500
+[2026-12-22 11:01:24] OK: vintage_cleanup teina500
 Calculating hashes for new vintages...
 No empty vintages found.
 Processed 100/315 vintages
@@ -388,7 +423,7 @@ Cleanup completed: Processed 1 tables
 Deleted 0 vintages from tables with keep_vintage = FALSE
 Deleted 0 redundant vintages from tables with keep_vintage = TRUE
 Cleanup completed successfully. Removing progress file.
-[2026-12-21 23:01:09] OK: vintage_cleanup teina515
+[2026-12-22 11:01:50] OK: vintage_cleanup teina515
 Calculating hashes for new vintages...
 No empty vintages found.
 Processed 100/315 vintages
@@ -404,7 +439,23 @@ Cleanup completed: Processed 1 tables
 Deleted 0 vintages from tables with keep_vintage = FALSE
 Deleted 0 redundant vintages from tables with keep_vintage = TRUE
 Cleanup completed successfully. Removing progress file.
-[2026-12-21 23:01:15] OK: vintage_cleanup teiet215
+[2026-12-22 11:02:15] OK: vintage_cleanup teiet215
+Calculating hashes for new vintages...
+No empty vintages found.
+Processed 100/315 vintages
+Processed 200/315 vintages
+Processed 300/315 vintages
+Processed 315/315 vintages
+All vintage hashes updated successfully
+Processing single table ID 359...
+Processing table 1/1: ID 359, keep_vintage = FALSE
+Table ID 359: Transaction committed successfully
+Table ID 359: Deleted 1 older vintages and 0 redundant vintages
+Cleanup completed: Processed 1 tables
+Deleted 1 vintages from tables with keep_vintage = FALSE
+Deleted 0 redundant vintages from tables with keep_vintage = TRUE
+Cleanup completed successfully. Removing progress file.
+[2026-12-22 11:02:35] OK: vintage_cleanup teilm020
 Calculating hashes for new vintages...
 No empty vintages found.
 Processed 100/315 vintages
@@ -420,7 +471,23 @@ Cleanup completed: Processed 1 tables
 Deleted 6 vintages from tables with keep_vintage = FALSE
 Deleted 0 redundant vintages from tables with keep_vintage = TRUE
 Cleanup completed successfully. Removing progress file.
-[2026-12-21 23:01:21] OK: vintage_cleanup teiis010
+[2026-12-22 11:02:43] OK: vintage_cleanup teiis010
+Calculating hashes for new vintages...
+No empty vintages found.
+Processed 100/315 vintages
+Processed 200/315 vintages
+Processed 300/315 vintages
+Processed 315/315 vintages
+All vintage hashes updated successfully
+Processing single table ID 366...
+Processing table 1/1: ID 366, keep_vintage = FALSE
+Table ID 366: Transaction committed successfully
+Table ID 366: Deleted 6 older vintages and 0 redundant vintages
+Cleanup completed: Processed 1 tables
+Deleted 6 vintages from tables with keep_vintage = FALSE
+Deleted 0 redundant vintages from tables with keep_vintage = TRUE
+Cleanup completed successfully. Removing progress file.
+[2026-12-22 11:02:51] OK: vintage_cleanup teiis011
 Calculating hashes for new vintages...
 No empty vintages found.
 Processed 100/315 vintages
@@ -436,7 +503,7 @@ Cleanup completed: Processed 1 tables
 Deleted 6 vintages from tables with keep_vintage = FALSE
 Deleted 0 redundant vintages from tables with keep_vintage = TRUE
 Cleanup completed successfully. Removing progress file.
-[2026-12-21 23:01:27] OK: vintage_cleanup teiis500
+[2026-12-22 11:02:58] OK: vintage_cleanup teiis500
 Calculating hashes for new vintages...
 No empty vintages found.
 Processed 100/315 vintages
@@ -452,7 +519,7 @@ Cleanup completed: Processed 1 tables
 Deleted 6 vintages from tables with keep_vintage = FALSE
 Deleted 0 redundant vintages from tables with keep_vintage = TRUE
 Cleanup completed successfully. Removing progress file.
-[2026-12-21 23:01:33] OK: vintage_cleanup teiis240
+[2026-12-22 11:03:06] OK: vintage_cleanup teiis240
 Calculating hashes for new vintages...
 No empty vintages found.
 Processed 100/315 vintages
@@ -468,24 +535,7 @@ Cleanup completed: Processed 1 tables
 Deleted 6 vintages from tables with keep_vintage = FALSE
 Deleted 0 redundant vintages from tables with keep_vintage = TRUE
 Cleanup completed successfully. Removing progress file.
-[2026-12-21 23:01:39] OK: vintage_cleanup teiis550
-Calculating hashes for new vintages...
-No empty vintages found.
-Processed 100/315 vintages
-Processed 200/315 vintages
-Processed 300/315 vintages
-Processed 315/315 vintages
-All vintage hashes updated successfully
-Processing single table ID 377...
-Processing table 1/1: ID 377, keep_vintage = FALSE
-Table ID 377: Transaction committed successfully
-Table ID 377: Deleted 10 older vintages and 0 redundant vintages
-Cleanup completed: Processed 1 tables
-Deleted 10 vintages from tables with keep_vintage = FALSE
-Deleted 0 redundant vintages from tables with keep_vintage = TRUE
-Cleanup completed successfully. Removing progress file.
-[2026-12-21 23:01:45] OK: vintage_cleanup sts_sepr_m
-[2026-12-21 23:04:03] OK: refresh mat_latest_data_points
-[2026-12-21 23:04:03] Run finished: ok (0 issue(s), 0 warning(s))
-Auto-refreshing stale OAuth token.
-[2026-12-21 23:04:05] Sent 1 email(s).
+[2026-12-22 11:03:14] OK: vintage_cleanup teiis550
+[2026-12-22 11:05:29] OK: refresh mat_latest_data_points
+[2026-12-22 11:05:29] Run finished: ok (0 issue(s), 0 warning(s))
+[2026-12-22 11:05:30] Sent 1 email(s).
