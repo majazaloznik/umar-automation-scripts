@@ -1,39 +1,24 @@
-[2026-12-23 10:32:00] UMAR proxy is set!
-[2026-12-23 10:32:01] Run started: surs_update_database
-[2026-12-23 10:32:03] OK: connect platform
-[2026-12-23 10:32:03] OK: get SURS tables
+[2026-12-24 10:32:01] UMAR proxy is set!
+[2026-12-24 10:32:01] Run started: surs_update_database
+[2026-12-24 10:32:03] OK: connect platform
+[2026-12-24 10:32:03] OK: get SURS tables
 Importing data points from: 0300230S into schema platform
 No new data for 0300230S
-[2026-12-23 10:32:07] OK: import 0300230S
+[2026-12-24 10:32:05] OK: import 0300230S
 Importing data points from: 0300220S into schema platform
 No new data for 0300220S
-[2026-12-23 10:32:07] OK: import 0300220S
+[2026-12-24 10:32:06] OK: import 0300220S
 Importing data points from: 2012102S into schema platform
-No new data for 2012102S
-[2026-12-23 10:32:07] OK: import 2012102S
-Importing data points from: 1912002S into schema platform
-No new data for 1912002S
-[2026-12-23 10:32:11] OK: import 1912002S
-Importing data points from: 1700104S into schema platform
-No new data for 1700104S
-[2026-12-23 10:32:11] OK: import 1700104S
-Importing data points from: 1700102S into schema platform
-No new data for 1700102S
-[2026-12-23 10:32:12] OK: import 1700102S
-Importing data points from: 2007402S into schema platform
-No new data for 2007402S
-[2026-12-23 10:32:12] OK: import 2007402S
-Importing data points from: 0811601S into schema platform
 
 === PostgreSQL Column Names ===
-VRSTA.PODATKA, MESEC, value, EKONOMSKI.KAZALNIKI, raw_time, time, flag, interval_id
+VRSTA.PODATKA, MESEC, value, EKONOMSKI.KAZALNIK, raw_time, time, flag, interval_id
 Data loaded into tmp_prepared_data. Sample rows:
-  VRSTA.PODATKA   MESEC value EKONOMSKI.KAZALNIKI raw_time    time flag
-1             1 1996M03   -17                   1  1996M03 1996M03     
-2             1 1996M03   -29                   2  1996M03 1996M03     
-3             1 1996M03   -14                   3  1996M03 1996M03     
-4             1 1996M03   -38                   4  1996M03 1996M03     
-5             1 1996M03    -8                   5  1996M03 1996M03     
+  VRSTA.PODATKA   MESEC     value EKONOMSKI.KAZALNIK raw_time    time flag
+1             1 2002M04 32.134359                  1  2002M04 2002M04     
+2             1 2002M04 15.488399                  2  2002M04 2002M04     
+3             1 2002M04 40.501605                  3  2002M04 2002M04     
+4             1 2002M04 -4.974023                  4  2002M04 2002M04     
+5             1 2002M04 19.836522                  5  2002M04 2002M04     
   interval_id
 1           M
 2           M
@@ -41,361 +26,557 @@ Data loaded into tmp_prepared_data. Sample rows:
 4           M
 5           M
 Matching dimensions:
-  - VRSTA PODATKA (ID: 56)
-  - EKONOMSKI KAZALNIKI (ID: 57)
+  - VRSTA PODATKA (ID: 41)
+  - EKONOMSKI KAZALNIK (ID: 42)
   - Matched dimension: VRSTA PODATKA -> column: VRSTA.PODATKA
-  - Matched dimension: EKONOMSKI KAZALNIKI -> column: EKONOMSKI.KAZALNIKI
-Updated series_id for 10360 rows
-Updated vintage_id for 10360 rows
+  - Matched dimension: EKONOMSKI KAZALNIK -> column: EKONOMSKI.KAZALNIK
+Updated series_id for 5940 rows
+Updated vintage_id for 5940 rows
 After matching. Sample rows:
-  VRSTA.PODATKA   MESEC value EKONOMSKI.KAZALNIKI raw_time    time flag
-1             1 1996M03   -17                   1  1996M03 1996M03     
-2             1 1996M03   -29                   2  1996M03 1996M03     
-3             1 1996M03   -14                   3  1996M03 1996M03     
-4             1 1996M03   -38                   4  1996M03 1996M03     
-5             1 1996M03    -8                   5  1996M03 1996M03     
+  VRSTA.PODATKA   MESEC    value EKONOMSKI.KAZALNIK raw_time    time flag
+1             1 2002M04 32.13436                  1  2002M04 2002M04     
+2             1 2002M05 36.71861                  1  2002M05 2002M05     
+3             2 2002M04       NA                  1  2002M04 2002M04     
+4             1 2002M04 15.48840                  2  2002M04 2002M04     
+5             1 2002M05 24.72434                  2  2002M05 2002M05     
   interval_id series_id vintage_id
-1           M      1945    7544267
-2           M      1947    7544269
-3           M      1949    7544271
-4           M      1951    7544273
-5           M      1953    7544275
-Rows with both series_id and vintage_id: 10360
+1           M      1863    7544533
+2           M      1863    7544533
+3           M      1864    7544534
+4           M      1865    7544535
+5           M      1865    7544535
+Rows with both series_id and vintage_id: 5940
 Inserted 0 new periods
-Inserted 10360 new data points
+Inserted 5940 new data points
 Inserted 0 new flags
-[2026-12-23 10:32:18] OK: import 0811601S
+[2026-12-24 10:32:07] OK: import 2012102S
+Importing data points from: 1912002S into schema platform
+
+=== PostgreSQL Column Names ===
+VRSTA.PODATKA, MESEC, value, EKONOMSKI.KAZALNIK, raw_time, time, flag, interval_id
+Data loaded into tmp_prepared_data. Sample rows:
+  VRSTA.PODATKA   MESEC      value EKONOMSKI.KAZALNIK raw_time    time flag
+1             1 2002M03 -28.322873                  1  2002M03 2002M03     
+2             1 2002M03   4.082872                  2  2002M03 2002M03     
+3             1 2002M03 -48.245588                  3  2002M03 2002M03     
+4             1 2002M03  -8.400159                  6  2002M03 2002M03     
+5             1 2002M03   2.227369                  8  2002M03 2002M03     
+  interval_id
+1           M
+2           M
+3           M
+4           M
+5           M
+Matching dimensions:
+  - VRSTA PODATKA (ID: 44)
+  - EKONOMSKI KAZALNIK (ID: 45)
+  - Matched dimension: VRSTA PODATKA -> column: VRSTA.PODATKA
+  - Matched dimension: EKONOMSKI KAZALNIK -> column: EKONOMSKI.KAZALNIK
+Updated series_id for 4768 rows
+Updated vintage_id for 4768 rows
+After matching. Sample rows:
+  VRSTA.PODATKA   MESEC     value EKONOMSKI.KAZALNIK raw_time    time flag
+1             1 2002M06 -25.75457                  1  2002M06 2002M06     
+2             1 2002M03 -28.32287                  1  2002M03 2002M03     
+3             1 2002M04 -19.99327                  1  2002M04 2002M04     
+4             1 2002M05 -26.50432                  1  2002M05 2002M05     
+5             1 2002M07 -17.90524                  1  2002M07 2002M07     
+  interval_id series_id vintage_id
+1           M      1881    7544553
+2           M      1881    7544553
+3           M      1881    7544553
+4           M      1881    7544553
+5           M      1881    7544553
+Rows with both series_id and vintage_id: 4768
+Inserted 0 new periods
+Inserted 4768 new data points
+Inserted 0 new flags
+[2026-12-24 10:32:08] OK: import 1912002S
+Importing data points from: 1700104S into schema platform
+No new data for 1700104S
+[2026-12-24 10:32:08] OK: import 1700104S
+Importing data points from: 1700102S into schema platform
+
+=== PostgreSQL Column Names ===
+VRSTA.PODATKA, MESEC, value, EKONOMSKI.KAZALNIK, raw_time, time, flag, interval_id
+Data loaded into tmp_prepared_data. Sample rows:
+  VRSTA.PODATKA   MESEC      value EKONOMSKI.KAZALNIK raw_time    time flag
+1             1 1995M05   2.589260                  1  1995M05 1995M05     
+2             1 1995M05 -12.574334                  2  1995M05 1995M05     
+3             1 1995M05  -2.123937                  3  1995M05 1995M05     
+4             1 1995M05  -9.138045                  4  1995M05 1995M05     
+5             1 1995M05  15.850581                  5  1995M05 1995M05     
+  interval_id
+1           M
+2           M
+3           M
+4           M
+5           M
+Matching dimensions:
+  - VRSTA PODATKA (ID: 50)
+  - EKONOMSKI KAZALNIK (ID: 51)
+  - Matched dimension: VRSTA PODATKA -> column: VRSTA.PODATKA
+  - Matched dimension: EKONOMSKI KAZALNIK -> column: EKONOMSKI.KAZALNIK
+Updated series_id for 9120 rows
+Updated vintage_id for 9120 rows
+After matching. Sample rows:
+  VRSTA.PODATKA   MESEC      value EKONOMSKI.KAZALNIK raw_time    time flag
+1             1 1995M05   2.589260                  1  1995M05 1995M05     
+2             2 1995M05         NA                  1  1995M05 1995M05     
+3             1 1995M05 -12.574334                  2  1995M05 1995M05     
+4             2 1995M05         NA                  2  1995M05 1995M05     
+5             1 1995M05  -2.123937                  3  1995M05 1995M05     
+  interval_id series_id vintage_id
+1           M      1907    7544569
+2           M      1908    7544570
+3           M      1909    7544571
+4           M      1910    7544572
+5           M      1911    7544573
+Rows with both series_id and vintage_id: 9120
+Inserted 0 new periods
+Inserted 9120 new data points
+Inserted 0 new flags
+[2026-12-24 10:32:09] OK: import 1700102S
+Importing data points from: 2007402S into schema platform
+
+=== PostgreSQL Column Names ===
+VRSTA.PODATKA, MESEC, value, EKONOMSKI.KAZALNIK, raw_time, time, flag, interval_id
+Data loaded into tmp_prepared_data. Sample rows:
+  VRSTA.PODATKA   MESEC      value EKONOMSKI.KAZALNIK raw_time    time flag
+1             1 1999M01  18.195616                 11  1999M01 1999M01     
+2             1 1999M01  34.551021                  2  1999M01 1999M01     
+3             1 1999M01   7.396575                  3  1999M01 1999M01     
+4             1 1999M01  38.037700                 12  1999M01 1999M01     
+5             1 1999M01 -31.230591                  5  1999M01 1999M01     
+  interval_id
+1           M
+2           M
+3           M
+4           M
+5           M
+Matching dimensions:
+  - VRSTA PODATKA (ID: 53)
+  - EKONOMSKI KAZALNIK (ID: 54)
+  - Matched dimension: VRSTA PODATKA -> column: VRSTA.PODATKA
+  - Matched dimension: EKONOMSKI KAZALNIK -> column: EKONOMSKI.KAZALNIK
+Updated series_id for 5376 rows
+Updated vintage_id for 5376 rows
+After matching. Sample rows:
+  VRSTA.PODATKA   MESEC     value EKONOMSKI.KAZALNIK raw_time    time flag
+1             1 1999M02  9.447921                 11  1999M02 1999M02     
+2             1 1999M03 17.800649                 11  1999M03 1999M03     
+3             1 1999M04 31.442669                 11  1999M04 1999M04     
+4             1 1999M05 26.998379                 11  1999M05 1999M05     
+5             1 1999M01 18.195616                 11  1999M01 1999M01     
+  interval_id series_id vintage_id
+1           M      1929    7544593
+2           M      1929    7544593
+3           M      1929    7544593
+4           M      1929    7544593
+5           M      1929    7544593
+Rows with both series_id and vintage_id: 5376
+Inserted 0 new periods
+Inserted 5376 new data points
+Inserted 0 new flags
+[2026-12-24 10:32:10] OK: import 2007402S
+Importing data points from: 0811601S into schema platform
+No new data for 0811601S
+[2026-12-24 10:32:11] OK: import 0811601S
 Importing data points from: 0811602S into schema platform
 No new data for 0811602S
-[2026-12-23 10:32:19] OK: import 0811602S
+[2026-12-24 10:32:11] OK: import 0811602S
 Importing data points from: 0427601S into schema platform
 No new data for 0427601S
-[2026-12-23 10:32:19] OK: import 0427601S
+[2026-12-24 10:32:11] OK: import 0427601S
 Importing data points from: 0427602S into schema platform
 No new data for 0427602S
-[2026-12-23 10:32:20] OK: import 0427602S
+[2026-12-24 10:32:11] OK: import 0427602S
 Importing data points from: 0457101S into schema platform
 No new data for 0457101S
-[2026-12-23 10:32:21] OK: import 0457101S
+[2026-12-24 10:32:12] OK: import 0457101S
 Importing data points from: 0300260S into schema platform
 No new data for 0300260S
-[2026-12-23 10:32:21] OK: import 0300260S
+[2026-12-24 10:32:12] OK: import 0300260S
 Importing data points from: 1817902S into schema platform
 No new data for 1817902S
-[2026-12-23 10:32:22] OK: import 1817902S
+[2026-12-24 10:32:12] OK: import 1817902S
 Importing data points from: 0714621S into schema platform
 No new data for 0714621S
-[2026-12-23 10:32:22] OK: import 0714621S
+[2026-12-24 10:32:12] OK: import 0714621S
 Importing data points from: 1970713S into schema platform
 No new data for 1970713S
-[2026-12-23 10:32:23] OK: import 1970713S
+[2026-12-24 10:32:12] OK: import 1970713S
 Importing data points from: 2855901S into schema platform
-No new data for 2855901S
-[2026-12-23 10:32:23] OK: import 2855901S
+
+=== PostgreSQL Column Names ===
+EKONOMSKI.KAZALNIK, MESEC, value, VRSTA.PODATKA, raw_time, time, flag, interval_id
+Data loaded into tmp_prepared_data. Sample rows:
+  EKONOMSKI.KAZALNIK   MESEC   value VRSTA.PODATKA raw_time    time flag
+1                  1 1995M05      NA             1  1995M05 1995M05     
+2                  1 1995M05      NA             2  1995M05 1995M05     
+3                  2 1995M05 2.58926             1  1995M05 1995M05     
+4                  2 1995M05      NA             2  1995M05 1995M05     
+5                  3 1995M05      NA             1  1995M05 1995M05     
+  interval_id
+1           M
+2           M
+3           M
+4           M
+5           M
+Matching dimensions:
+  - EKONOMSKI KAZALNIK (ID: 111)
+  - VRSTA PODATKA (ID: 112)
+  - Matched dimension: EKONOMSKI KAZALNIK -> column: EKONOMSKI.KAZALNIK
+  - Matched dimension: VRSTA PODATKA -> column: VRSTA.PODATKA
+Updated series_id for 4560 rows
+Updated vintage_id for 4560 rows
+After matching. Sample rows:
+  EKONOMSKI.KAZALNIK   MESEC    value VRSTA.PODATKA raw_time    time flag
+1                  1 1995M05       NA             1  1995M05 1995M05     
+2                  1 2003M04 2.303559             1  2003M04 2003M04     
+3                  1 2005M11 2.282196             1  2005M11 2005M11     
+4                  1 1996M01       NA             1  1996M01 1996M01     
+5                  1 2005M10 3.310271             1  2005M10 2005M10     
+  interval_id series_id vintage_id
+1           M     38146    7544609
+2           M     38146    7544609
+3           M     38146    7544609
+4           M     38146    7544609
+5           M     38146    7544609
+Rows with both series_id and vintage_id: 4560
+Inserted 0 new periods
+Inserted 4560 new data points
+Inserted 0 new flags
+[2026-12-24 10:32:13] OK: import 2855901S
 Importing data points from: 0301915S into schema platform
 No new data for 0301915S
-[2026-12-23 10:32:23] OK: import 0301915S
+[2026-12-24 10:32:13] OK: import 0301915S
 Importing data points from: 0301935S into schema platform
 No new data for 0301935S
-[2026-12-23 10:32:24] OK: import 0301935S
+[2026-12-24 10:32:13] OK: import 0301935S
 Importing data points from: 1700107S into schema platform
 No new data for 1700107S
-[2026-12-23 10:32:24] OK: import 1700107S
+[2026-12-24 10:32:14] OK: import 1700107S
 Importing data points from: 0300240S into schema platform
 No new data for 0300240S
-[2026-12-23 10:32:25] OK: import 0300240S
+[2026-12-24 10:32:14] OK: import 0300240S
 Importing data points from: 0301925S into schema platform
 No new data for 0301925S
-[2026-12-23 10:32:25] OK: import 0301925S
+[2026-12-24 10:32:14] OK: import 0301925S
 Importing data points from: 0457102S into schema platform
 No new data for 0457102S
-[2026-12-23 10:32:25] OK: import 0457102S
+[2026-12-24 10:32:14] OK: import 0457102S
 Importing data points from: 0457202S into schema platform
 No new data for 0457202S
-[2026-12-23 10:32:25] OK: import 0457202S
+[2026-12-24 10:32:14] OK: import 0457202S
 Importing data points from: 0457302S into schema platform
 No new data for 0457302S
-[2026-12-23 10:32:25] OK: import 0457302S
+[2026-12-24 10:32:14] OK: import 0457302S
 Importing data points from: 0425002S into schema platform
 No new data for 0425002S
-[2026-12-23 10:32:25] OK: import 0425002S
+[2026-12-24 10:32:14] OK: import 0425002S
 Importing data points from: 0419030S into schema platform
-
-=== PostgreSQL Column Names ===
-ÈETRTLETJE, STANOVANJSKE.NEPREMIÈNINE, value, MERITVE, raw_time, time, flag, interval_id
-Data loaded into tmp_prepared_data. Sample rows:
-  ÈETRTLETJE STANOVANJSKE.NEPREMIÈNINE     value MERITVE raw_time   time flag
-1     2010Q1                         1      1961       1   2010Q1 2010Q1     
-2     2010Q1                         1 192589161       2   2010Q1 2010Q1     
-3     2010Q2                         1      2068       1   2010Q2 2010Q2     
-4     2010Q2                         1 208839168       2   2010Q2 2010Q2     
-5     2010Q3                         1      1813       1   2010Q3 2010Q3     
-  interval_id
-1           Q
-2           Q
-3           Q
-4           Q
-5           Q
-Matching dimensions:
-  - STANOVANJSKE NEPREMIÈNINE (ID: 145)
-  - MERITVE (ID: 147)
-  - Matched dimension: STANOVANJSKE NEPREMIÈNINE -> column: STANOVANJSKE.NEPREMIÈNINE
-  - Matched dimension: MERITVE -> column: MERITVE
-Updated series_id for 1340 rows
-Updated vintage_id for 1340 rows
-After matching. Sample rows:
-  ÈETRTLETJE STANOVANJSKE.NEPREMIÈNINE value MERITVE raw_time   time flag
-1     2013Q2                         1  2601       1   2013Q2 2013Q2     
-2     2012Q3                         1  2481       1   2012Q3 2012Q3     
-3     2011Q3                         1  1851       1   2011Q3 2011Q3     
-4     2014Q3                         1  2525       1   2014Q3 2014Q3     
-5     2012Q1                         1  2729       1   2012Q1 2012Q1     
-  interval_id series_id vintage_id
-1           Q     41043    7544295
-2           Q     41043    7544295
-3           Q     41043    7544295
-4           Q     41043    7544295
-5           Q     41043    7544295
-Rows with both series_id and vintage_id: 1340
-Inserted 0 new periods
-Inserted 1340 new data points
-Inserted 0 new flags
-[2026-12-23 10:32:26] OK: import 0419030S
+No new data for 0419030S
+[2026-12-24 10:32:14] OK: import 0419030S
 Importing data points from: 0419001S into schema platform
-
-=== PostgreSQL Column Names ===
-ÈETRTLETJE, STANOVANJSKE.NEPREMIÈNINE, value, INDEKS, raw_time, time, flag, interval_id
-Data loaded into tmp_prepared_data. Sample rows:
-  ÈETRTLETJE STANOVANJSKE.NEPREMIÈNINE  value INDEKS raw_time   time flag
-1     2007Q1                         1 109.20      1   2007Q1 2007Q1     
-2     2007Q1                         1 109.20      2   2007Q1 2007Q1     
-3     2007Q1                         1     NA      3   2007Q1 2007Q1     
-4     2007Q1                         1  53.82     35   2007Q1 2007Q1     
-5     2007Q1                         1 115.66      4   2007Q1 2007Q1     
-  interval_id
-1           Q
-2           Q
-3           Q
-4           Q
-5           Q
-Matching dimensions:
-  - STANOVANJSKE NEPREMIÈNINE (ID: 148)
-  - INDEKS (ID: 150)
-  - Matched dimension: STANOVANJSKE NEPREMIÈNINE -> column: STANOVANJSKE.NEPREMIÈNINE
-  - Matched dimension: INDEKS -> column: INDEKS
-Updated series_id for 4345 rows
-Updated vintage_id for 4345 rows
-After matching. Sample rows:
-  ÈETRTLETJE STANOVANJSKE.NEPREMIÈNINE value INDEKS raw_time   time flag
-1     2026Q1                         1    NA      4   2026Q1 2026Q1     
-2     2010Q2                 1.2.1.2.1    NA      3   2010Q2 2010Q2     
-3     2008Q2                         1 101.2      1   2008Q2 2008Q2     
-4     2007Q3                         1 115.3      1   2007Q3 2007Q3     
-5     2008Q3                         1 103.1      1   2008Q3 2008Q3     
-  interval_id series_id vintage_id
-1           Q     41096    7544348
-2           Q     41093    7544345
-3           Q     41063    7544315
-4           Q     41063    7544315
-5           Q     41063    7544315
-Rows with both series_id and vintage_id: 4345
-Inserted 0 new periods
-Inserted 4345 new data points
-Inserted 0 new flags
-[2026-12-23 10:32:27] OK: import 0419001S
+No new data for 0419001S
+[2026-12-24 10:32:14] OK: import 0419001S
 Importing data points from: 0886501S into schema platform
 No new data for 0886501S
-[2026-12-23 10:32:27] OK: import 0886501S
+[2026-12-24 10:32:15] OK: import 0886501S
 Importing data points from: 2001303S into schema platform
 No new data for 2001303S
-[2026-12-23 10:32:27] OK: import 2001303S
+[2026-12-24 10:32:15] OK: import 2001303S
 Importing data points from: 1957407S into schema platform
 No new data for 1957407S
-[2026-12-23 10:32:28] OK: import 1957407S
+[2026-12-24 10:32:15] OK: import 1957407S
 Importing data points from: 1957408S into schema platform
 No new data for 1957408S
-[2026-12-23 10:32:28] OK: import 1957408S
+[2026-12-24 10:32:15] OK: import 1957408S
 Importing data points from: 1701110S into schema platform
 No new data for 1701110S
-[2026-12-23 10:32:28] OK: import 1701110S
+[2026-12-24 10:32:15] OK: import 1701110S
 Importing data points from: 1701111S into schema platform
 No new data for 1701111S
-[2026-12-23 10:32:28] OK: import 1701111S
+[2026-12-24 10:32:16] OK: import 1701111S
 Importing data points from: 1701114S into schema platform
 No new data for 1701114S
-[2026-12-23 10:32:28] OK: import 1701114S
+[2026-12-24 10:32:16] OK: import 1701114S
 Importing data points from: 2013903S into schema platform
-No new data for 2013903S
-[2026-12-23 10:32:29] OK: import 2013903S
+
+=== PostgreSQL Column Names ===
+MESEC, VRSTA.PODATKA, value, SKD.DEJAVNOST, raw_time, time, flag, interval_id
+Data loaded into tmp_prepared_data. Sample rows:
+    MESEC VRSTA.PODATKA     value
+1 2000M01             1  27.78186
+2 2000M01             1  23.51776
+3 2000M01             1  18.17857
+4 2000M01             1 129.69511
+5 2000M01             1 256.13184
+                                                                 SKD.DEJAVNOST
+1 49+50+51+52+53+55+56+58+59+60+61+62+63+68+69+70.2+71+73+74+77+78+79+80+81+82
+2                                                               49+50+51+52+53
+3                                                                           49
+4                                                                           50
+5                                                                           51
+  raw_time    time flag interval_id
+1  2000M01 2000M01                M
+2  2000M01 2000M01                M
+3  2000M01 2000M01                M
+4  2000M01 2000M01                M
+5  2000M01 2000M01                M
+Matching dimensions:
+  - VRSTA PODATKA (ID: 189)
+  - SKD DEJAVNOST (ID: 191)
+  - Matched dimension: VRSTA PODATKA -> column: VRSTA.PODATKA
+  - Matched dimension: SKD DEJAVNOST -> column: SKD.DEJAVNOST
+Updated series_id for 30912 rows
+Updated vintage_id for 30912 rows
+After matching. Sample rows:
+    MESEC VRSTA.PODATKA     value SKD.DEJAVNOST raw_time    time flag
+1 2018M10             1  90.56921            80  2018M10 2018M10     
+2 2024M01             1 134.02846            80  2024M01 2024M01     
+3 2014M10             2        NA            77  2014M10 2014M10     
+4 2020M01             2  94.25554            80  2020M01 2020M01     
+5 2025M04             2 140.41026            80  2025M04 2025M04     
+  interval_id series_id vintage_id
+1           M     41560    7544705
+2           M     41560    7544705
+3           M     41552    7544697
+4           M     41561    7544706
+5           M     41561    7544706
+Rows with both series_id and vintage_id: 30912
+Inserted 0 new periods
+Inserted 30912 new data points
+Inserted 1056 new flags
+[2026-12-24 10:32:20] OK: import 2013903S
 Importing data points from: 2080006S into schema platform
 No new data for 2080006S
-[2026-12-23 10:32:29] OK: import 2080006S
+[2026-12-24 10:32:20] OK: import 2080006S
 Importing data points from: 0701015S into schema platform
 No new data for 0701015S
-[2026-12-23 10:32:29] OK: import 0701015S
+[2026-12-24 10:32:20] OK: import 0701015S
 Importing data points from: 2164436S into schema platform
-No new data for 2164436S
-[2026-12-23 10:32:29] OK: import 2164436S
+
+=== PostgreSQL Column Names ===
+MESEC, DRŽAVA, value, MERITVE, raw_time, time, flag, interval_id
+Data loaded into tmp_prepared_data. Sample rows:
+    MESEC DRŽAVA  value MERITVE raw_time    time flag interval_id
+1 2010M01      0 192599       6  2010M01 2010M01                M
+2 2010M02      0 204391       6  2010M02 2010M02                M
+3 2010M03      0 198720       6  2010M03 2010M03                M
+4 2010M04      0 224921       6  2010M04 2010M04                M
+5 2010M05      0 277298       6  2010M05 2010M05                M
+Matching dimensions:
+  - DRŽAVA (ID: 202)
+  - MERITVE (ID: 203)
+  - Matched dimension: DRŽAVA -> column: DRŽAVA
+  - Matched dimension: MERITVE -> column: MERITVE
+Updated series_id for 22736 rows
+Updated vintage_id for 22736 rows
+After matching. Sample rows:
+    MESEC DRŽAVA  value MERITVE raw_time    time flag interval_id series_id
+1 2010M01      0 192599       6  2010M01 2010M01                M     41943
+2 2010M02      0 204391       6  2010M02 2010M02                M     41943
+3 2010M03      0 198720       6  2010M03 2010M03                M     41943
+4 2010M04      0 224921       6  2010M04 2010M04                M     41943
+5 2010M05      0 277298       6  2010M05 2010M05                M     41943
+  vintage_id
+1    7544717
+2    7544717
+3    7544717
+4    7544717
+5    7544717
+Rows with both series_id and vintage_id: 22736
+Inserted 0 new periods
+Inserted 22736 new data points
+Inserted 0 new flags
+[2026-12-24 10:32:22] OK: import 2164436S
 Importing data points from: 2222100S into schema platform
 No new data for 2222100S
-[2026-12-23 10:32:29] OK: import 2222100S
+[2026-12-24 10:32:27] OK: import 2222100S
 Importing data points from: 0325203S into schema platform
 No new data for 0325203S
-[2026-12-23 10:32:29] OK: import 0325203S
+[2026-12-24 10:32:27] OK: import 0325203S
 Importing data points from: 0457201S into schema platform
 No new data for 0457201S
-[2026-12-23 10:32:30] OK: import 0457201S
+[2026-12-24 10:32:29] OK: import 0457201S
 Importing data points from: 0314905S into schema platform
 No new data for 0314905S
-[2026-12-23 10:32:30] OK: import 0314905S
+[2026-12-24 10:32:29] OK: import 0314905S
 Importing data points from: H281S into schema platform
 No new data for H281S
-[2026-12-23 10:32:30] OK: import H281S
+[2026-12-24 10:32:29] OK: import H281S
 Importing data points from: 0325220S into schema platform
 No new data for 0325220S
-[2026-12-23 10:32:31] OK: import 0325220S
+[2026-12-24 10:32:29] OK: import 0325220S
 Importing data points from: 0325202S into schema platform
 No new data for 0325202S
-[2026-12-23 10:32:31] OK: import 0325202S
+[2026-12-24 10:32:30] OK: import 0325202S
 Importing data points from: 0301941S into schema platform
 No new data for 0301941S
-[2026-12-23 10:32:31] OK: import 0301941S
+[2026-12-24 10:32:31] OK: import 0301941S
 Importing data points from: 0309275S into schema platform
 No new data for 0309275S
-[2026-12-23 10:32:31] OK: import 0309275S
+[2026-12-24 10:32:31] OK: import 0309275S
 Importing data points from: 0314984S into schema platform
 No new data for 0314984S
-[2026-12-23 10:32:32] OK: import 0314984S
+[2026-12-24 10:32:31] OK: import 0314984S
 Importing data points from: 0762003S into schema platform
 No new data for 0762003S
-[2026-12-23 10:32:48] OK: import 0762003S
+[2026-12-24 10:32:51] OK: import 0762003S
 Importing data points from: 2711808S into schema platform
 No new data for 2711808S
-[2026-12-23 10:32:48] OK: import 2711808S
+[2026-12-24 10:32:51] OK: import 2711808S
 Importing data points from: H240S into schema platform
 No new data for H240S
-[2026-12-23 10:32:48] OK: import H240S
+[2026-12-24 10:32:51] OK: import H240S
 Importing data points from: 0309276S into schema platform
 No new data for 0309276S
-[2026-12-23 10:32:48] OK: import 0309276S
+[2026-12-24 10:32:51] OK: import 0309276S
 Importing data points from: 0314983S into schema platform
 No new data for 0314983S
-[2026-12-23 10:32:48] OK: import 0314983S
+[2026-12-24 10:32:51] OK: import 0314983S
 Importing data points from: 0715101S into schema platform
 No new data for 0715101S
-[2026-12-23 10:32:49] OK: import 0715101S
+[2026-12-24 10:32:51] OK: import 0715101S
 Importing data points from: H287S into schema platform
 No new data for H287S
-[2026-12-23 10:32:49] OK: import H287S
+[2026-12-24 10:32:52] OK: import H287S
 Importing data points from: 2207701S into schema platform
 No new data for 2207701S
-[2026-12-23 10:32:49] OK: import 2207701S
+[2026-12-24 10:32:52] OK: import 2207701S
 Importing data points from: 0762010S into schema platform
 No new data for 0762010S
-[2026-12-23 10:32:49] OK: import 0762010S
+[2026-12-24 10:32:52] OK: import 0762010S
 Importing data points from: 1970710S into schema platform
 No new data for 1970710S
-[2026-12-23 10:32:49] OK: import 1970710S
+[2026-12-24 10:32:52] OK: import 1970710S
 Importing data points from: 0762001S into schema platform
 No new data for 0762001S
-[2026-12-23 10:32:51] OK: import 0762001S
+[2026-12-24 10:32:54] OK: import 0762001S
 Importing data points from: 1701116S into schema platform
 No new data for 1701116S
-[2026-12-23 10:32:51] OK: import 1701116S
+[2026-12-24 10:32:55] OK: import 1701116S
 Importing data points from: 2222101S into schema platform
 No new data for 2222101S
-[2026-12-23 10:32:51] OK: import 2222101S
+[2026-12-24 10:32:55] OK: import 2222101S
 Importing data points from: 0701087S into schema platform
 No new data for 0701087S
-[2026-12-23 10:32:51] OK: import 0701087S
+[2026-12-24 10:32:55] OK: import 0701087S
 Importing data points from: 0457301S into schema platform
 No new data for 0457301S
-[2026-12-23 10:32:51] OK: import 0457301S
+[2026-12-24 10:32:55] OK: import 0457301S
 Importing data points from: 2164433S into schema platform
-No new data for 2164433S
-[2026-12-23 10:32:52] OK: import 2164433S
+
+=== PostgreSQL Column Names ===
+VRSTA.TURISTIÈNE.OBÈINE, MESEC, value, MERITVE, raw_time, time, flag, interval_id
+Data loaded into tmp_prepared_data. Sample rows:
+  VRSTA.TURISTIÈNE.OBÈINE   MESEC  value MERITVE raw_time    time flag
+1                       0 2010M01 633083       9  2010M01 2010M01     
+2                       0 2010M01 278788      10  2010M01 2010M01     
+3                       0 2010M01 354296      11  2010M01 2010M01     
+4                       0 2010M02 649450       9  2010M02 2010M02     
+5                       0 2010M02 402385      10  2010M02 2010M02     
+  interval_id
+1           M
+2           M
+3           M
+4           M
+5           M
+Matching dimensions:
+  - VRSTA TURISTIÈNE OBÈINE (ID: 778)
+  - MERITVE (ID: 779)
+  - Matched dimension: VRSTA TURISTIÈNE OBÈINE -> column: VRSTA.TURISTIÈNE.OBÈINE
+  - Matched dimension: MERITVE -> column: MERITVE
+Updated series_id for 609 rows
+Updated vintage_id for 609 rows
+After matching. Sample rows:
+  VRSTA.TURISTIÈNE.OBÈINE   MESEC  value MERITVE raw_time    time flag
+1                       0 2010M09 314452      10  2010M09 2010M09     
+2                       0 2010M04 279558      10  2010M04 2010M04     
+3                       0 2010M02 402385      10  2010M02 2010M02     
+4                       0 2010M05 286037      10  2010M05 2010M05     
+5                       0 2010M01 278788      10  2010M01 2010M01     
+  interval_id series_id vintage_id
+1           M    118137    7544829
+2           M    118137    7544829
+3           M    118137    7544829
+4           M    118137    7544829
+5           M    118137    7544829
+Rows with both series_id and vintage_id: 609
+Inserted 0 new periods
+Inserted 609 new data points
+Inserted 0 new flags
+[2026-12-24 10:32:55] OK: import 2164433S
 Importing data points from: 1505001S into schema platform
 No new data for 1505001S
-[2026-12-23 10:32:52] OK: import 1505001S
+[2026-12-24 10:32:55] OK: import 1505001S
 Importing data points from: 0701007S into schema platform
 No new data for 0701007S
-[2026-12-23 10:32:57] OK: import 0701007S
+[2026-12-24 10:33:00] OK: import 0701007S
 Importing data points from: 0457303S into schema platform
 No new data for 0457303S
-[2026-12-23 10:32:57] OK: import 0457303S
+[2026-12-24 10:33:00] OK: import 0457303S
 Importing data points from: 0457304S into schema platform
 No new data for 0457304S
-[2026-12-23 10:32:58] OK: import 0457304S
+[2026-12-24 10:33:01] OK: import 0457304S
 Importing data points from: 2490411S into schema platform
 No new data for 2490411S
-[2026-12-23 10:32:58] OK: import 2490411S
+[2026-12-24 10:33:01] OK: import 2490411S
 Importing data points from: H247S into schema platform
 No new data for H247S
-[2026-12-23 10:32:58] OK: import H247S
+[2026-12-24 10:33:01] OK: import H247S
 Importing data points from: 0314950S into schema platform
 No new data for 0314950S
-[2026-12-23 10:33:00] OK: import 0314950S
+[2026-12-24 10:33:02] OK: import 0314950S
 Importing data points from: 0314910S into schema platform
 No new data for 0314910S
-[2026-12-23 10:33:00] OK: import 0314910S
+[2026-12-24 10:33:02] OK: import 0314910S
 Importing data points from: 0762101S into schema platform
 No new data for 0762101S
-[2026-12-23 10:33:00] OK: import 0762101S
+[2026-12-24 10:33:02] OK: import 0762101S
 Importing data points from: 0325225S into schema platform
 No new data for 0325225S
-[2026-12-23 10:33:00] OK: import 0325225S
+[2026-12-24 10:33:03] OK: import 0325225S
 Importing data points from: 0700915S into schema platform
 No new data for 0700915S
-[2026-12-23 10:33:00] OK: import 0700915S
+[2026-12-24 10:33:03] OK: import 0700915S
 Importing data points from: 0400608S into schema platform
 No new data for 0400608S
-[2026-12-23 10:33:04] OK: import 0400608S
+[2026-12-24 10:33:06] OK: import 0400608S
 Importing data points from: 0400609S into schema platform
 No new data for 0400609S
-[2026-12-23 10:33:06] OK: import 0400609S
+[2026-12-24 10:33:08] OK: import 0400609S
 Importing data points from: 0700928S into schema platform
 No new data for 0700928S
-[2026-12-23 10:33:07] OK: import 0700928S
+[2026-12-24 10:33:09] OK: import 0700928S
 Importing data points from: 0701029S into schema platform
 No new data for 0701029S
-[2026-12-23 10:33:15] OK: import 0701029S
+[2026-12-24 10:33:15] OK: import 0701029S
 Importing data points from: 0400610S into schema platform
 No new data for 0400610S
-[2026-12-23 10:33:17] OK: import 0400610S
-[2026-12-23 10:33:17] 81 tabel, 3 z novimi podatki: 0811601S = 10360, 0419030S = 1340, 0419001S = 4345
+[2026-12-24 10:33:17] OK: import 0400610S
+[2026-12-24 10:33:17] 81 tabel, 8 z novimi podatki: 2012102S = 5940, 1912002S = 4768, 1700102S = 9120, 2007402S = 5376, 2855901S = 4560, 2013903S = 30912, 2164436S = 22736, 2164433S = 609
 Calculating hashes for new vintages...
 No empty vintages found.
-Processed 100/418 vintages
-Processed 200/418 vintages
-Processed 300/418 vintages
-Processed 400/418 vintages
-Processed 418/418 vintages
+Processed 100/614 vintages
+Processed 200/614 vintages
+Processed 300/614 vintages
+Processed 400/614 vintages
+Processed 500/614 vintages
+Processed 600/614 vintages
+Processed 614/614 vintages
 All vintage hashes updated successfully
-Processing single table ID 18...
-Processing table 1/1: ID 18, keep_vintage = TRUE
-Table ID 18: Transaction committed successfully
-Table ID 18: Deleted 0 older vintages and 21 redundant vintages
+Processing single table ID 13...
+Processing table 1/1: ID 13, keep_vintage = TRUE
+Table ID 13: Transaction committed successfully
+Table ID 13: Deleted 0 older vintages and 13 redundant vintages
 Cleanup completed: Processed 1 tables
 Deleted 0 vintages from tables with keep_vintage = FALSE
-Deleted 21 redundant vintages from tables with keep_vintage = TRUE
+Deleted 13 redundant vintages from tables with keep_vintage = TRUE
 Cleanup completed successfully. Removing progress file.
-[2026-12-23 10:33:42] OK: vintage_cleanup 0811601S
-Calculating hashes for new vintages...
-No empty vintages found.
-Processed 100/315 vintages
-Processed 200/315 vintages
-Processed 300/315 vintages
-Processed 315/315 vintages
-All vintage hashes updated successfully
-Processing single table ID 50...
-Processing table 1/1: ID 50, keep_vintage = TRUE
-Table ID 50: Transaction committed successfully
-Table ID 50: Deleted 0 older vintages and 20 redundant vintages
-Cleanup completed: Processed 1 tables
-Deleted 0 vintages from tables with keep_vintage = FALSE
-Deleted 20 redundant vintages from tables with keep_vintage = TRUE
-Cleanup completed successfully. Removing progress file.
-[2026-12-23 10:33:48] OK: vintage_cleanup 0419030S
+[2026-12-24 10:33:43] OK: vintage_cleanup 2012102S
 Calculating hashes for new vintages...
 No empty vintages found.
 Processed 100/315 vintages
@@ -403,15 +584,111 @@ Processed 200/315 vintages
 Processed 300/315 vintages
 Processed 315/315 vintages
 All vintage hashes updated successfully
-Processing single table ID 51...
-Processing table 1/1: ID 51, keep_vintage = TRUE
-Table ID 51: Transaction committed successfully
-Table ID 51: Deleted 0 older vintages and 55 redundant vintages
+Processing single table ID 14...
+Processing table 1/1: ID 14, keep_vintage = TRUE
+Table ID 14: Transaction committed successfully
+Table ID 14: Deleted 0 older vintages and 10 redundant vintages
 Cleanup completed: Processed 1 tables
 Deleted 0 vintages from tables with keep_vintage = FALSE
-Deleted 55 redundant vintages from tables with keep_vintage = TRUE
+Deleted 10 redundant vintages from tables with keep_vintage = TRUE
 Cleanup completed successfully. Removing progress file.
-[2026-12-23 10:33:55] OK: vintage_cleanup 0419001S
-[2026-12-23 10:36:15] OK: refresh mat_latest_data_points
-[2026-12-23 10:36:15] Run finished: ok (0 issue(s), 0 warning(s))
-[2026-12-23 10:36:17] Sent 1 email(s).
+[2026-12-24 10:33:49] OK: vintage_cleanup 1912002S
+Calculating hashes for new vintages...
+No empty vintages found.
+Processed 100/315 vintages
+Processed 200/315 vintages
+Processed 300/315 vintages
+Processed 315/315 vintages
+All vintage hashes updated successfully
+Processing single table ID 16...
+Processing table 1/1: ID 16, keep_vintage = TRUE
+Table ID 16: Transaction committed successfully
+Table ID 16: Deleted 0 older vintages and 17 redundant vintages
+Cleanup completed: Processed 1 tables
+Deleted 0 vintages from tables with keep_vintage = FALSE
+Deleted 17 redundant vintages from tables with keep_vintage = TRUE
+Cleanup completed successfully. Removing progress file.
+[2026-12-24 10:33:55] OK: vintage_cleanup 1700102S
+Calculating hashes for new vintages...
+No empty vintages found.
+Processed 100/315 vintages
+Processed 200/315 vintages
+Processed 300/315 vintages
+Processed 315/315 vintages
+All vintage hashes updated successfully
+Processing single table ID 17...
+Processing table 1/1: ID 17, keep_vintage = TRUE
+Table ID 17: Transaction committed successfully
+Table ID 17: Deleted 0 older vintages and 13 redundant vintages
+Cleanup completed: Processed 1 tables
+Deleted 0 vintages from tables with keep_vintage = FALSE
+Deleted 13 redundant vintages from tables with keep_vintage = TRUE
+Cleanup completed successfully. Removing progress file.
+[2026-12-24 10:34:02] OK: vintage_cleanup 2007402S
+Calculating hashes for new vintages...
+No empty vintages found.
+Processed 100/315 vintages
+Processed 200/315 vintages
+Processed 300/315 vintages
+Processed 315/315 vintages
+All vintage hashes updated successfully
+Processing single table ID 39...
+Processing table 1/1: ID 39, keep_vintage = TRUE
+Table ID 39: Transaction committed successfully
+Table ID 39: Deleted 0 older vintages and 6 redundant vintages
+Cleanup completed: Processed 1 tables
+Deleted 0 vintages from tables with keep_vintage = FALSE
+Deleted 6 redundant vintages from tables with keep_vintage = TRUE
+Cleanup completed successfully. Removing progress file.
+[2026-12-24 10:34:08] OK: vintage_cleanup 2855901S
+Calculating hashes for new vintages...
+No empty vintages found.
+Processed 100/315 vintages
+Processed 200/315 vintages
+Processed 300/315 vintages
+Processed 315/315 vintages
+All vintage hashes updated successfully
+Processing single table ID 71...
+Processing table 1/1: ID 71, keep_vintage = TRUE
+Table ID 71: Transaction committed successfully
+Table ID 71: Deleted 0 older vintages and 2 redundant vintages
+Cleanup completed: Processed 1 tables
+Deleted 0 vintages from tables with keep_vintage = FALSE
+Deleted 2 redundant vintages from tables with keep_vintage = TRUE
+Cleanup completed successfully. Removing progress file.
+[2026-12-24 10:34:15] OK: vintage_cleanup 2013903S
+Calculating hashes for new vintages...
+No empty vintages found.
+Processed 100/315 vintages
+Processed 200/315 vintages
+Processed 300/315 vintages
+Processed 315/315 vintages
+All vintage hashes updated successfully
+Processing single table ID 77...
+Processing table 1/1: ID 77, keep_vintage = TRUE
+Table ID 77: Transaction committed successfully
+Table ID 77: Deleted 0 older vintages and 112 redundant vintages
+Cleanup completed: Processed 1 tables
+Deleted 0 vintages from tables with keep_vintage = FALSE
+Deleted 112 redundant vintages from tables with keep_vintage = TRUE
+Cleanup completed successfully. Removing progress file.
+[2026-12-24 10:34:22] OK: vintage_cleanup 2164436S
+Calculating hashes for new vintages...
+No empty vintages found.
+Processed 100/315 vintages
+Processed 200/315 vintages
+Processed 300/315 vintages
+Processed 315/315 vintages
+All vintage hashes updated successfully
+Processing single table ID 398...
+Processing table 1/1: ID 398, keep_vintage = FALSE
+Table ID 398: Transaction committed successfully
+Table ID 398: Deleted 3 older vintages and 0 redundant vintages
+Cleanup completed: Processed 1 tables
+Deleted 3 vintages from tables with keep_vintage = FALSE
+Deleted 0 redundant vintages from tables with keep_vintage = TRUE
+Cleanup completed successfully. Removing progress file.
+[2026-12-24 10:34:28] OK: vintage_cleanup 2164433S
+[2026-12-24 10:36:50] OK: refresh mat_latest_data_points
+[2026-12-24 10:36:50] Run finished: ok (0 issue(s), 0 warning(s))
+[2026-12-24 10:36:53] Sent 1 email(s).
