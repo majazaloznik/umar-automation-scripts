@@ -1,10 +1,11 @@
-[2026-12-23 14:00:01] UMAR proxy is set!
-[2026-12-23 14:00:01] Run started: desez_update_database
-[2026-12-23 14:00:04] OK: connect platform
+[2026-12-24 14:00:01] UMAR proxy is set!
+[2026-12-24 14:00:02] Run started: desez_update_database
+[2026-12-24 14:00:03] OK: connect platform
 Importing data points from DESEZONIRANJE into schema platform
 Finding most recent files...
 Multiple files found, selected most recent: Socialni transferji_oktober 2026.xls
 Preparing vintages...
+Source bruto_placa (table BP) has no new data (last published: 2026-12-22, file modified: 2026-12-22), skipping.
 Source delovno_aktivni (table DA) has no new data (last published: 2026-12-16, file modified: 2026-12-16), skipping.
 Source delovno_aktivni_brez_kmetov (table DA) has no new data (last published: 2026-12-16, file modified: 2026-12-16), skipping.
 Source delovno_aktivni_disagr (table DA) has no new data (last published: 2026-12-16, file modified: 2026-02-17), skipping.
@@ -13,8 +14,8 @@ Source ilo_stopnja (table ILO) has no new data (last published: 2026-11-27, file
 Source ilo_zaposleni (table ILO) has no new data (last published: 2026-11-27, file modified: 2026-11-25), skipping.
 Source reg_brezposelni (table RB) has no new data (last published: 2026-12-16, file modified: 2026-12-03), skipping.
 Source reg_brezposelni_stopnja (table RB) has no new data (last published: 2026-12-16, file modified: 2026-12-16), skipping.
+Source bruto_placa_real (table BPR) has no new data (last published: 2026-12-22, file modified: 2026-12-22), skipping.
 Source masa_neto_plac (table RMNP) has no new data (last published: 2026-12-22, file modified: 2026-12-22), skipping.
-Source prenocitve (table PT) has no new data (last published: 2026-11-25, file modified: 2026-11-25), skipping.
 Source davcne_nom (table DB) has no new data (last published: 2026-12-09, file modified: 2026-12-09), skipping.
 Source davcne_real (table DB) has no new data (last published: 2026-12-09, file modified: 2026-12-09), skipping.
 Source transferji (table ST) has no new data (last published: 2026-11-05, file modified: 2026-11-05), skipping.
@@ -23,7 +24,7 @@ Source cest_notr (table PR) has no new data (last published: 2026-10-15, file mo
 Source zel_promet (table PR) has no new data (last published: 2026-10-15, file modified: 2026-09-18), skipping.
 Source tujina_promet (table PR) has no new data (last published: 2026-10-15, file modified: 2026-10-15), skipping.
 Source socialni_transferji (table STu) has no new data (last published: 2026-12-08, file modified: 2026-12-08), skipping.
-Inserting 20 vintage records...
+Inserting 2 vintage records...
 Extracting data from Excel files...
 Preparing datapoint tables...
 Inserting datapoints for 22 tables...
@@ -53,7 +54,7 @@ After matching. Sample rows:
 5 2008M05      JD                   N 2099.342         117386    7544471
 Rows with both series_id and vintage_id: 1130
 Inserted 0 new periods
-Inserted 1130 new data points
+Inserted 0 new data points
 Inserted 0 new flags
 
 === PostgreSQL Column Names ===
@@ -81,7 +82,7 @@ After matching. Sample rows:
 5 2008M05      JD                   Y 2266.200         117387    7544472
 Rows with both series_id and vintage_id: 1130
 Inserted 0 new periods
-Inserted 1130 new data points
+Inserted 0 new data points
 Inserted 0 new flags
 
 === PostgreSQL Column Names ===
@@ -109,7 +110,7 @@ After matching. Sample rows:
 5 2008M05      JD                   N 1491.163         117318    7544461
 Rows with both series_id and vintage_id: 1130
 Inserted 0 new periods
-Inserted 1130 new data points
+Inserted 0 new data points
 Inserted 0 new flags
 
 === PostgreSQL Column Names ===
@@ -137,7 +138,7 @@ After matching. Sample rows:
 5 2008M05      JD                   Y 1594.577         117319    7544462
 Rows with both series_id and vintage_id: 1130
 Inserted 0 new periods
-Inserted 1130 new data points
+Inserted 0 new data points
 Inserted 0 new flags
 
 === PostgreSQL Column Names ===
@@ -378,46 +379,46 @@ Matching dimensions:
   - Seasonally adjusted (ID: 661)
   - Matched dimension: Meritev -> column: Meritev
   - Matched dimension: Seasonally adjusted -> column: Seasonally.adjusted
-Updated series_id for 202 rows
-Updated vintage_id for 202 rows
+Updated series_id for 203 rows
+Updated vintage_id for 203 rows
 After matching. Sample rows:
      time Meritev Seasonally.adjusted  value flag series_id vintage_id
-1 2010M01     PDT                   N 278788         117488    7530893
-2 2010M02     PDT                   N 402385         117488    7530893
-3 2010M03     PDT                   N 301799         117488    7530893
-4 2010M04     PDT                   N 279558         117488    7530893
-5 2010M05     PDT                   N 286037         117488    7530893
-Rows with both series_id and vintage_id: 202
+1 2010M01     PDT                   N 278788         117488    7544835
+2 2010M02     PDT                   N 402385         117488    7544835
+3 2010M03     PDT                   N 301799         117488    7544835
+4 2010M04     PDT                   N 279558         117488    7544835
+5 2010M05     PDT                   N 286037         117488    7544835
+Rows with both series_id and vintage_id: 203
 Inserted 0 new periods
-Inserted 0 new data points
+Inserted 203 new data points
 Inserted 0 new flags
 
 === PostgreSQL Column Names ===
 time, Meritev, Seasonally.adjusted, value, flag
 Data loaded into tmp_prepared_data. Sample rows:
      time Meritev Seasonally.adjusted    value flag
-1 2010M01     PDT                   Y 359807.5     
-2 2010M02     PDT                   Y 360155.6     
-3 2010M03     PDT                   Y 358432.6     
-4 2010M04     PDT                   Y 356127.8     
-5 2010M05     PDT                   Y 360116.2     
+1 2010M01     PDT                   Y 359808.4     
+2 2010M02     PDT                   Y 360156.0     
+3 2010M03     PDT                   Y 358433.0     
+4 2010M04     PDT                   Y 356128.4     
+5 2010M05     PDT                   Y 360115.8     
 Matching dimensions:
   - Meritev (ID: 660)
   - Seasonally adjusted (ID: 661)
   - Matched dimension: Meritev -> column: Meritev
   - Matched dimension: Seasonally adjusted -> column: Seasonally.adjusted
-Updated series_id for 202 rows
-Updated vintage_id for 202 rows
+Updated series_id for 203 rows
+Updated vintage_id for 203 rows
 After matching. Sample rows:
      time Meritev Seasonally.adjusted    value flag series_id vintage_id
-1 2010M01     PDT                   Y 359807.5         117489    7530894
-2 2010M02     PDT                   Y 360155.6         117489    7530894
-3 2010M03     PDT                   Y 358432.6         117489    7530894
-4 2010M04     PDT                   Y 356127.8         117489    7530894
-5 2010M05     PDT                   Y 360116.2         117489    7530894
-Rows with both series_id and vintage_id: 202
+1 2010M01     PDT                   Y 359808.4         117489    7544836
+2 2010M02     PDT                   Y 360156.0         117489    7544836
+3 2010M03     PDT                   Y 358433.0         117489    7544836
+4 2010M04     PDT                   Y 356128.4         117489    7544836
+5 2010M05     PDT                   Y 360115.8         117489    7544836
+Rows with both series_id and vintage_id: 203
 Inserted 0 new periods
-Inserted 0 new data points
+Inserted 203 new data points
 Inserted 0 new flags
 
 === PostgreSQL Column Names ===
@@ -644,44 +645,28 @@ Inserted 0 new periods
 Inserted 0 new data points
 Inserted 0 new flags
 Import complete!
-[2026-12-23 14:00:14] OK: import DESEZONIRANJE
-[2026-12-23 14:00:14] Uvoženi podatki: BPR_Orig = 1130, BPR_SA = 1130, BP_Orig = 1130, BP_SA = 1130
+[2026-12-24 14:00:14] OK: import DESEZONIRANJE
+[2026-12-24 14:00:14] Uvoženi podatki: PT_Orig = 203, PT_SA = 203
 Auto-refreshing stale OAuth token.
-[2026-12-23 14:00:16] OK: notify source owners
+[2026-12-24 14:00:16] OK: notify source owners
 Calculating hashes for new vintages...
 No empty vintages found.
-Processed 100/335 vintages
-Processed 200/335 vintages
-Processed 300/335 vintages
-Processed 335/335 vintages
+Processed 100/317 vintages
+Processed 200/317 vintages
+Processed 300/317 vintages
+Processed 317/317 vintages
 All vintage hashes updated successfully
-Processing single table ID 324...
-Processing table 1/1: ID 324, keep_vintage = FALSE
-Table ID 324: Transaction committed successfully
-Table ID 324: Deleted 10 older vintages and 0 redundant vintages
+Processing single table ID 339...
+Processing table 1/1: ID 339, keep_vintage = FALSE
+Table ID 339: Transaction committed successfully
+Table ID 339: Deleted 2 older vintages and 0 redundant vintages
 Cleanup completed: Processed 1 tables
-Deleted 10 vintages from tables with keep_vintage = FALSE
+Deleted 2 vintages from tables with keep_vintage = FALSE
 Deleted 0 redundant vintages from tables with keep_vintage = TRUE
 Cleanup completed successfully. Removing progress file.
-[2026-12-23 14:00:37] OK: vintage_cleanup BPR
-Calculating hashes for new vintages...
-No empty vintages found.
-Processed 100/315 vintages
-Processed 200/315 vintages
-Processed 300/315 vintages
-Processed 315/315 vintages
-All vintage hashes updated successfully
-Processing single table ID 319...
-Processing table 1/1: ID 319, keep_vintage = FALSE
-Table ID 319: Transaction committed successfully
-Table ID 319: Deleted 10 older vintages and 0 redundant vintages
-Cleanup completed: Processed 1 tables
-Deleted 10 vintages from tables with keep_vintage = FALSE
-Deleted 0 redundant vintages from tables with keep_vintage = TRUE
-Cleanup completed successfully. Removing progress file.
-[2026-12-23 14:00:42] OK: vintage_cleanup BP
-[2026-12-23 14:03:00] OK: refresh mat_latest_data_points
-GT EO grafi run started: 2026-12-23 14:03:00 
+[2026-12-24 14:00:37] OK: vintage_cleanup PT
+[2026-12-24 14:02:58] OK: refresh mat_latest_data_points
+GT EO grafi run started: 2026-12-24 14:02:58 
 
 Attaching package: 'dplyr'
 
@@ -700,7 +685,7 @@ The following object is masked _by_ '.GlobalEnv':
 
     who
 
-Running gt & eo grafi update on 2026-12-23
+Running gt & eo grafi update on 2026-12-24
 
 
 Preparing data for the chart in EO_03_surovine_auto.xlsx
@@ -800,7 +785,7 @@ Data available up to 2026Q2
 GT_08_cestni.zelez_auto.xlsx saved successfully to original location
 
 Preparing data for the chart in GT_09_tendence_auto.xlsx
-Data available up to 2026-11-01
+Data available up to 2026-12-01
 GT_09_tendence_auto.xlsx saved successfully to original location
 
 Preparing data for the chart in GT_10_place_auto.xlsx
@@ -842,34 +827,6 @@ GT_17_tr_auto.xlsx saved successfully to original location
 Preparing data for the chart in GT_18_elektrika_auto.xlsx
 Data available up to 2026-11-01
 GT_18_elektrika_auto.xlsx saved successfully to original location
-[2026-12-23 14:03:50] OK: GT and EO charts
-
-Attaching package: 'lubridate'
-
-The following objects are masked from 'package:base':
-
-    date, intersect, setdiff, union
-
-File saved successfully to original location
-
-Attaching package: 'gmailr'
-
-The following object is masked from 'package:lubridate':
-
-    date
-
-The following object is masked from 'package:dplyr':
-
-    id
-
-The following object is masked from 'package:utils':
-
-    history
-
-The following objects are masked from 'package:base':
-
-    body, date, labels, message
-
-[2026-12-23 14:03:53] OK: trg dela tabela za špegu
-[2026-12-23 14:03:53] Run finished: ok (0 issue(s), 0 warning(s))
-[2026-12-23 14:03:55] Sent 2 email(s).
+[2026-12-24 14:04:01] OK: GT and EO charts
+[2026-12-24 14:04:01] Run finished: ok (0 issue(s), 0 warning(s))
+[2026-12-24 14:04:02] Sent 2 email(s).
