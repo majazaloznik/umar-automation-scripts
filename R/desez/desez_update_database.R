@@ -68,7 +68,7 @@ UmarDataBotR::with_run(run, {
       }, critical = FALSE))
 
     UmarDataBotR::run_step(run, "refresh mat_latest_data_points",
-                           DBI::dbExecute(con, "REFRESH MATERIALIZED VIEW views.mat_latest_data_points"))
+                           UMARimportR::refresh_latest_views(con))
 
     UmarDataBotR::run_step(run, "GT and EO charts",
                            source("R/gt_eo_grafi_update.R", local = new.env(), encoding = "UTF-8"),

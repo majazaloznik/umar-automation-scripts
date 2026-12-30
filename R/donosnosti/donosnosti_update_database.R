@@ -78,7 +78,7 @@ UmarDataBotR::with_run(run, {
 
   if (n_d + n_m > 0)
     UmarDataBotR::run_step(run, "refresh mat_latest_data_points",
-      DBI::dbExecute(con, "REFRESH MATERIALIZED VIEW views.mat_latest_data_points"))
+                           UMARimportR::refresh_latest_views(con, main = TRUE, daily = TRUE))
 
   DBI::dbDisconnect(con)
 })
