@@ -249,6 +249,19 @@ tasks:
         reads: [platform_ICE]
         writes: [out_latest_daily]
 
+  goriva-update-database:
+    scheduler: '\goriva-update-database'
+    schedule: dnevno 04:30
+    bat: batch-scripts/goriva_update_database.bat
+    log: logs/goriva_update_database.Rout
+    email: [goriva_update_database]
+    r: 4.5.2
+    steps:
+      goriva_import:
+        script: R/goriva/goriva_update_database.R
+        reads: [src_goriva]
+        writes: [platform_GORIVA]
+
   # ---- not migrated yet, arrows known ----------------------------------------
 
   umar-update_indicator_report:
@@ -421,6 +434,7 @@ sources:
   src_eurostat:      {what: Eurostat API, where: ec.europa.eu/eurostat, arrives: samodejno}
   src_ecb:           {what: ECB Data Portal, where: data.ecb.europa.eu, arrives: samodejno}
   src_ice:           {what: ICE gasoil futures, where: ICE, arrives: "samodejno, delovni dnevi"}
+  src_goriva:        {what: cene goriv po prodajnih mestih (letni CSV intervalov cen), where: "goriva.si/media/cene/<leto>.csv", arrives: "samodejno, nočno (~02:30)"}
   src_furs_racuni:
     what: tedenski izvoz davčnih računov FURS
     where: furs-surs-soap/data/RacuniDavki*.zip
@@ -512,6 +526,7 @@ stores:
   platform_ECB:      {what: ECB tabele na platformi}
   platform_BLOOMBERG: {what: "Bloomberg donosnosti (D in M) na platformi"}
   platform_ICE:      {what: "ICE tabele na platformi (GASOIL_RAW, GASOIL_POS)"}
+  platform_GORIVA:   {what: "GORIVA tabela na platformi (FUEL_PRICES)"}
   platform_MF:       {what: MF blagajne na platformi}
   platform_DAVCNE:   {what: davčne serije (UDB) na platformi}
   platform_UMAR_AK:    {what: tabele AK0xx na platformi}
