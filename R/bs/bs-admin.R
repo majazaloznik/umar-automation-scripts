@@ -65,7 +65,7 @@ bs_update_table <- function(px_code, refresh_mat_view = FALSE) {
       UMARimportR::vintage_cleanup(con, table_id = table_id, schema = "platform")
       if (refresh_mat_view){
         UmarDataBotR::log_msg("Starting refresh of mat. view.")
-        DBI::dbExecute(con, "REFRESH MATERIALIZED VIEW views.mat_latest_data_points")}
+        UMARimportR::refresh_latest_views(con)}
       UmarDataBotR::log_msg("vintage cleanup done%s", if (refresh_mat_view) ", view refreshed" else "")
     }
     res

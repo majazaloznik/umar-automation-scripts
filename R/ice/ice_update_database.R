@@ -73,7 +73,7 @@ UmarDataBotR::with_run(run, {
                             format(last_date), n_raw, n_pos)
 
   if (n_raw + n_pos > 0)
-    UmarDataBotR::run_step(run, "refresh mat_latest_data_points",
+    UmarDataBotR::run_step(run, "refresh mat_latest_data_points_daily",
                            UMARimportR::refresh_latest_views(con, main = FALSE, daily = TRUE))
 
   DBI::dbDisconnect(con)
