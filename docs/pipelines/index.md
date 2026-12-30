@@ -29,6 +29,7 @@ Generirano iz `registry/pipelines.yml` z `R/registry/render_registry.R`. Ne urej
 | [eurostat-update-metabase](task-eurostat-update-metabase.md) | dnevno 11:03 in 23:03 | `logs/eurostat_update_metabase.Rout` |
 | [donosnosti-update-database](task-donosnosti-update-database.md) | dnevno 12:00 | `logs/donosnosti_update_database.Rout` |
 | [ice-update-database](task-ice-update-database.md) | dnevno 07:00 | `logs/ice_update_database.Rout` |
+| [goriva-update-database](task-goriva-update-database.md) | dnevno 04:30 | `logs/goriva_update_database.Rout` |
 | [umar-update_indicator_report](task-umar-update_indicator_report.md) | dnevno 11:15 (po SURS) | `logs/update_indicator_report.Rout` |
 | [eo_tabele_update](task-eo_tabele_update.md) | petek 11:00 | `logs/eo_tabele_update.Rout` |
 | [gt-tabela-si-update](task-gt-tabela-si-update.md) | petek 13:00 | `logs/gt-tabela-si-update.Rout` |
@@ -53,6 +54,7 @@ Generirano iz `registry/pipelines.yml` z `R/registry/render_registry.R`. Ne urej
 | Eurostat API | — | samodejno | — | [out_latest](output-out_latest.md), [out_gt_si](output-out_gt_si.md) |
 | ECB Data Portal | — | samodejno | — | [out_latest](output-out_latest.md), [out_gt_si](output-out_gt_si.md) |
 | ICE gasoil futures | — | samodejno, delovni dnevi | — | [out_latest_daily](output-out_latest_daily.md) |
+| cene goriv po prodajnih mestih (letni CSV intervalov cen) | — | samodejno, nočno (~02:30) | — | — |
 | tedenski izvoz davčnih računov FURS | — | FURS tedensko odloži zip; če je najnovejši starejši od 10 dni, runner javi ISSUES | — | — |
 | metapodatki davčnih serij | UDB | ročno, ob novih serijah | — | [out_latest](output-out_latest.md), [out_latest_daily](output-out_latest_daily.md) |
 | World Bank commodity prices (CMO) | — | samodejno, mesečno v začetku meseca | — | [out_latest](output-out_latest.md) |
