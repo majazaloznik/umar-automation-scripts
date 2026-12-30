@@ -31,6 +31,10 @@ tasks:
         script: R/bs/bs_update_database.R
         reads: [src_bs]
         writes: [platform_BS]
+      refresh_views_bs:
+        script: R/bs/bs_update_database.R
+        reads: [platform_BS]
+        writes: [out_latest]
 
   furs-weekly:
     scheduler: '\furs-weekly'
@@ -97,6 +101,11 @@ tasks:
       ingest_LF:    {script: R/umar-data/umar_data_update.R, reads: [umardata_LF], writes: [platform_UMAR_LF]}
       ingest_UB:    {script: R/umar-data/umar_data_update.R, reads: [umardata_UB], writes: [platform_UMAR_UB]}
       ingest_other: {script: R/umar-data/umar_data_update.R, reads: [umardata_other], writes: [platform_UMAR_other]}
+      refresh_views_umar_data:
+        script: R/umar-data/umar_data_update.R
+        reads: [platform_UMAR_AK, platform_UMAR_DR, platform_UMAR_HM, platform_UMAR_JK,
+                platform_UMAR_LF, platform_UMAR_UB, platform_UMAR_other]
+        writes: [out_latest]
       trosarine_preracuni:
         script: R/umar-data/derived/trosarine_monthly_calculations.R
         reads: [platform_UMAR_LF: LF001 LF002]
@@ -114,6 +123,10 @@ tasks:
         script: R/desez/desez_update_database.R
         reads: [src_desez]
         writes: [platform_DESEZ]
+      refresh_views_desez:
+        script: R/desez/desez_update_database.R
+        reads: [platform_DESEZ]
+        writes: [out_latest]
       desez_grafi:
         script: R/gt_eo_grafi_update.R
         reads: [platform_DESEZ]
@@ -133,6 +146,10 @@ tasks:
         script: R/zrsz/zrsz_update_database.R
         reads: [src_zrsz]
         writes: [platform_ZRSZ]
+      refresh_views_zrsz:
+        script: R/zrsz/zrsz_update_database.R
+        reads: [platform_ZRSZ]
+        writes: [out_latest]
 
   surs-update-database:
     scheduler: '\surs-update-database'
@@ -146,6 +163,10 @@ tasks:
         script: R/surs/surs_update_database.R
         reads: [src_surs]
         writes: [platform_SURS]
+      refresh_views_surs:
+        script: R/surs/surs_update_database.R
+        reads: [platform_SURS]
+        writes: [out_latest]
 
   ecb-update-database:
     scheduler: '\ecb-update-database'
@@ -159,6 +180,10 @@ tasks:
         script: R/ecb/ecb_update_database.R
         reads: [src_ecb]
         writes: [platform_ECB]
+      refresh_views_ecb:
+        script: R/ecb/ecb_update_database.R
+        reads: [platform_ECB]
+        writes: [out_latest]
 
   eurostat-update-database:
     scheduler: '\eurostat-update-database'
@@ -172,6 +197,10 @@ tasks:
         script: R/eurostat/eurostat_update_database.R
         reads: [src_eurostat]
         writes: [platform_EUROSTAT]
+      refresh_views_eurostat:
+        script: R/eurostat/eurostat_update_database.R
+        reads: [platform_EUROSTAT]
+        writes: [out_latest]
 
   eurostat-update-metabase:
     scheduler: '\eurostat-update-metabase'
@@ -198,6 +227,10 @@ tasks:
         script: R/donosnosti/donosnosti_update_database.R
         reads: [src_donosnosti, src_udb_metadata]
         writes: [platform_BLOOMBERG]
+      refresh_views_donosnosti:
+        script: R/donosnosti/donosnosti_update_database.R
+        reads: [platform_BLOOMBERG]
+        writes: [out_latest, out_latest_daily]
 
   ice-update-database:
     scheduler: '\ice-update-database'
@@ -211,6 +244,10 @@ tasks:
         script: R/ice/ice_update_database.R
         reads: [src_ice]
         writes: [platform_ICE]
+      refresh_views_ice:
+        script: R/ice/ice_update_database.R
+        reads: [platform_ICE]
+        writes: [out_latest_daily]
 
   # ---- not migrated yet, arrows known ----------------------------------------
 
@@ -310,7 +347,13 @@ tasks:
     log: logs/mf_update.Rout
     r: 4.5.2
     steps:
-      mf_import: {script: R/mf-database_update_new.R}
+      mf_import:
+        script: R/mf-database_update_new.R
+        writes: [platform_MF]   # TODO: source (blagajne na SharePointu)
+      refresh_views_mf:
+        script: R/mf-database_update_new.R
+        reads: [platform_MF]
+        writes: [out_latest, out_jf]
 
   produktivnost-eurostat_update:
     scheduler: '\produktivnost-eurostat_update'
@@ -469,6 +512,7 @@ stores:
   platform_ECB:      {what: ECB tabele na platformi}
   platform_BLOOMBERG: {what: "Bloomberg donosnosti (D in M) na platformi"}
   platform_ICE:      {what: "ICE tabele na platformi (GASOIL_RAW, GASOIL_POS)"}
+  platform_MF:       {what: MF blagajne na platformi}
   platform_DAVCNE:   {what: davčne serije (UDB) na platformi}
   platform_UMAR_AK:    {what: tabele AK0xx na platformi}
   platform_UMAR_DR:    {what: tabele DR0xx na platformi}
@@ -505,6 +549,21 @@ outputs:
     type: workbook
     where: Users/LFajic/trošarine/trošarine_preračuni.xlsx
     users: [LF]
+  out_latest:
+    what: "zadnji podatki vseh mesečnih, četrtletnih in letnih serij na platformi (brez dnevnih)"
+    type: pogled v bazi (Power Query)
+    where: "platform: views.latest_data_points_view (kopija mat. pogleda views.mat_latest_data_points)"
+    users: [TODO]
+  out_latest_daily:
+    what: "zadnji podatki dnevnih serij na platformi (ICE, Bloomberg; kmalu GORIVA)"
+    type: pogled v bazi (Power Query)
+    where: "platform: views.latest_data_points_daily_view (kopija mat. pogleda views.mat_latest_data_points_daily)"
+    users: [TODO]
+  out_jf:
+    what: "pogledi javnih financ (jf_full, jf_letni, jf_cetrtletni, jf_kumulative) na mat. pogledih mat_annual_yoy, mat_quarterly_yoy, mat_kumulative"
+    type: pogled v bazi (Power Query)
+    where: "platform: views.jf_*; osvežuje jih samo MF runner"
+    users: [TODO]
   out_indicator_report:
     what: poročilo o indikatorjih
     type: report

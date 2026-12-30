@@ -22,14 +22,18 @@ V Task Schedulerju desni klik na task → Run, ali poženi .bat. Izid je v logu 
 flowchart LR
   src_desez["src_desez<br/>DR"]:::source
   platform_DESEZ["platform_DESEZ<br/>desezonirane tabele na platfo…"]:::store
+  out_latest["out_latest<br/>zadnji podatki vseh mesečnih,…"]:::output
   subgraph task_desez_update_database_daily["task: desez-update-database-daily"]
     desez_import["desez_import"]:::step
+    refresh_views_desez["refresh_views_desez"]:::step
     desez_grafi["desez_grafi"]:::step
     spegu_trg_dela["spegu_trg_dela"]:::step
   end
   style task_desez_update_database_daily fill:none,stroke:#888780,stroke-dasharray:4 3,color:#888780
   src_desez --> desez_import
   desez_import --> platform_DESEZ
+  platform_DESEZ --> refresh_views_desez
+  refresh_views_desez --> out_latest
   platform_DESEZ --> desez_grafi
   platform_DESEZ --> spegu_trg_dela
   classDef source fill:#F0997B,stroke:#712B13,color:#4A1B0C,stroke-width:1px
@@ -38,3 +42,6 @@ flowchart LR
   classDef output fill:#AFA9EC,stroke:#3C3489,color:#26215C,stroke-width:1px
 ```
 
+## Napaja
+
+- [out_latest](output-out_latest.md)

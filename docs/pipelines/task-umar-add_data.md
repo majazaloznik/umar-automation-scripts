@@ -45,6 +45,7 @@ flowchart LR
   umardata_UB["umardata_UB<br/>umar-data/UB/umar_serije_poda…"]:::store
   umardata_other["umardata_other<br/>ostale mape v umar-data (AJPE…"]:::store
   out_trosarine_preracuni["out_trosarine_preracuni<br/>četrtletni koeficienti rasti …"]:::output
+  out_latest["out_latest<br/>zadnji podatki vseh mesečnih,…"]:::output
   subgraph task_umar_add_data["task: umar-add_data"]
     feed_commodity_prices_UB["feed_commodity_prices_UB"]:::step
     feed_elektrika_AK["feed_elektrika_AK"]:::step
@@ -60,6 +61,7 @@ flowchart LR
     ingest_LF["ingest_LF"]:::step
     ingest_UB["ingest_UB"]:::step
     ingest_other["ingest_other"]:::step
+    refresh_views_umar_data["refresh_views_umar_data"]:::step
     trosarine_preracuni["trosarine_preracuni"]:::step
   end
   style task_umar_add_data fill:none,stroke:#888780,stroke-dasharray:4 3,color:#888780
@@ -91,6 +93,14 @@ flowchart LR
   ingest_UB --> platform_UMAR_UB
   umardata_other --> ingest_other
   ingest_other --> platform_UMAR_other
+  platform_UMAR_AK --> refresh_views_umar_data
+  platform_UMAR_DR --> refresh_views_umar_data
+  platform_UMAR_HM --> refresh_views_umar_data
+  platform_UMAR_JK --> refresh_views_umar_data
+  platform_UMAR_LF --> refresh_views_umar_data
+  platform_UMAR_UB --> refresh_views_umar_data
+  platform_UMAR_other --> refresh_views_umar_data
+  refresh_views_umar_data --> out_latest
   platform_UMAR_LF --> trosarine_preracuni
   trosarine_preracuni --> out_trosarine_preracuni
   classDef source fill:#F0997B,stroke:#712B13,color:#4A1B0C,stroke-width:1px
@@ -101,5 +111,6 @@ flowchart LR
 
 ## Napaja
 
+- [out_latest](output-out_latest.md)
 - [out_eo_tabele](output-out_eo_tabele.md)
 - [out_trosarine_preracuni](output-out_trosarine_preracuni.md)
