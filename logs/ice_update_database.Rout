@@ -1,7 +1,7 @@
-[2027-01-01 07:00:16] UMAR proxy is set!
-[2027-01-01 07:00:16] Run started: ice_update_database
-[2027-01-01 07:00:18] OK: connect platform
-[2027-01-01 07:00:19] OK: get ICE contracts
+[2027-01-02 07:00:16] UMAR proxy is set!
+[2027-01-02 07:00:16] Run started: ice_update_database
+[2027-01-02 07:00:18] OK: connect platform
+[2027-01-02 07:00:20] OK: get ICE contracts
 ICE already listed in the source table.
 table: 0 new row(s)
 category: 0 new row(s)
@@ -11,104 +11,10 @@ dimension_levels: 0 new row(s)
 unit: 0 new row(s)
 series: 0 new row(s)
 series_levels: 0 new row(s)
-[2027-01-01 07:00:20] OK: structure GASOIL_RAW (new contracts)
-
-=== PostgreSQL Column Names ===
-contract, time, value, flag
-Data loaded into tmp_prepared_data. Sample rows:
-  contract       time  value flag
-1   202701 2024-10-07 698.50     
-2   202701 2024-10-08 681.50     
-3   202701 2024-10-09 682.00     
-4   202701 2024-10-10 686.50     
-5   202701 2024-10-11 691.75     
-Matching dimensions:
-  - contract (ID: 1143)
-  - Matched dimension: contract -> column: contract
-Updated series_id for 16134 rows
-Updated vintage_id for 16134 rows
-After matching. Sample rows:
-  contract       time  value flag series_id vintage_id
-1   202701 2024-10-07 698.50         424377    7548956
-2   202701 2024-10-08 681.50         424377    7548956
-3   202701 2024-10-09 682.00         424377    7548956
-4   202701 2024-10-10 686.50         424377    7548956
-5   202701 2024-10-11 691.75         424377    7548956
-Rows with both series_id and vintage_id: 16134
-Inserted 0 new periods
-Inserted 16134 new data points
-Inserted 0 new flags
-GASOIL_RAW: 28 new vintage(s)
-[2027-01-01 07:00:28] OK: import GASOIL_RAW
-Calculating hashes for new vintages...
-No empty vintages found.
-Processed 100/344 vintages
-Processed 200/344 vintages
-Processed 300/344 vintages
-Processed 344/344 vintages
-All vintage hashes updated successfully
-Processing single table ID 578...
-Processing table 1/1: ID 578, keep_vintage = TRUE
-Table ID 578: Transaction committed successfully
-Table ID 578: Deleted 0 older vintages and 28 redundant vintages
-Cleanup completed: Processed 1 tables
-Deleted 0 vintages from tables with keep_vintage = FALSE
-Deleted 28 redundant vintages from tables with keep_vintage = TRUE
-Cleanup completed successfully. Removing progress file.
-[2027-01-01 07:00:57] OK: vintage_cleanup GASOIL_RAW
-table: 0 new row(s)
-category_table: 0 new row(s)
-table_dimensions: 0 new row(s)
-dimension_levels: 0 new row(s)
-series: 0 new row(s)
-series_levels: 0 new row(s)
-[2027-01-01 07:00:57] OK: structure GASOIL_POS
-
-=== PostgreSQL Column Names ===
-position, time, value, flag
-Data loaded into tmp_prepared_data. Sample rows:
-  position       time   value flag
-1      M01 2026-09-11 1479.25     
-2      M01 2026-09-14 1476.50     
-3      M01 2026-09-15 1568.25     
-4      M01 2026-09-16 1538.00     
-5      M01 2026-09-17 1490.75     
-Matching dimensions:
-  - position (ID: 1149)
-  - Matched dimension: position -> column: position
-Updated series_id for 7822 rows
-Updated vintage_id for 7822 rows
-After matching. Sample rows:
-  position       time   value flag series_id vintage_id
-1      M01 2026-09-11 1479.25         424395    7548984
-2      M01 2026-09-14 1476.50         424395    7548984
-3      M01 2026-09-15 1568.25         424395    7548984
-4      M01 2026-09-16 1538.00         424395    7548984
-5      M01 2026-09-17 1490.75         424395    7548984
-Rows with both series_id and vintage_id: 7822
-Inserted 0 new periods
-Inserted 7822 new data points
-Inserted 0 new flags
-GASOIL_POS: 24 new vintage(s)
-[2027-01-01 07:00:58] OK: import GASOIL_POS
-Calculating hashes for new vintages...
-No empty vintages found.
-Processed 100/340 vintages
-Processed 200/340 vintages
-Processed 300/340 vintages
-Processed 340/340 vintages
-All vintage hashes updated successfully
-Processing single table ID 581...
-Processing table 1/1: ID 581, keep_vintage = TRUE
-Table ID 581: Transaction committed successfully
-Table ID 581: Deleted 0 older vintages and 24 redundant vintages
-Cleanup completed: Processed 1 tables
-Deleted 0 vintages from tables with keep_vintage = FALSE
-Deleted 24 redundant vintages from tables with keep_vintage = TRUE
-Cleanup completed successfully. Removing progress file.
-[2027-01-01 07:01:05] OK: vintage_cleanup GASOIL_POS
-[2027-01-01 07:01:05] ICE gasoil do 2026-12-31: 16134 novih toèk (pogodbe), 7822 (pozicije)
-[2027-01-01 07:05:27] OK: refresh mat_latest_data_points_daily
-[2027-01-01 07:05:27] Run finished: ok (0 issue(s), 0 warning(s))
+[2027-01-02 07:00:20] OK: structure GASOIL_RAW (new contracts)
+GASOIL_RAW: no new data
+[2027-01-02 07:00:21] OK: import GASOIL_RAW
+[2027-01-02 07:00:21] ICE gasoil do 2026-12-31: 0 novih toèk (pogodbe), 0 (pozicije)
+[2027-01-02 07:00:21] Run finished: ok (0 issue(s), 0 warning(s))
 Auto-refreshing stale OAuth token.
-[2027-01-01 07:05:30] Sent 1 email(s).
+[2027-01-02 07:00:23] Sent 1 email(s).
