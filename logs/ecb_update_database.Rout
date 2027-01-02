@@ -1,128 +1,21 @@
-[2027-01-01 10:00:30] UMAR proxy is set!
-[2027-01-01 10:00:31] Run started: ecb_update_database
-[2027-01-01 10:00:33] OK: connect platform
+[2027-01-02 10:00:30] UMAR proxy is set!
+[2027-01-02 10:00:31] Run started: ecb_update_database
+[2027-01-02 10:00:33] OK: connect platform
 ECB package patched to use new API endpoint: data-api.ecb.europa.eu
-[2027-01-01 10:00:34] OK: get ECB series
+[2027-01-02 10:00:34] OK: get ECB series
 Importing data points for: BPS.Q.N.I9.W1.S1.S1.T.B.CA._Z._Z._Z.EUR_R_B1GQ._T._X.N.ALL into schema platform
 No updates for BPS.Q.N.I9.W1.S1.S1.T.B.CA._Z._Z._Z.EUR_R_B1GQ._T._X.N.ALL since 2026-01-13 10:00:01
-[2027-01-01 10:00:35] OK: import BPS.Q.N.I9.W1.S1.S1.T.B.CA._Z._Z._Z.EUR_R_B1GQ._T._X.N.ALL
+[2027-01-02 10:00:42] OK: import BPS.Q.N.I9.W1.S1.S1.T.B.CA._Z._Z._Z.EUR_R_B1GQ._T._X.N.ALL
 Importing data points for: BPS.Q.N.I9.W1.S1.S1.LE.N.FA._T.F._Z.EUR._T._X.N.ALL into schema platform
 No updates for BPS.Q.N.I9.W1.S1.S1.LE.N.FA._T.F._Z.EUR._T._X.N.ALL since 2026-01-13 10:00:01
-[2027-01-01 10:00:39] OK: import BPS.Q.N.I9.W1.S1.S1.LE.N.FA._T.F._Z.EUR._T._X.N.ALL
+[2027-01-02 10:00:43] OK: import BPS.Q.N.I9.W1.S1.S1.LE.N.FA._T.F._Z.EUR._T._X.N.ALL
 Importing data points for: FM.M.U2.EUR.RT.MM.EURIBOR3MD_.HSTA into schema platform
-
-=== PostgreSQL Column Names ===
-FREQ, REF_AREA, CURRENCY, PROVIDER_FM, INSTRUMENT_FM, PROVIDER_FM_ID, DATA_TYPE_FM, time, value, flag
-Data loaded into tmp_prepared_data. Sample rows:
-  FREQ REF_AREA CURRENCY PROVIDER_FM INSTRUMENT_FM PROVIDER_FM_ID DATA_TYPE_FM
-1    M       U2      EUR          RT            MM    EURIBOR3MD_         HSTA
-2    M       U2      EUR          RT            MM    EURIBOR3MD_         HSTA
-3    M       U2      EUR          RT            MM    EURIBOR3MD_         HSTA
-4    M       U2      EUR          RT            MM    EURIBOR3MD_         HSTA
-5    M       U2      EUR          RT            MM    EURIBOR3MD_         HSTA
-     time value flag
-1 1994M01  6.91     
-2 1994M02  6.86     
-3 1994M03  6.75     
-4 1994M04  6.57     
-5 1994M05  6.24     
-Matching dimensions:
-  - FREQ (ID: 741)
-  - REF_AREA (ID: 742)
-  - CURRENCY (ID: 743)
-  - PROVIDER_FM (ID: 744)
-  - INSTRUMENT_FM (ID: 745)
-  - PROVIDER_FM_ID (ID: 746)
-  - DATA_TYPE_FM (ID: 747)
-  - Matched dimension: FREQ -> column: FREQ
-  - Matched dimension: REF_AREA -> column: REF_AREA
-  - Matched dimension: CURRENCY -> column: CURRENCY
-  - Matched dimension: PROVIDER_FM -> column: PROVIDER_FM
-  - Matched dimension: INSTRUMENT_FM -> column: INSTRUMENT_FM
-  - Matched dimension: PROVIDER_FM_ID -> column: PROVIDER_FM_ID
-  - Matched dimension: DATA_TYPE_FM -> column: DATA_TYPE_FM
-Updated series_id for 396 rows
-Updated vintage_id for 396 rows
-After matching. Sample rows:
-  FREQ REF_AREA CURRENCY PROVIDER_FM INSTRUMENT_FM PROVIDER_FM_ID DATA_TYPE_FM
-1    M       U2      EUR          RT            MM    EURIBOR3MD_         HSTA
-2    M       U2      EUR          RT            MM    EURIBOR3MD_         HSTA
-3    M       U2      EUR          RT            MM    EURIBOR3MD_         HSTA
-4    M       U2      EUR          RT            MM    EURIBOR3MD_         HSTA
-5    M       U2      EUR          RT            MM    EURIBOR3MD_         HSTA
-     time value flag series_id vintage_id
-1 1994M01  6.91         117546    7549008
-2 1994M02  6.86         117546    7549008
-3 1994M03  6.75         117546    7549008
-4 1994M04  6.57         117546    7549008
-5 1994M05  6.24         117546    7549008
-Rows with both series_id and vintage_id: 396
-Inserted 0 new periods
-Inserted 396 new data points
-Inserted 0 new flags
-[2027-01-01 10:00:50] OK: import FM.M.U2.EUR.RT.MM.EURIBOR3MD_.HSTA
+No updates for FM.M.U2.EUR.RT.MM.EURIBOR3MD_.HSTA since 2027-01-01 07:15:40
+[2027-01-02 10:00:48] OK: import FM.M.U2.EUR.RT.MM.EURIBOR3MD_.HSTA
 Importing data points for: FM.M.U2.EUR.RT.MM.EURIBOR6MD_.HSTA into schema platform
-
-=== PostgreSQL Column Names ===
-FREQ, REF_AREA, CURRENCY, PROVIDER_FM, INSTRUMENT_FM, PROVIDER_FM_ID, DATA_TYPE_FM, time, value, flag
-Data loaded into tmp_prepared_data. Sample rows:
-  FREQ REF_AREA CURRENCY PROVIDER_FM INSTRUMENT_FM PROVIDER_FM_ID DATA_TYPE_FM
-1    M       U2      EUR          RT            MM    EURIBOR6MD_         HSTA
-2    M       U2      EUR          RT            MM    EURIBOR6MD_         HSTA
-3    M       U2      EUR          RT            MM    EURIBOR6MD_         HSTA
-4    M       U2      EUR          RT            MM    EURIBOR6MD_         HSTA
-5    M       U2      EUR          RT            MM    EURIBOR6MD_         HSTA
-     time value flag
-1 1994M01  6.67     
-2 1994M02  6.68     
-3 1994M03  6.65     
-4 1994M04  6.51     
-5 1994M05  6.21     
-Matching dimensions:
-  - FREQ (ID: 741)
-  - REF_AREA (ID: 742)
-  - CURRENCY (ID: 743)
-  - PROVIDER_FM (ID: 744)
-  - INSTRUMENT_FM (ID: 745)
-  - PROVIDER_FM_ID (ID: 746)
-  - DATA_TYPE_FM (ID: 747)
-  - Matched dimension: FREQ -> column: FREQ
-  - Matched dimension: REF_AREA -> column: REF_AREA
-  - Matched dimension: CURRENCY -> column: CURRENCY
-  - Matched dimension: PROVIDER_FM -> column: PROVIDER_FM
-  - Matched dimension: INSTRUMENT_FM -> column: INSTRUMENT_FM
-  - Matched dimension: PROVIDER_FM_ID -> column: PROVIDER_FM_ID
-  - Matched dimension: DATA_TYPE_FM -> column: DATA_TYPE_FM
-Updated series_id for 396 rows
-Updated vintage_id for 396 rows
-After matching. Sample rows:
-  FREQ REF_AREA CURRENCY PROVIDER_FM INSTRUMENT_FM PROVIDER_FM_ID DATA_TYPE_FM
-1    M       U2      EUR          RT            MM    EURIBOR6MD_         HSTA
-2    M       U2      EUR          RT            MM    EURIBOR6MD_         HSTA
-3    M       U2      EUR          RT            MM    EURIBOR6MD_         HSTA
-4    M       U2      EUR          RT            MM    EURIBOR6MD_         HSTA
-5    M       U2      EUR          RT            MM    EURIBOR6MD_         HSTA
-     time value flag series_id vintage_id
-1 1994M01  6.67         118266    7549009
-2 1994M02  6.68         118266    7549009
-3 1994M03  6.65         118266    7549009
-4 1994M04  6.51         118266    7549009
-5 1994M05  6.21         118266    7549009
-Rows with both series_id and vintage_id: 396
-Inserted 0 new periods
-Inserted 396 new data points
-Inserted 0 new flags
-[2027-01-01 10:01:05] OK: import FM.M.U2.EUR.RT.MM.EURIBOR6MD_.HSTA
-[2027-01-01 10:01:05] 4 serij, 2 z novimi podatki: FM.M.U2.EUR.RT.MM.EURIBOR3MD_.HSTA = 396, FM.M.U2.EUR.RT.MM.EURIBOR6MD_.HSTA = 396
-Calculating hashes for new vintages...
-No empty vintages found.
-Processed 100/318 vintages
-Processed 200/318 vintages
-Processed 300/318 vintages
-Processed 318/318 vintages
-All vintage hashes updated successfully
-[2027-01-01 10:01:33] FAILED: vintage_cleanup table 382 -- invalid format '%d'; use format %f, %e, %g or %a for numeric objects
-[2027-01-01 10:04:29] OK: refresh mat_latest_data_points
-[2027-01-01 10:04:29] Run finished: issues (1 issue(s), 0 warning(s))
+No updates for FM.M.U2.EUR.RT.MM.EURIBOR6MD_.HSTA since 2027-01-01 07:15:40
+[2027-01-02 10:00:50] OK: import FM.M.U2.EUR.RT.MM.EURIBOR6MD_.HSTA
+[2027-01-02 10:00:50] 4 serij, 0 z novimi podatki
+[2027-01-02 10:00:50] Run finished: ok (0 issue(s), 0 warning(s))
 Auto-refreshing stale OAuth token.
-[2027-01-01 10:04:31] Sent 1 email(s).
+[2027-01-02 10:00:51] Sent 1 email(s).
